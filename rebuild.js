@@ -93,7 +93,6 @@ const PINNED_JOBS = [
   'recq5EEBdv3P7lmef', // WiseVine Function Owner（PdM）新規プロダクトFO候補
   'recNWDsXzWR1URBl2', // WiseVine Function Owner（PdM）プロダクト責任者候補（点数が足りないので PINNED_JOBS で掲載させている）
   'recGuUBtR6RnQIcyH', // WiseVine 行政DXパートナー（技術営業/プリセールス）
-  'recl9wJk6fSmoGli2', // WiseVine 行政DXパートナー（Sales）
 ];
 function govScore(j){
   const hits = (s, re) => (String(s || '').match(re) || []).length;
