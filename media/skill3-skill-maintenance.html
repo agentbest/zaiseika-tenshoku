@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index,follow">
+<title>一度できた操作を維持する｜変更点の確認と再演習の計画｜財政課転職</title>
+<link rel="icon" href="../assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="canonical" href="https://zaiseikatenshoku.com/media/skill3-skill-maintenance.html">
+<meta name="description" content="架空の集計仕様の変更を、以前の確認条件、影響する入力、再演習、手順更新へ分けます。独立した小さな検証と未確認を残し、一度の成功を現在の運用能力へ広げない更新計画を作ります。">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="エージェントベストジョブ財政課転職">
+<meta property="og:title" content="一度できた操作を維持する｜変更点の確認と再演習の計画">
+<meta property="og:description" content="架空の集計仕様の変更を、以前の確認条件、影響する入力、再演習、手順更新へ分けます。独立した小さな検証と未確認を残し、一度の成功を現在の運用能力へ広げない更新計画を作ります。">
+<meta property="og:url" content="https://zaiseikatenshoku.com/media/skill3-skill-maintenance.html">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://zaiseikatenshoku.com/media/images/generated-skills-1200.webp">
+<meta property="og:image:alt" content="本とノート、パソコンで学ぶ架空の人物のイラスト">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://zaiseikatenshoku.com/media/images/generated-skills-1200.webp">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1XXMP8Y1B4"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-1XXMP8Y1B4');</script>
+<style>:root{--paper:#F5F7FA;--surface:#FFFFFF;--surface-2:#EEF1F6;--ink:#161A26;--ink-2:#4A5261;--ink-3:#6E7686;
+--line:#DDE2EA;--line-2:#EAEEF4;--accent:#1E3A8A;--accent-soft:#E9EDF9;--accent-ink:#1B3374;
+--cta:#D6362A;--cta-ink:#FFF;--cta-hover:#B22A20;--r-card:14px;--r-pill:999px;
+--sans:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","YuGothic","Noto Sans JP",Meiryo,system-ui,sans-serif;--maxw:800px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0F131A;--surface:#171C26;--surface-2:#1F2530;
+--ink:#EAEEF5;--ink-2:#B4BCCA;--ink-3:#828C9E;--line:#2A313D;--line-2:#232A35;--accent:#8FA6F0;
+--accent-soft:#1B2338;--accent-ink:#BFCDFA;--cta:#D6392C;--cta-hover:#E44D3D}}
+:root[data-theme="dark"]{--paper:#0F131A;--surface:#171C26;--surface-2:#1F2530;--ink:#EAEEF5;--ink-2:#B4BCCA;
+--ink-3:#828C9E;--line:#2A313D;--line-2:#232A35;--accent:#8FA6F0;--accent-soft:#1B2338;--accent-ink:#BFCDFA;--cta:#D6392C;--cta-hover:#E44D3D}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.9;-webkit-text-size-adjust:100%}
+a{color:var(--accent-ink)}
+.topbar{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.topbar__inner{max-width:1080px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:inherit}
+.brand__mark{width:30px;height:30px;border-radius:7px}
+.brand__name{display:block;font-weight:800;font-size:15px;letter-spacing:.02em}
+.brand__sub{display:block;font-size:10px;color:var(--ink-3);letter-spacing:.12em}
+.gnav{display:flex;gap:16px;margin-left:auto;flex-wrap:wrap}
+.gnav a{font-size:13.5px;color:var(--ink-2);text-decoration:none}
+.gnav a[aria-current]{color:var(--accent-ink);font-weight:700}
+.btn-head{background:var(--cta);color:var(--cta-ink);text-decoration:none;font-size:13px;font-weight:700;padding:8px 14px;border-radius:var(--r-pill);white-space:nowrap}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:22px 16px 56px}
+.crumb{font-size:12px;color:var(--ink-3);margin-bottom:14px}
+.crumb a{color:var(--ink-3)}
+.post__eyebrow{display:inline-block;font-size:11.5px;letter-spacing:.08em;color:var(--accent-ink);background:var(--accent-soft);padding:4px 10px;border-radius:var(--r-pill);margin:0 0 10px}
+h1{font-size:27px;line-height:1.5;letter-spacing:.01em;margin:0 0 12px}
+.post__meta{font-size:12px;color:var(--ink-3);margin:0 0 26px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+h2{font-size:20px;line-height:1.55;margin:38px 0 12px;padding-left:11px;border-left:4px solid var(--accent)}
+h3{font-size:16.5px;margin:26px 0 8px}
+p{margin:0 0 16px}
+ul,ol{margin:0 0 18px;padding-left:1.35em}
+li{margin-bottom:7px}
+.tw{overflow-x:auto;margin:0 0 20px}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:420px}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:var(--surface-2);font-weight:700}
+blockquote{margin:0 0 20px;padding:12px 16px;border-left:4px solid var(--line);background:var(--surface-2);border-radius:0 8px 8px 0;color:var(--ink-2)}
+blockquote p:last-child{margin-bottom:0}
+.blk{border-radius:var(--r-card);padding:16px 18px;margin:24px 0}
+.blk p:last-child{margin-bottom:0}
+.blk__lbl{font-size:11.5px;letter-spacing:.08em;font-weight:800;margin:0 0 7px}
+.blk--insight{background:var(--accent-soft);border:1px solid var(--accent)}
+.blk--insight .blk__lbl{color:var(--accent-ink)}
+.blk--note{background:var(--surface-2);border:1px solid var(--line)}
+.blk--note .blk__lbl{color:var(--ink-3)}
+.blk--cta{background:var(--surface);border:1px dashed var(--accent)}
+.sources{margin:34px 0 0;padding:15px 17px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card)}
+.sources h2{font-size:14px;margin:0 0 8px;padding:0;border:0}
+.sources ol{margin:0;font-size:13px;color:var(--ink-2)}
+.author{margin:30px 0 0;padding:16px 18px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--surface)}
+.author__lbl{font-size:11px;letter-spacing:.1em;color:var(--ink-3);margin:0 0 3px}
+.author__name{font-size:16px;font-weight:800;margin:0 0 7px}
+.author__bio{font-size:13px;line-height:1.85;color:var(--ink-2);margin:0}
+.related{margin:34px 0 0}
+.related h2{font-size:15px;margin:0 0 10px;padding:0;border:0}
+.related ul,.idx__grp ul{list-style:none;padding:0;margin:0}
+.related li,.idx__grp li{border-bottom:1px solid var(--line-2);padding:9px 0;margin:0}
+.related a,.idx__grp a{font-size:14px;text-decoration:none}
+.related a:hover,.idx__grp a:hover{text-decoration:underline}
+.cta{margin:38px 0 0;padding:22px 20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);text-align:center}
+.cta h2{font-size:18px;margin:0 0 9px;padding:0;border:0}
+.cta p{font-size:13.5px;color:var(--ink-2)}
+.cta__btns{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.cta__pri{background:var(--cta);color:#fff;text-decoration:none;font-weight:700;padding:11px 22px;border-radius:var(--r-pill)}
+.cta__sec{background:var(--surface-2);color:var(--ink);text-decoration:none;font-weight:700;padding:11px 18px;border-radius:var(--r-pill)}
+.site-foot{background:var(--surface);border-top:1px solid var(--line);margin-top:44px}
+.foot__inner{max-width:1080px;margin:0 auto;padding:24px 16px;font-size:12.5px;color:var(--ink-2)}
+.foot__links{display:flex;flex-wrap:wrap;gap:12px;margin:11px 0}
+.foot__links a{color:var(--ink-2);text-decoration:none}
+.foot__copy{color:var(--ink-3);margin:0}
+.idx__grp{margin:30px 0 0}
+.idx__grp h2{font-size:17px}
+.idx__cnt{font-size:12px;color:var(--ink-3);font-weight:400;margin-left:8px}
+@media(max-width:640px){h1{font-size:22px}h2{font-size:18px}.wrap{padding:18px 14px 44px}}
+.wrap--wide{max-width:1080px}
+.layout{display:grid;gap:36px;grid-template-columns:minmax(0,1fr)}
+.layout>*{min-width:0}
+@media(min-width:1024px){.layout{grid-template-columns:minmax(0,1fr) 300px}.layout--post{grid-template-columns:minmax(0,720px) 300px;justify-content:space-between}}
+.tabs{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;margin:0 0 22px;padding:2px 0 8px;border-bottom:1px solid var(--line)}
+.tabs a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--ink-2);text-decoration:none;background:var(--surface);border:1px solid var(--line);padding:6px 13px;border-radius:var(--r-pill);white-space:nowrap}
+.tabs a:hover{color:var(--accent-ink);border-color:var(--accent)}
+.tabs a[aria-current]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.tabs__n{font-weight:400;opacity:.75;margin-left:4px;font-size:11.5px}
+.sec{margin:0 0 38px}
+.sec__h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:18px;line-height:1.5;margin:0 0 14px;padding:0 0 8px;border:0;border-bottom:2px solid var(--ink)}
+.sec__h .idx__cnt{margin-left:0}
+.sec__more{margin-left:auto;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}
+.sec__more:hover{text-decoration:underline}
+.sec__dot{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--th);align-self:center}
+.th{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;color:#fff;background:var(--th);background:linear-gradient(135deg,var(--th),color-mix(in srgb,var(--th) 62%,#000));display:flex;flex-direction:column;justify-content:flex-end;padding:10px 12px}
+.th__cat{position:absolute;top:9px;left:10px;font-size:10.5px;font-weight:800;letter-spacing:.06em;background:rgba(255,255,255,.2);padding:2px 8px;border-radius:var(--r-pill)}
+.th__ch{position:absolute;right:-6px;bottom:-22px;font-size:96px;font-weight:900;line-height:1;opacity:.14}
+.th__kw{position:relative;font-size:17px;font-weight:800;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.card{display:flex;flex-direction:column;gap:9px;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:10px}
+.card:hover{border-color:var(--accent)}
+.card:hover .card__t{text-decoration:underline}
+.card__meta{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:11.5px;color:var(--ink-3);margin:0}
+.lbl{font-weight:700;color:var(--accent-ink)}
+.card__t{font-size:14px;font-weight:700;line-height:1.6;margin:0;color:var(--ink);overflow-wrap:anywhere}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:14px}
+.feat{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:720px){.feat{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}}
+.feat__big .th{aspect-ratio:16/9}
+.feat__big .th__kw{font-size:24px}
+.feat__big .card__t{font-size:17px}
+.feat__list{display:grid;gap:10px;align-content:start}
+.mini{display:grid;grid-template-columns:104px minmax(0,1fr);gap:11px;align-items:start;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px}
+.mini:hover{border-color:var(--accent)}
+.mini:hover .card__t{text-decoration:underline}
+.mini .th{padding:6px 7px;border-radius:7px}
+.mini .th__cat{display:none}
+.mini .th__ch{font-size:54px;bottom:-12px}
+.mini .th__kw{font-size:12px}
+.mini .card__t{font-size:13px;line-height:1.55}
+.mini .card__meta{margin:0 0 3px}
+.more{margin:14px 0 0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card)}
+.more>summary{cursor:pointer;padding:11px 16px;font-size:13.5px;font-weight:700;color:var(--accent-ink)}
+.more__body{padding:0 16px 10px}
+.more__body h3{font-size:14px;margin:16px 0 4px;scroll-margin-top:70px}
+.more__body ul{list-style:none;padding:0;margin:0}
+.more__body li{border-bottom:1px solid var(--line-2);padding:7px 0;margin:0;font-size:14px;line-height:1.7}
+.more__body a{text-decoration:none}
+.more__body a:hover{text-decoration:underline}
+[id^="cat-"]{scroll-margin-top:70px}
+.side{display:flex;flex-direction:column;gap:22px}
+.side__box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:14px 16px}
+.side__h{font-size:14px;font-weight:800;margin:0 0 8px;padding:0 0 7px;border:0;border-bottom:1px solid var(--line)}
+.side__rank{list-style:none;counter-reset:r;padding:0;margin:0}
+.side__rank li{counter-increment:r;display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;padding:8px 0;margin:0;border-bottom:1px solid var(--line-2);font-size:13px;line-height:1.6}
+.side__rank li:last-child{border-bottom:0}
+.side__rank li::before{content:counter(r);font-weight:900;color:var(--accent-ink);font-size:15px;line-height:1.4}
+.side__rank a,.side__cats a{text-decoration:none;color:var(--ink)}
+.side__rank a:hover,.side__cats a:hover{text-decoration:underline;color:var(--accent-ink)}
+.side__cats{list-style:none;padding:0;margin:0}
+.side__cats li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;margin:0;border-bottom:1px solid var(--line-2);font-size:13.5px}
+.side__cats li:last-child{border-bottom:0}
+.side__cats span{color:var(--ink-3);font-size:12px}
+.side__mini{display:grid;gap:9px}
+.side__mini .mini{grid-template-columns:84px minmax(0,1fr);padding:6px;border-radius:10px}
+.side__mini .th__kw{font-size:11px}
+.side__mini .card__t{font-size:12.5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips a{font-size:12px;color:var(--ink-2);text-decoration:none;background:var(--surface-2);padding:4px 10px;border-radius:var(--r-pill)}
+.chips a:hover{color:var(--accent-ink);text-decoration:underline}
+.side__cta{background:var(--accent-soft);border-color:var(--accent)}
+.side__cta p{font-size:13px;line-height:1.75;color:var(--ink-2);margin:0 0 10px}
+.side__cta .cta__pri,.side__cta .cta__sec{display:block;text-align:center;font-size:13.5px;padding:9px 12px;margin-top:7px}
+@media(min-width:1024px){.side__sticky{position:sticky;top:76px}}
+.post__tags{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:0 0 10px}
+.post__tags .post__eyebrow{margin:0}
+.post__date{font-size:12px;color:var(--ink-3)}
+.related .cards{margin-top:4px}
+.related__more{margin:14px 0 0;text-align:right;font-size:13.5px;font-weight:700}
+.related__more a{text-decoration:none}
+.related__more a:hover{text-decoration:underline}
+.article-visual{margin:24px 0 30px}.article-visual img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:12px;background:var(--surface-2)}
+.article-visual figcaption{font-size:11px;line-height:1.7;color:var(--ink-3);margin-top:8px}.article-visual figcaption a{color:inherit;text-underline-offset:2px}
+.article-visual--inline{margin:34px 0}.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.th::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,25,40,.08) 10%,rgba(10,25,40,.78) 100%)}
+.th__cat,.th__kw{z-index:1}.th__cat{background:rgba(10,25,40,.72)}.th__ch{display:none}
+@media(max-width:640px){.topbar__inner{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px}.brand{min-width:0}.brand__mark{flex-shrink:0}.brand__name,.brand__sub{white-space:nowrap}.btn-head{grid-column:2;grid-row:1;font-size:12px;padding:8px 12px}.gnav{grid-column:1/-1;grid-row:2;margin:0;gap:5px 14px}.gnav a{font-size:12px}}.ajobs{margin:36px 0;padding:20px 20px 14px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px}.ajobs__h{margin:0;font-size:17px;font-weight:700;color:var(--ink);line-height:1.5}.ajobs__lead{margin:4px 0 14px;font-size:13px;color:var(--ink-3);line-height:1.7}.ajobs__list{display:grid;gap:10px}.ajob{display:block;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);transition:border-color .15s}.ajob:hover,.ajob:focus-visible{border-color:var(--accent)}.ajob>span{display:block}.ajob__co{font-size:12px;color:var(--ink-3);line-height:1.5}.ajob__t{font-size:15px;font-weight:700;line-height:1.55;margin:2px 0 4px}.ajob__m{font-size:12.5px;color:var(--ink-2);line-height:1.6}.ajob__m i{font-style:normal;margin:0 4px;opacity:.5}.ajob__tags{margin-top:6px}.ajob__tags b{display:inline-block;font-weight:600;font-size:11px;padding:1px 8px;margin:0 6px 4px 0;border-radius:99px;background:var(--accent-soft);color:var(--accent-ink)}.ajob__go{margin-top:4px;font-size:12.5px;font-weight:700;color:var(--accent-ink)}.ajobs__more{margin:12px 0 0;text-align:right;font-size:13px}.ajobs__more a{font-weight:700}</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"一度できた操作を維持する｜変更点の確認と再演習の計画","description":"架空の集計仕様の変更を、以前の確認条件、影響する入力、再演習、手順更新へ分けます。独立した小さな検証と未確認を残し、一度の成功を現在の運用能力へ広げない更新計画を作ります。","mainEntityOfPage":"https://zaiseikatenshoku.com/media/skill3-skill-maintenance.html","image":["https://zaiseikatenshoku.com/media/images/generated-skills-1200.webp"],"author":{"@type":"Organization","name":"株式会社エージェントベスト"},"publisher":{"@type":"Organization","name":"エージェントベストジョブ財政課転職"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"財政課の転職求人","item":"https://zaiseikatenshoku.com/"},{"@type":"ListItem","position":2,"name":"記事","item":"https://zaiseikatenshoku.com/media/"},{"@type":"ListItem","position":3,"name":"一度できた操作を維持する｜変更点の確認と再演習の計画","item":"https://zaiseikatenshoku.com/media/skill3-skill-maintenance.html"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"更新情報を読めば技能を更新したことになりますか？","acceptedAnswer":{"@type":"Answer","text":"情報を確認した段階です。対象作業への影響を整理し、必要な範囲を再演習します。変更案内の理解と、実際の作業確認を分けて残してください。"}},{"@type":"Question","name":"以前と結果が違えば不具合ですか？","acceptedAnswer":{"@type":"Answer","text":"対象の仕様を確認します。教材の空文字と負数はV2で扱いを変える設定です。変わるべき結果と、変えない機能の結果を分けて照合します。"}},{"@type":"Question","name":"独立環境で確認すれば本番も更新できますか？","acceptedAnswer":{"@type":"Answer","text":"本番の反映には別の権限と手順があります。教材の確認を本番運用の保証にせず、関係担当の確認と承認、未検証の条件を区別してください。"}}]}]</script>
+</head>
+<body>
+<header class="topbar"><div class="topbar__inner">
+<a class="brand" href="../" aria-label="エージェントベストジョブ財政課転職トップ">
+<img class="brand__mark" src="../assets/mark.png" alt="" aria-hidden="true">
+<span><span class="brand__name"><span style="display:block;font-size:10px;line-height:1.5">エージェントベストジョブ</span>財政課転職</span><span class="brand__sub">PUBLIC &rarr; PRIVATE</span></span></a>
+<nav class="gnav" aria-label="メインメニュー">
+<a href="../">求人を探す</a>
+<a href="../zukan.html">部署別 仕事ガイド</a>
+<a href="./" aria-current="page">記事</a>
+<a href="../apply.html">転職支援サービス</a></nav>
+<a class="btn-head" href="../apply.html">無料で相談する</a></div></header>
+<main class="wrap wrap--wide">
+<nav class="tabs" aria-label="記事のカテゴリ"><a href="./">すべて</a><a href="./#cat-city">自治体別<span class="tabs__n">350</span></a><a href="./#cat-dept">部署別<span class="tabs__n">350</span></a><a href="./#cat-senkou">選考対策<span class="tabs__n">495</span></a><a href="./#cat-industry">業界研究<span class="tabs__n">380</span></a><a href="./#cat-seido">制度とお金<span class="tabs__n">625</span></a><a href="./#cat-skill">資格・スキル<span class="tabs__n">300</span></a></nav>
+<nav class="crumb"><a href="../">財政課の転職求人</a> &rsaquo; <a href="./">記事</a> &rsaquo; <a href="./#cat-skill">資格・スキル</a></nav>
+<div class="layout layout--post">
+<div>
+<article class="post">
+<div class="post__tags"><p class="post__eyebrow">資格・スキル / 経験と作例の区別</p><span class="post__date">2026年12月時点の情報</span></div>
+<h1>一度できた操作を維持する｜変更点の確認と再演習の計画</h1>
+<p class="post__meta">2026-12時点の公開情報にもとづきます。制度や募集要項は変わることがあるため、手続きの前に各機関の公式情報をご確認ください。</p>
+<figure class="article-visual article-visual--hero"><img src="images/generated-skills-800.webp" srcset="images/generated-skills-480.webp 480w, images/generated-skills-800.webp 800w, images/generated-skills-1200.webp 1200w" sizes="(max-width:760px) calc(100vw - 28px), 720px" width="1200" height="800" alt="本とノート、パソコンで学ぶ架空の人物のイラスト" loading="eager" decoding="async" fetchpriority="high"><figcaption>AI生成イラスト（テーマのイメージ）。記事で扱う自治体・企業・人物の実写ではありません。</figcaption></figure>
+<p>一度できた操作でも、製品や手順、入力の条件が変わると、同じ結果になるとは限りません。以前どの条件で確認したかを残し、変更の影響を見て再演習する計画を作ります。更新情報を読んだことと、新しい条件で作業を確認したことも別です。</p>
+<p>公務でシステムの更新案内や手順改訂に関わった経験は、民間の業務運用や支援へ説明できます。ただし、情報の収集、手順の修正、再確認、技術的な更新、本番の承認は異なる工程です。案内を受けたことを、全体の保守を一人で担った経験へ広げません。</p>
+<p>本記事は2026年12月時点の公開情報にもとづきます。確認日は2026年12月5日です。以下の集計仕様、入力、役割、更新計画は独立した架空教材です。実際の業務製品を更新した事例ではありません。実行した範囲は後で環境とともに明示します。</p>
+<h2>以前できた条件を記録する</h2>
+<p>Pythonの公式変更案内は、バージョン間で追加、変更、削除などがあることや、移行時に確認する情報を示しています。ここでは、製品名だけでなく版と変更内容を確認する視点を参考にします。以下の仕様V1とV2は教材独自のもので、Python自体のバージョン変更を再現したものではありません。</p>
+<p>教材の対象は、文字列で与えた件数を整数へ変えて合計する小さな処理です。V1は空文字を除いて合計する設定、V2は空文字と負の値を受け付けず停止する設定です。実在の業務でどちらが適切かを決めるものではありません。</p>
+<div class="tw"><table>
+<thead><tr><th>以前の記録として残す欄</th><th>教材の記入例</th></tr></thead><tbody>
+<tr><td>対象の技能</td><td>件数入力を読み、合計と入力条件を確認する</td></tr>
+<tr><td>以前の仕様</td><td>V1、空文字は除いて合計</td></tr>
+<tr><td>以前の教材入力</td><td>文字列の3と2</td></tr>
+<tr><td>期待する合計</td><td>5</td></tr>
+<tr><td>確認した範囲</td><td>通常の二件の合計</td></tr>
+<tr><td>以前の未確認</td><td>空文字、負数、ゼロ件、業務システムとの接続</td></tr>
+<tr><td>新しく知った変更</td><td>教材仕様V2で空文字と負数の扱いが変わる</td></tr>
+</tbody></table></div>
+<p>この表は、何を学び直すか考えるための架空の以前の記録です。実務の過去の作業実績を主張するものではありません。実際の技能記録なら、本人が確認した日、環境、入力、支援、結果を事実に基づいて記します。</p>
+<h2>変更した部分と変えない部分を分ける</h2>
+<p>ISTQBのFoundation Levelシラバスは、変更した対象だけでなく、関連する箇所への影響を考えて再確認する視点を示しています。ここでは、以前の確認がどこまで使えるかを整理する参考にします。同シラバスの著作権はISTQBおよび記載された著者に帰属します。</p>
+<p>V2では入力を受け付ける条件が変わります。通常の3と2の合計は変えない予定です。空文字と負数の結果が以前と違っても、それが新仕様に沿うなら、単純に不具合と決めません。期待値は対象の仕様に結び付けます。</p>
+<div class="tw"><table>
+<thead><tr><th>教材の項目</th><th>V1の条件</th><th>V2の条件</th><th>再確認の目的</th></tr></thead><tbody>
+<tr><td>通常の非負整数</td><td>合計する</td><td>合計する</td><td>変えない機能の確認</td></tr>
+<tr><td>空文字</td><td>除いて合計する</td><td>入力を拒否して停止</td><td>変更した扱いの確認</td></tr>
+<tr><td>負の整数</td><td>そのまま合計する</td><td>入力を拒否して停止</td><td>変更した扱いの確認</td></tr>
+<tr><td>入力がゼロ件</td><td>合計0</td><td>合計0</td><td>変更の影響がないか確認</td></tr>
+</tbody></table></div>
+<p>実際の業務の入力条件は、利用者や管理担当の判断も必要です。練習の都合で空文字をゼロへ変えたり、負数を消したりして、本番の値を都合よく補正しません。仕様が分からない場合は、再演習の前に確認します。</p>
+<p>技能の更新をどう説明するか迷う場合は、<a href="../apply.html">経験の棚卸しを相談する</a>方法もあります。ご利用は無料です（紹介手数料は採用企業の負担）。</p>
+<aside class="blk blk--insight"><p class="blk__lbl">エージェントベストの見解</p><p>技能の維持で大切なのは、前にできた作業と、現在の条件で確かめた作業を分ける点です。この教材は入力条件が変わるため、通常の合計ができた記録だけを使い続けません。本人が変更点、影響する入力、期待値を対応させたなら、その更新計画を具体的に示す方法を勧めます。一方、変更案内を読んだことを、新版の全機能を運用できる証明へ広げません。変わらない予定の結果と、変わるべき結果を分けることで、再確認の目的が明確になります。以前と違う出力を全て不具合とせず、対象の仕様へ照らして判断します。本人の演習と本番の更新権限も区別します。</p></aside>
+<h2>独立した小さな処理で確認する</h2>
+<p>教材の処理は独立したWindows環境のPython 3.13.15で、メモリ上の二つの小さな関数として実行しました。V1は空文字を除き、残る文字列を整数へ変換して合計します。V2は空文字があれば拒否し、整数への変換後に負数があれば拒否し、それ以外を合計します。</p>
+<p>拒否はValueErrorとして表しています。これは教材の実装上の選択で、全製品共通のエラー表示ではありません。入出力のファイルや外部サービスは使わず、実際の利用者や内部データにも接続していません。</p>
+<div class="tw"><table>
+<thead><tr><th>教材の入力</th><th>V1の観測結果</th><th>V2の期待する結果</th><th>V2の観測結果</th></tr></thead><tbody>
+<tr><td>文字列3、2</td><td>5</td><td>5</td><td>5</td></tr>
+<tr><td>文字列3、空文字</td><td>3</td><td>空文字を拒否</td><td>ValueError、blankという教材の記録</td></tr>
+<tr><td>文字列3、－1</td><td>2</td><td>負数を拒否</td><td>ValueError、negativeという教材の記録</td></tr>
+<tr><td>ゼロ件の空リスト</td><td>0</td><td>0</td><td>0</td></tr>
+</tbody></table></div>
+<p>この四つの入力では、V2の観測結果は教材の期待と対応しました。これは実行した範囲だけの確認です。CSVの読み込み、文字コード、見出しの変更、小数や文字混在、出力先の権限などは検証していません。四例が合ったことを全条件の保証へ広げないようにします。</p>
+<p>なお、空文字は長さゼロの文字列で、空白文字が入った文字列とは別です。今回の教材は空白文字の前処理を定めておらず、追加の確認課題とします。似た見た目の入力を、試していないのに同じ結果だったと書きません。</p>
+<aside class="ajobs" aria-label="公務員の経験が活きる求人"><p class="ajobs__h">公務員の経験が活きる求人</p><p class="ajobs__lead">行政・公共の仕事に近い求人から選んでいます。</p><div class="ajobs__list"><a class="ajob" href="../job/recKoyfHa8sy7JoxE/"><span class="ajob__co">パーソルビジネスプロセスデザイン株式会社</span><span class="ajob__t">L_【田町】自治体・官公庁向け_公共ソリューション営業_ BPO・DX経験者歓迎【BPO事業本部】＜全国転勤＞</span><span class="ajob__m">法人営業（営業）<i aria-hidden="true">／</i>東京都<i aria-hidden="true">／</i>574〜612万円</span><span class="ajob__tags"><b>行政が相手</b></span><span class="ajob__go">求人を見る &rarr;</span></a><a class="ajob" href="../job/recRagZ3hwDatviN3/"><span class="ajob__co">株式会社Schoo</span><span class="ajob__t">【事業開発】フィールドセールス（自治体・官公庁／地域人材育成）</span><span class="ajob__m">法人営業（営業）<i aria-hidden="true">／</i>東京都<i aria-hidden="true">／</i>500〜700万円</span><span class="ajob__tags"><b>行政が相手</b><b>リモート可</b></span><span class="ajob__go">求人を見る &rarr;</span></a><a class="ajob" href="../job/recpcC8pi6glCodcb/"><span class="ajob__co">バルテス株式会社</span><span class="ajob__t">【公共システムの品質保証PM/PL】社会インフラ領域｜上流から品質戦略をリード</span><span class="ajob__m">プロジェクトマネージャー（Web・オープン系）（プロジェクト管理）<i aria-hidden="true">／</i>東京都<i aria-hidden="true">／</i>600〜800万円</span><span class="ajob__tags"><b>行政が相手</b></span><span class="ajob__go">求人を見る &rarr;</span></a></div><p class="ajobs__more"><a href="../?gov=1">求人をもっと見る &rarr;</a></p></aside>
+<figure class="article-visual article-visual--inline"><img src="images/photo-study-800.webp" srcset="images/photo-study-480.webp 480w, images/photo-study-800.webp 800w, images/photo-study-1200.webp 1200w" sizes="(max-width:760px) calc(100vw - 28px), 720px" width="1200" height="800" alt="開いた本とノートを並べた学習用の机" loading="lazy" decoding="async"><figcaption>写真：<a href="https://www.pexels.com/photo/notebook-and-books-on-wooden-desk-6550408/" target="_blank" rel="noopener noreferrer">Tima Miroshnichenko / Pexels</a>（<a href="https://www.pexels.com/license/" target="_blank" rel="noopener noreferrer">利用条件</a>）。記事で扱う自治体・企業・人物の実写ではありません。</figcaption></figure>
+<h2>再演習の計画を記入する</h2>
+<p>定期的に同じ課題を繰り返すだけでなく、再確認を始めるきっかけを決めます。製品の更新、手順の変更、入力形式の変更、長く使っていなかった作業などを区別し、必要な範囲へ絞ります。</p>
+<div class="tw"><table>
+<thead><tr><th>きっかけ</th><th>教材での次の確認</th><th>担当の設定</th></tr></thead><tbody>
+<tr><td>仕様V2の通知</td><td>空文字と負数、通常入力、ゼロ件の結果</td><td>U1が独立演習。上表で確認した範囲</td></tr>
+<tr><td>CSVの列が変わる案内</td><td>対象列の対応と欠落時の期待値</td><td>U1が仕様を確認する予定。未実施</td></tr>
+<tr><td>出力形式が変わる案内</td><td>受け取る側で必要な列と単位</td><td>利用担当U2へ確認予定。未実施</td></tr>
+<tr><td>しばらく使っていない操作</td><td>以前の入力と手順で再確認</td><td>U1の次回演習として残す</td></tr>
+<tr><td>本番へ反映する必要</td><td>組織の手順、権限、承認</td><td>運用担当R1へ相談する範囲</td></tr>
+</tbody></table></div>
+<p>日程を置く場合も、教材の予定と実施済みを分けます。例えば来月の再演習を予定しても、その日付があることを実施回数へ数えません。更新情報を見つけた日、再演習した日、手順を改訂した日も別に記録します。</p>
+<p>学習環境で確認したことだけを理由に、本番を更新しません。実務の反映可否や戻し方、利用者への案内は、組織の権限と手順に沿って関係担当が確認する工程です。本人の自主学習と業務の承認を混ぜないようにします。</p>
+<p>業務運用や支援の募集を調べる場合は、<a href="../apply.html">職務と経験を照合する</a>際に、情報確認、演習、手順作成、本番運用の本人分担を伝えてください。</p>
+<h2>手順の変更履歴を残す</h2>
+<p>教材の手順V1には「空文字を除く」と書かれている設定です。仕様V2を対象にする手順V2では、空文字を見つけたら入力の確認へ戻る説明へ変える案を作ります。処理の結果だけでなく、次の担当が何をするかも対応させます。</p>
+<div class="tw"><table>
+<thead><tr><th>記録欄</th><th>教材の記入例</th></tr></thead><tbody>
+<tr><td>手順の変更案</td><td>空文字の扱いを除外から拒否へ変更</td></tr>
+<tr><td>根拠</td><td>独立した教材仕様V2</td></tr>
+<tr><td>確認済み</td><td>四つの入力を小さな関数で実行</td></tr>
+<tr><td>未確認</td><td>実際のCSV処理、空白文字、業務システム、利用者の運用</td></tr>
+<tr><td>残る行動</td><td>手順案のレビュー、追加入力の仕様と期待値の確認</td></tr>
+</tbody></table></div>
+<p>古い手順を新しい対象へ適用しないため、対象仕様と手順の版を対応させます。古い結果を消すのではなく、どの条件の記録か分かる形にします。手順案を作った段階で、全員へ周知して運用が切り替わったことにはしません。</p>
+<h2>維持できた範囲を本人の言葉にする</h2>
+<p>完成物は、以前の条件、変更点、影響する入力、期待と観測の対応、未確認、手順案、再演習の計画です。技能を維持するとは、更新のたびに全てを一から試すことでも、何も変わらないと想定することでもありません。対象に関わる変更を見て、必要な確認を残します。</p>
+<p>内部の仕様、ログ、顧客データ、非公開の更新計画を持ち出しません。私用AIへ内部資料を入力して教材化する方法も避けます。自主学習は独立した架空入力で行い、実務経験を説明するときは組織が認める範囲へ一般化します。</p>
+<aside class="blk blk--insight"><p class="blk__lbl">エージェントベストの見解</p><p>経験を説明するときは、独立環境での再演習と、本番の保守や運用を分けるのが大切です。この教材は二つの小さな処理へ四入力を与えた範囲だけで、業務製品を更新していません。本人が変更条件と期待・観測を照合したなら、その検証工程を具体的に示す方法を勧めます。現職で手順の版や照会事項を整理する選択にも理があります。全例一致をあらゆる入力の保証にせず、未確認を次の演習へ残しましょう。資格や作例で採用は保証されず、応募先の実務要件は別に確かめます。技術担当の更新や管理担当の承認を本人の技能へ含めず、実際に行った確認と予定を区別して説明します。</p></aside>
+<p>応募書類では、独立した架空仕様の確認を行う自主学習と明示します。本人の実務へ置き換える際は事実を確認し、未実施の保守、本番更新、改善成果は削除します。<a href="../apply.html">今後の働き方を相談する</a>際も、現職継続を含めて整理できます。</p>
+<h2>まとめとよくある質問</h2>
+<p>一度できた作業は、環境と仕様、入力条件を残し、変更時に影響を見て再確認します。期待と観測、実施と予定、演習と本番を分けることで、現在の技能の範囲を説明できます。</p>
+<h3>更新情報を読めば技能を更新したことになりますか？</h3>
+<p>情報を確認した段階です。対象作業への影響を整理し、必要な範囲を再演習します。変更案内の理解と、実際の作業確認を分けて残してください。</p>
+<h3>以前と結果が違えば不具合ですか？</h3>
+<p>対象の仕様を確認します。教材の空文字と負数はV2で扱いを変える設定です。変わるべき結果と、変えない機能の結果を分けて照合します。</p>
+<h3>独立環境で確認すれば本番も更新できますか？</h3>
+<p>本番の反映には別の権限と手順があります。教材の確認を本番運用の保証にせず、関係担当の確認と承認、未検証の条件を区別してください。</p>
+<section class="sources"><h2>出典</h2><ol><li><a href="https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf" target="_blank" rel="noopener noreferrer">ISTQB Certified Tester Foundation Level Syllabus v4.0.1</a></li><li><a href="https://docs.python.org/3.13/whatsnew/3.13.html" target="_blank" rel="noopener noreferrer">Python Documentation What’s New In Python 3.13</a></li></ol></section>
+</article>
+<div class="author"><p class="author__lbl">監修</p>
+<p class="author__name"><a href="https://www.agent-best.net/profile" target="_blank" rel="noopener">松岡 良次</a></p>
+<p class="author__bio">株式会社エージェントベスト代表。大手人材会社およびスタートアップ人材企業にて、IT・スタートアップ・メガベンチャー企業の採用支援に従事。独立後はIT・スタートアップ・コンサル領域に特化し、20〜30代のキャリア支援を行う。（厚生労働大臣許可 13-ユ-316964）</p></div>
+<section class="related"><h2>関連する記事</h2><div class="cards"><a class="card" href="skill3-evidence-boundary.html"><div class="th" style="--th:#BE185D" aria-hidden="true"><img src="images/generated-skills-800.webp" srcset="images/generated-skills-480.webp 480w, images/generated-skills-800.webp 800w, images/generated-skills-1200.webp 1200w" sizes="(max-width:640px) 45vw, 320px" width="1200" height="800" alt="" loading="lazy" decoding="async"><span class="th__cat">資格・スキル</span><span class="th__ch">共</span><span class="th__kw">共同成果の分担説明</span></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">チームで作った成果物の担当範囲を示す｜作成・検査・承認の区分</p></div></a><a class="card" href="skill3-practice-rubric.html"><div class="th" style="--th:#BE185D" aria-hidden="true"><img src="images/generated-skills-800.webp" srcset="images/generated-skills-480.webp 480w, images/generated-skills-800.webp 800w, images/generated-skills-1200.webp 1200w" sizes="(max-width:640px) 45vw, 320px" width="1200" height="800" alt="" loading="lazy" decoding="async"><span class="th__cat">資格・スキル</span><span class="th__ch">学</span><span class="th__kw">学習成果物の品質評価</span></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">練習で作った資料を自分で採点する｜正確さ・再現性・説明の基準</p></div></a><a class="card" href="skill3-public-data-exercise.html"><div class="th" style="--th:#BE185D" aria-hidden="true"><img src="images/generated-skills-800.webp" srcset="images/generated-skills-480.webp 480w, images/generated-skills-800.webp 800w, images/generated-skills-1200.webp 1200w" sizes="(max-width:640px) 45vw, 320px" width="1200" height="800" alt="" loading="lazy" decoding="async"><span class="th__cat">資格・スキル</span><span class="th__ch">安</span><span class="th__kw">安全な自主演習の設計</span></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">公開データで実務を再現する｜利用条件と架空の業務課題の置き方</p></div></a><a class="card" href="skill3-skill-levels.html"><div class="th" style="--th:#BE185D" aria-hidden="true"><img src="images/generated-skills-800.webp" srcset="images/generated-skills-480.webp 480w, images/generated-skills-800.webp 800w, images/generated-skills-1200.webp 1200w" sizes="(max-width:640px) 45vw, 320px" width="1200" height="800" alt="" loading="lazy" decoding="async"><span class="th__cat">資格・スキル</span><span class="th__ch">技</span><span class="th__kw">技能の遂行範囲</span></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">触ったことがあると一人で運用できるを分ける｜操作・検証・保守の自己点検</p></div></a><a class="card" href="skill-ai-shikaku.html"><div class="th" style="--th:#BE185D" aria-hidden="true"><img src="images/generated-skills-800.webp" srcset="images/generated-skills-480.webp 480w, images/generated-skills-800.webp 800w, images/generated-skills-1200.webp 1200w" sizes="(max-width:640px) 45vw, 320px" width="1200" height="800" alt="" loading="lazy" decoding="async"><span class="th__cat">資格・スキル</span><span class="th__ch">資</span><span class="th__kw">資格（追加）</span></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年11月時点</span></p><p class="card__t">AI・生成AIの資格と公務員の転職</p></div></a><a class="card" href="skill-aws.html"><div class="th" style="--th:#BE185D" aria-hidden="true"><img src="images/generated-skills-800.webp" srcset="images/generated-skills-480.webp 480w, images/generated-skills-800.webp 800w, images/generated-skills-1200.webp 1200w" sizes="(max-width:640px) 45vw, 320px" width="1200" height="800" alt="" loading="lazy" decoding="async"><span class="th__cat">資格・スキル</span><span class="th__ch">資</span><span class="th__kw">資格</span></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年9月時点</span></p><p class="card__t">AWS認定｜クラウド調達の経験を技術側へ広げる</p></div></a></div><p class="related__more"><a href="./#cat-skill">資格・スキルの記事をもっと見る &rarr;</a></p></section>
+<section class="cta"><h2>「自分の経験に、どこで値段が付くのか」から相談できます</h2>
+<p>在職中でも、情報収集だけでも構いません。応募する求人が決まっていない段階のほうが、むしろ整理する意味があります。ご利用はすべて無料です。</p>
+<div class="cta__btns"><a class="cta__pri" href="../apply.html">無料で相談する</a>
+<a class="cta__sec" href="../">求人を見る</a>
+<a class="cta__sec" href="https://line.me/R/ti/p/@697nxhbt" target="_blank" rel="noopener noreferrer" data-line-cta="media-cta">LINEで相談する</a></div></section>
+</div>
+<aside class="side" aria-label="サイドバー">
+<section class="side__box"><h2 class="side__h">資格・スキルの記事</h2><div class="side__mini"><a class="mini" href="skill-boki3.html"><div class="th" style="--th:#BE185D" aria-hidden="true"><img src="images/generated-skills-800.webp" srcset="images/generated-skills-480.webp 480w, images/generated-skills-800.webp 800w, images/generated-skills-1200.webp 1200w" sizes="(max-width:640px) 45vw, 320px" width="1200" height="800" alt="" loading="lazy" decoding="async"><span class="th__cat">資格・スキル</span><span class="th__ch">資</span><span class="th__kw">資格</span></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年9月時点</span></p><p class="card__t">簿記3級は公務員の転職に効くか</p></div></a><a class="mini" href="skill-boki2.html"><div class="th" style="--th:#BE185D" aria-hidden="true"><img src="images/generated-skills-800.webp" srcset="images/generated-skills-480.webp 480w, images/generated-skills-800.webp 800w, images/generated-skills-1200.webp 1200w" sizes="(max-width:640px) 45vw, 320px" width="1200" height="800" alt="" loading="lazy" decoding="async"><span class="th__cat">資格・スキル</span><span class="th__ch">資</span><span class="th__kw">資格</span></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年9月時点</span></p><p class="card__t">簿記2級を取る意味と、効いてくる転職先</p></div></a><a class="mini" href="skill-fp.html"><div class="th" style="--th:#BE185D" aria-hidden="true"><img src="images/generated-skills-800.webp" srcset="images/generated-skills-480.webp 480w, images/generated-skills-800.webp 800w, images/generated-skills-1200.webp 1200w" sizes="(max-width:640px) 45vw, 320px" width="1200" height="800" alt="" loading="lazy" decoding="async"><span class="th__cat">資格・スキル</span><span class="th__ch">資</span><span class="th__kw">資格</span></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年9月時点</span></p><p class="card__t">FP技能士は公務員の転職で評価されるか</p></div></a><a class="mini" href="skill-takken.html"><div class="th" style="--th:#BE185D" aria-hidden="true"><img src="images/generated-skills-800.webp" srcset="images/generated-skills-480.webp 480w, images/generated-skills-800.webp 800w, images/generated-skills-1200.webp 1200w" sizes="(max-width:640px) 45vw, 320px" width="1200" height="800" alt="" loading="lazy" decoding="async"><span class="th__cat">資格・スキル</span><span class="th__ch">資</span><span class="th__kw">資格</span></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年9月時点</span></p><p class="card__t">宅地建物取引士｜取ると開く求人の範囲</p></div></a><a class="mini" href="skill-shindanshi.html"><div class="th" style="--th:#BE185D" aria-hidden="true"><img src="images/generated-skills-800.webp" srcset="images/generated-skills-480.webp 480w, images/generated-skills-800.webp 800w, images/generated-skills-1200.webp 1200w" sizes="(max-width:640px) 45vw, 320px" width="1200" height="800" alt="" loading="lazy" decoding="async"><span class="th__cat">資格・スキル</span><span class="th__ch">資</span><span class="th__kw">資格</span></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年9月時点</span></p><p class="card__t">中小企業診断士｜公務員が取るときの現実的な道筋</p></div></a></div><p class="related__more"><a href="./#cat-skill">もっと見る &rarr;</a></p></section>
+<section class="side__box"><h2 class="side__h">カテゴリ</h2><ul class="side__cats"><li><a href="./#cat-city">自治体別</a><span>350本</span></li><li><a href="./#cat-dept">部署別</a><span>350本</span></li><li><a href="./#cat-senkou">選考対策</a><span>495本</span></li><li><a href="./#cat-industry">業界研究</a><span>380本</span></li><li><a href="./#cat-seido">制度とお金</a><span>625本</span></li><li><a href="./#cat-skill">資格・スキル</a><span>300本</span></li></ul></section>
+<div class="side__sticky"><section class="side__box side__cta"><h2 class="side__h">転職の相談</h2><p>在職中でも、情報収集だけでも構いません。ご利用はすべて無料です。</p><a class="cta__pri" href="../apply.html">無料で相談する</a><a class="cta__sec" href="../">求人を見る</a><a class="cta__sec" href="https://line.me/R/ti/p/@697nxhbt" target="_blank" rel="noopener noreferrer" data-line-cta="media-side">LINEで相談する</a></section></div>
+</aside>
+</div>
+</main>
+<footer class="site-foot"><div class="foot__inner">
+<strong>エージェントベストジョブ財政課転職 — 公務員のための求人サイト</strong><br>
+<span>人材紹介サービス「エージェントベスト」が運営しています。ご利用はすべて無料です（紹介手数料は採用企業からいただきます）。</span>
+<nav class="foot__links"><a href="../">財政課の転職求人</a><a href="../zukan.html">部署別 仕事ガイド</a>
+<a href="./">記事</a><a href="../apply.html">転職支援サービス</a><a href="../terms.html">利用規約</a>
+<a href="../privacy.html">プライバシーポリシー（人材紹介）</a><a href="../privacy-ad.html">プライバシーポリシー（求人広告）</a>
+<a href="https://www.agent-best.net/" target="_blank" rel="noopener">運営会社サイト</a></nav>
+<p class="foot__copy">&copy; 株式会社エージェントベスト</p><!-- ab-network:start --><nav class="abn" aria-label="エージェントベストのサイト一覧"><style>.abn{margin:32px 0 0;padding:24px 0 0;border-top:1px solid rgba(127,127,127,.28);font-size:13px;line-height:1.6;text-align:left;color:inherit}.abn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px 32px}.abn-h{margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:.06em;opacity:.9}.abn ul{list-style:none;margin:0;padding:0}.abn li{margin:0 0 4px;padding:0}.abn li:before{content:none}.abn a{color:inherit;opacity:.78;text-decoration:none;border:0;background:none}.abn a:hover,.abn a:focus-visible{opacity:1;text-decoration:underline}.abn-op{margin:16px 0 0;font-size:12px;opacity:.75}</style><div class="abn-grid"><div><p class="abn-h">転職のご相談（特化サイト）</p><ul><li><a href="https://lp.pmtenshoku.com/" target="_blank" rel="noopener">PM・プロジェクトマネージャーの転職</a></li><li><a href="https://eng.agent-best.net/" target="_blank" rel="noopener">エンジニアからコンサルへの転職</a></li><li><a href="https://lp.matenshoku.com/" target="_blank" rel="noopener">未経験からM&amp;A業界へ</a></li><li><a href="https://lp.consultenshoku.com/" target="_blank" rel="noopener">未経験からコンサルへ</a></li><li><a href="https://engineertenshoku.com/" target="_blank" rel="noopener">未経験からエンジニアへ</a></li><li><a href="https://lp.kumikomitenshoku.com/" target="_blank" rel="noopener">IoT・組込みエンジニアの転職</a></li><li><a href="https://fde.agent-best.net/" target="_blank" rel="noopener">FDE（フォワードデプロイドエンジニア）</a></li><li><a href="https://consultingcareerchange50.agent-best.net/" target="_blank" rel="noopener">コンサルファーム出身者の次のキャリア</a></li><li><a href="https://student.agent-best.net/" target="_blank" rel="noopener">学生のキャリア支援</a></li><li><a href="https://skill.agent-best.net/genba/" target="_blank" rel="noopener">医療・介護・現場の仕事からの転職</a></li><li><a href="https://n1.agent-best.net/" target="_blank" rel="noopener">日本在住・日本語N1の外国籍の方の転職</a></li></ul></div><div><p class="abn-h">求人・情報を探す</p><ul><li><a href="https://jobs.agent-best.net/" target="_blank" rel="noopener">中途・ハイクラスの求人</a></li><li><a href="https://skill.agent-best.net/" target="_blank" rel="noopener">未経験・第二新卒の求人</a></li><li><a href="https://shinsotsu.agent-best.net/" target="_blank" rel="noopener">新卒・インターンの求人</a></li><li><a href="https://freelanceanken.com/" target="_blank" rel="noopener">フリーランス案件（エンジニア・コンサル）</a></li><li><a href="https://www.pmtenshoku.com/" target="_blank" rel="noopener">PM転職の求人検索</a></li><li><a href="https://www.consultenshoku.com/" target="_blank" rel="noopener">コンサル転職の求人検索</a></li><li><a href="https://www.matenshoku.com/" target="_blank" rel="noopener">M&amp;A転職の求人検索</a></li><li><a href="https://www.eigyotenshoku.com/" target="_blank" rel="noopener">営業転職の求人検索</a></li><li><a href="https://www.kumikomitenshoku.com/" target="_blank" rel="noopener">IoT・組込み転職の求人検索</a></li><li><a href="https://www.agent-best.net/media/" target="_blank" rel="noopener">転職メディア</a></li><li><a href="https://www.agent-best.net/cases/" target="_blank" rel="noopener">転職事例集</a></li><li><a href="https://www.agent-hi-kaku.com/" target="_blank" rel="noopener">転職エージェント比較</a></li></ul></div><div><p class="abn-h">採用ご担当者さまへ</p><ul><li><a href="https://www.agent-best.net/business/" target="_blank" rel="noopener">人材紹介（求人のご依頼）</a></li><li><a href="https://scout.agent-best.net/" target="_blank" rel="noopener">スカウト代行</a></li><li><a href="https://offerboxapp.com/" target="_blank" rel="noopener">OfferBox運用代行</a></li><li><a href="https://green.agent-best.net/" target="_blank" rel="noopener">Green運用代行</a></li><li><a href="https://infra.agent-best.net/" target="_blank" rel="noopener">長期インターン採用（Infra）</a></li><li><a href="https://saiyo-media.agent-best.net/" target="_blank" rel="noopener">求人広告代理店（求人媒体の比較・申込）</a></li><li><a href="https://eraberusaiyodaiko.com/" target="_blank" rel="noopener">採用代行の担当者を選ぶ「エラベル」</a></li></ul></div></div><p class="abn-op">運営：<a href="https://www.agent-best.net/" target="_blank" rel="noopener">株式会社エージェントベスト</a></p></nav><!-- ab-network:end --></div></footer>
+<!-- ab-chat:start --><script src="/ab-chat.js" defer data-ab-chat data-site="zaiseika" data-mode="seeker" data-label="財政課転職"></script><!-- ab-chat:end --></body>
+</html>

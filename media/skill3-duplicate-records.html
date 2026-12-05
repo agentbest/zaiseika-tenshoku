@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index,follow">
+<title>重複レコードは消してよいか｜履歴と二重登録を分ける判定表｜財政課転職</title>
+<link rel="icon" href="../assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="canonical" href="https://zaiseikatenshoku.com/media/skill3-duplicate-records.html">
+<meta name="description" content="同じ番号の行でも、履歴や別イベントなら必要な記録です。架空の更新履歴と判定表を使い、重複候補の抽出、根拠確認、除外承認、件数検算を分ける方法を解説します。">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="エージェントベストジョブ財政課転職">
+<meta property="og:title" content="重複レコードは消してよいか｜履歴と二重登録を分ける判定表">
+<meta property="og:description" content="同じ番号の行でも、履歴や別イベントなら必要な記録です。架空の更新履歴と判定表を使い、重複候補の抽出、根拠確認、除外承認、件数検算を分ける方法を解説します。">
+<meta property="og:url" content="https://zaiseikatenshoku.com/media/skill3-duplicate-records.html">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://zaiseikatenshoku.com/media/images/generated-skills-1200.webp">
+<meta property="og:image:alt" content="本とノート、パソコンで学ぶ架空の人物のイラスト">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://zaiseikatenshoku.com/media/images/generated-skills-1200.webp">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1XXMP8Y1B4"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-1XXMP8Y1B4');</script>
+<style>:root{--paper:#F5F7FA;--surface:#FFFFFF;--surface-2:#EEF1F6;--ink:#161A26;--ink-2:#4A5261;--ink-3:#6E7686;
+--line:#DDE2EA;--line-2:#EAEEF4;--accent:#1E3A8A;--accent-soft:#E9EDF9;--accent-ink:#1B3374;
+--cta:#D6362A;--cta-ink:#FFF;--cta-hover:#B22A20;--r-card:14px;--r-pill:999px;
+--sans:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","YuGothic","Noto Sans JP",Meiryo,system-ui,sans-serif;--maxw:800px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0F131A;--surface:#171C26;--surface-2:#1F2530;
+--ink:#EAEEF5;--ink-2:#B4BCCA;--ink-3:#828C9E;--line:#2A313D;--line-2:#232A35;--accent:#8FA6F0;
+--accent-soft:#1B2338;--accent-ink:#BFCDFA;--cta:#D6392C;--cta-hover:#E44D3D}}
+:root[data-theme="dark"]{--paper:#0F131A;--surface:#171C26;--surface-2:#1F2530;--ink:#EAEEF5;--ink-2:#B4BCCA;
+--ink-3:#828C9E;--line:#2A313D;--line-2:#232A35;--accent:#8FA6F0;--accent-soft:#1B2338;--accent-ink:#BFCDFA;--cta:#D6392C;--cta-hover:#E44D3D}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.9;-webkit-text-size-adjust:100%}
+a{color:var(--accent-ink)}
+.topbar{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.topbar__inner{max-width:1080px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:inherit}
+.brand__mark{width:30px;height:30px;border-radius:7px}
+.brand__name{display:block;font-weight:800;font-size:15px;letter-spacing:.02em}
+.brand__sub{display:block;font-size:10px;color:var(--ink-3);letter-spacing:.12em}
+.gnav{display:flex;gap:16px;margin-left:auto;flex-wrap:wrap}
+.gnav a{font-size:13.5px;color:var(--ink-2);text-decoration:none}
+.gnav a[aria-current]{color:var(--accent-ink);font-weight:700}
+.btn-head{background:var(--cta);color:var(--cta-ink);text-decoration:none;font-size:13px;font-weight:700;padding:8px 14px;border-radius:var(--r-pill);white-space:nowrap}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:22px 16px 56px}
+.crumb{font-size:12px;color:var(--ink-3);margin-bottom:14px}
+.crumb a{color:var(--ink-3)}
+.post__eyebrow{display:inline-block;font-size:11.5px;letter-spacing:.08em;color:var(--accent-ink);background:var(--accent-soft);padding:4px 10px;border-radius:var(--r-pill);margin:0 0 10px}
+h1{font-size:27px;line-height:1.5;letter-spacing:.01em;margin:0 0 12px}
+.post__meta{font-size:12px;color:var(--ink-3);margin:0 0 26px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+h2{font-size:20px;line-height:1.55;margin:38px 0 12px;padding-left:11px;border-left:4px solid var(--accent)}
+h3{font-size:16.5px;margin:26px 0 8px}
+p{margin:0 0 16px}
+ul,ol{margin:0 0 18px;padding-left:1.35em}
+li{margin-bottom:7px}
+.tw{overflow-x:auto;margin:0 0 20px}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:420px}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:var(--surface-2);font-weight:700}
+blockquote{margin:0 0 20px;padding:12px 16px;border-left:4px solid var(--line);background:var(--surface-2);border-radius:0 8px 8px 0;color:var(--ink-2)}
+blockquote p:last-child{margin-bottom:0}
+.blk{border-radius:var(--r-card);padding:16px 18px;margin:24px 0}
+.blk p:last-child{margin-bottom:0}
+.blk__lbl{font-size:11.5px;letter-spacing:.08em;font-weight:800;margin:0 0 7px}
+.blk--insight{background:var(--accent-soft);border:1px solid var(--accent)}
+.blk--insight .blk__lbl{color:var(--accent-ink)}
+.blk--note{background:var(--surface-2);border:1px solid var(--line)}
+.blk--note .blk__lbl{color:var(--ink-3)}
+.blk--cta{background:var(--surface);border:1px dashed var(--accent)}
+.sources{margin:34px 0 0;padding:15px 17px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card)}
+.sources h2{font-size:14px;margin:0 0 8px;padding:0;border:0}
+.sources ol{margin:0;font-size:13px;color:var(--ink-2)}
+.author{margin:30px 0 0;padding:16px 18px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--surface)}
+.author__lbl{font-size:11px;letter-spacing:.1em;color:var(--ink-3);margin:0 0 3px}
+.author__name{font-size:16px;font-weight:800;margin:0 0 7px}
+.author__bio{font-size:13px;line-height:1.85;color:var(--ink-2);margin:0}
+.related{margin:34px 0 0}
+.related h2{font-size:15px;margin:0 0 10px;padding:0;border:0}
+.related ul,.idx__grp ul{list-style:none;padding:0;margin:0}
+.related li,.idx__grp li{border-bottom:1px solid var(--line-2);padding:9px 0;margin:0}
+.related a,.idx__grp a{font-size:14px;text-decoration:none}
+.related a:hover,.idx__grp a:hover{text-decoration:underline}
+.cta{margin:38px 0 0;padding:22px 20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);text-align:center}
+.cta h2{font-size:18px;margin:0 0 9px;padding:0;border:0}
+.cta p{font-size:13.5px;color:var(--ink-2)}
+.cta__btns{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.cta__pri{background:var(--cta);color:#fff;text-decoration:none;font-weight:700;padding:11px 22px;border-radius:var(--r-pill)}
+.cta__sec{background:var(--surface-2);color:var(--ink);text-decoration:none;font-weight:700;padding:11px 18px;border-radius:var(--r-pill)}
+.site-foot{background:var(--surface);border-top:1px solid var(--line);margin-top:44px}
+.foot__inner{max-width:1080px;margin:0 auto;padding:24px 16px;font-size:12.5px;color:var(--ink-2)}
+.foot__links{display:flex;flex-wrap:wrap;gap:12px;margin:11px 0}
+.foot__links a{color:var(--ink-2);text-decoration:none}
+.foot__copy{color:var(--ink-3);margin:0}
+.idx__grp{margin:30px 0 0}
+.idx__grp h2{font-size:17px}
+.idx__cnt{font-size:12px;color:var(--ink-3);font-weight:400;margin-left:8px}
+@media(max-width:640px){h1{font-size:22px}h2{font-size:18px}.wrap{padding:18px 14px 44px}}
+.wrap--wide{max-width:1080px}
+.layout{display:grid;gap:36px;grid-template-columns:minmax(0,1fr)}
+.layout>*{min-width:0}
+@media(min-width:1024px){.layout{grid-template-columns:minmax(0,1fr) 300px}.layout--post{grid-template-columns:minmax(0,720px) 300px;justify-content:space-between}}
+.tabs{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;margin:0 0 22px;padding:2px 0 8px;border-bottom:1px solid var(--line)}
+.tabs a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--ink-2);text-decoration:none;background:var(--surface);border:1px solid var(--line);padding:6px 13px;border-radius:var(--r-pill);white-space:nowrap}
+.tabs a:hover{color:var(--accent-ink);border-color:var(--accent)}
+.tabs a[aria-current]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.tabs__n{font-weight:400;opacity:.75;margin-left:4px;font-size:11.5px}
+.sec{margin:0 0 38px}
+.sec__h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:18px;line-height:1.5;margin:0 0 14px;padding:0 0 8px;border:0;border-bottom:2px solid var(--ink)}
+.sec__h .idx__cnt{margin-left:0}
+.sec__more{margin-left:auto;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}
+.sec__more:hover{text-decoration:underline}
+.sec__dot{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--th);align-self:center}
+.th{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;color:#fff;background:var(--th);background:linear-gradient(135deg,var(--th),color-mix(in srgb,var(--th) 62%,#000));display:flex;flex-direction:column;justify-content:flex-end;padding:10px 12px}
+.th__cat{position:absolute;top:9px;left:10px;font-size:10.5px;font-weight:800;letter-spacing:.06em;background:rgba(255,255,255,.2);padding:2px 8px;border-radius:var(--r-pill)}
+.th__ch{position:absolute;right:-6px;bottom:-22px;font-size:96px;font-weight:900;line-height:1;opacity:.14}
+.th__kw{position:relative;font-size:17px;font-weight:800;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.card{display:flex;flex-direction:column;gap:9px;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:10px}
+.card:hover{border-color:var(--accent)}
+.card:hover .card__t{text-decoration:underline}
+.card__meta{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:11.5px;color:var(--ink-3);margin:0}
+.lbl{font-weight:700;color:var(--accent-ink)}
+.card__t{font-size:14px;font-weight:700;line-height:1.6;margin:0;color:var(--ink);overflow-wrap:anywhere}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:14px}
+.feat{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:720px){.feat{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}}
+.feat__big .th{aspect-ratio:16/9}
+.feat__big .th__kw{font-size:24px}
+.feat__big .card__t{font-size:17px}
+.feat__list{display:grid;gap:10px;align-content:start}
+.mini{display:grid;grid-template-columns:104px minmax(0,1fr);gap:11px;align-items:start;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px}
+.mini:hover{border-color:var(--accent)}
+.mini:hover .card__t{text-decoration:underline}
+.mini .th{padding:6px 7px;border-radius:7px}
+.mini .th__cat{display:none}
+.mini .th__ch{font-size:54px;bottom:-12px}
+.mini .th__kw{font-size:12px}
+.mini .card__t{font-size:13px;line-height:1.55}
+.mini .card__meta{margin:0 0 3px}
+.more{margin:14px 0 0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card)}
+.more>summary{cursor:pointer;padding:11px 16px;font-size:13.5px;font-weight:700;color:var(--accent-ink)}
+.more__body{padding:0 16px 10px}
+.more__body h3{font-size:14px;margin:16px 0 4px;scroll-margin-top:70px}
+.more__body ul{list-style:none;padding:0;margin:0}
+.more__body li{border-bottom:1px solid var(--line-2);padding:7px 0;margin:0;font-size:14px;line-height:1.7}
+.more__body a{text-decoration:none}
+.more__body a:hover{text-decoration:underline}
+[id^="cat-"]{scroll-margin-top:70px}
+.side{display:flex;flex-direction:column;gap:22px}
+.side__box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:14px 16px}
+.side__h{font-size:14px;font-weight:800;margin:0 0 8px;padding:0 0 7px;border:0;border-bottom:1px solid var(--line)}
+.side__rank{list-style:none;counter-reset:r;padding:0;margin:0}
+.side__rank li{counter-increment:r;display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;padding:8px 0;margin:0;border-bottom:1px solid var(--line-2);font-size:13px;line-height:1.6}
+.side__rank li:last-child{border-bottom:0}
+.side__rank li::before{content:counter(r);font-weight:900;color:var(--accent-ink);font-size:15px;line-height:1.4}
+.side__rank a,.side__cats a{text-decoration:none;color:var(--ink)}
+.side__rank a:hover,.side__cats a:hover{text-decoration:underline;color:var(--accent-ink)}
+.side__cats{list-style:none;padding:0;margin:0}
+.side__cats li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;margin:0;border-bottom:1px solid var(--line-2);font-size:13.5px}
+.side__cats li:last-child{border-bottom:0}
+.side__cats span{color:var(--ink-3);font-size:12px}
+.side__mini{display:grid;gap:9px}
+.side__mini .mini{grid-template-columns:84px minmax(0,1fr);padding:6px;border-radius:10px}
+.side__mini .th__kw{font-size:11px}
+.side__mini .card__t{font-size:12.5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips a{font-size:12px;color:var(--ink-2);text-decoration:none;background:var(--surface-2);padding:4px 10px;border-radius:var(--r-pill)}
+.chips a:hover{color:var(--accent-ink);text-decoration:underline}
+.side__cta{background:var(--accent-soft);border-color:var(--accent)}
+.side__cta p{font-size:13px;line-height:1.75;color:var(--ink-2);margin:0 0 10px}
+.side__cta .cta__pri,.side__cta .cta__sec{display:block;text-align:center;font-size:13.5px;padding:9px 12px;margin-top:7px}
+@media(min-width:1024px){.side__sticky{position:sticky;top:76px}}
+.post__tags{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:0 0 10px}
+.post__tags .post__eyebrow{margin:0}
+.post__date{font-size:12px;color:var(--ink-3)}
+.related .cards{margin-top:4px}
+.related__more{margin:14px 0 0;text-align:right;font-size:13.5px;font-weight:700}
+.related__more a{text-decoration:none}
+.related__more a:hover{text-decoration:underline}
+.article-visual{margin:24px 0 30px}.article-visual img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:12px;background:var(--surface-2)}
+.article-visual figcaption{font-size:11px;line-height:1.7;color:var(--ink-3);margin-top:8px}.article-visual figcaption a{color:inherit;text-underline-offset:2px}
+.article-visual--inline{margin:34px 0}.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.th::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,25,40,.08) 10%,rgba(10,25,40,.78) 100%)}
+.th__cat,.th__kw{z-index:1}.th__cat{background:rgba(10,25,40,.72)}.th__ch{display:none}
+@media(max-width:640px){.topbar__inner{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px}.brand{min-width:0}.brand__mark{flex-shrink:0}.brand__name,.brand__sub{white-space:nowrap}.btn-head{grid-column:2;grid-row:1;font-size:12px;padding:8px 12px}.gnav{grid-column:1/-1;grid-row:2;margin:0;gap:5px 14px}.gnav a{font-size:12px}}.ajobs{margin:36px 0;padding:20px 20px 14px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px}.ajobs__h{margin:0;font-size:17px;font-weight:700;color:var(--ink);line-height:1.5}.ajobs__lead{margin:4px 0 14px;font-size:13px;color:var(--ink-3);line-height:1.7}.ajobs__list{display:grid;gap:10px}.ajob{display:block;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);transition:border-color .15s}.ajob:hover,.ajob:focus-visible{border-color:var(--accent)}.ajob>span{display:block}.ajob__co{font-size:12px;color:var(--ink-3);line-height:1.5}.ajob__t{font-size:15px;font-weight:700;line-height:1.55;margin:2px 0 4px}.ajob__m{font-size:12.5px;color:var(--ink-2);line-height:1.6}.ajob__m i{font-style:normal;margin:0 4px;opacity:.5}.ajob__tags{margin-top:6px}.ajob__tags b{display:inline-block;font-weight:600;font-size:11px;padding:1px 8px;margin:0 6px 4px 0;border-radius:99px;background:var(--accent-soft);color:var(--accent-ink)}.ajob__go{margin-top:4px;font-size:12.5px;font-weight:700;color:var(--accent-ink)}.ajobs__more{margin:12px 0 0;text-align:right;font-size:13px}.ajobs__more a{font-weight:700}</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"重複レコードは消してよいか｜履歴と二重登録を分ける判定表","description":"同じ番号の行でも、履歴や別イベントなら必要な記録です。架空の更新履歴と判定表を使い、重複候補の抽出、根拠確認、除外承認、件数検算を分ける方法を解説します。","mainEntityOfPage":"https://zaiseikatenshoku.com/media/skill3-duplicate-records.html","image":["https://zaiseikatenshoku.com/media/images/generated-skills-1200.webp"],"author":{"@type":"Organization","name":"株式会社エージェントベスト"},"publisher":{"@type":"Organization","name":"エージェントベストジョブ財政課転職"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"財政課の転職求人","item":"https://zaiseikatenshoku.com/"},{"@type":"ListItem","position":2,"name":"記事","item":"https://zaiseikatenshoku.com/media/"},{"@type":"ListItem","position":3,"name":"重複レコードは消してよいか｜履歴と二重登録を分ける判定表","item":"https://zaiseikatenshoku.com/media/skill3-duplicate-records.html"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"すべての列が同じなら削除してよいですか","acceptedAnswer":{"@type":"Answer","text":"二重取込か、同じ内容の別イベントかを原資料の仕様で確認します。原本の削除と、派生した集計用データからの除外も別の判断です。権限と保存の規程に従います。"}},{"@type":"Question","name":"日付が新しい行だけ残せばよいですか","acceptedAnswer":{"@type":"Answer","text":"現在状態を作る目的なら、版や承認の規則も含めて選定条件を決めます。履歴表自体から過去を消すこととは分けてください。同日時の矛盾は日付だけでは解決しません。"}},{"@type":"Question","name":"候補を抽出しただけでも経験として説明できますか","acceptedAnswer":{"@type":"Answer","text":"本人が行った比較、抽出、照会、記録を示せます。判断や実装を他者が行った場合は分担を明記し、学習で作った処理とも分けます。"}}]}]</script>
+</head>
+<body>
+<header class="topbar"><div class="topbar__inner">
+<a class="brand" href="../" aria-label="エージェントベストジョブ財政課転職トップ">
+<img class="brand__mark" src="../assets/mark.png" alt="" aria-hidden="true">
+<span><span class="brand__name"><span style="display:block;font-size:10px;line-height:1.5">エージェントベストジョブ</span>財政課転職</span><span class="brand__sub">PUBLIC &rarr; PRIVATE</span></span></a>
+<nav class="gnav" aria-label="メインメニュー">
+<a href="../">求人を探す</a>
+<a href="../zukan.html">部署別 仕事ガイド</a>
+<a href="./" aria-current="page">記事</a>
+<a href="../apply.html">転職支援サービス</a></nav>
+<a class="btn-head" href="../apply.html">無料で相談する</a></div></header>
+<main class="wrap wrap--wide">
+<nav class="tabs" aria-label="記事のカテゴリ"><a href="./">すべて</a><a href="./#cat-city">自治体別<span class="tabs__n">350</span></a><a href="./#cat-dept">部署別<span class="tabs__n">350</span></a><a href="./#cat-senkou">選考対策<span class="tabs__n">495</span></a><a href="./#cat-industry">業界研究<span class="tabs__n">380</span></a><a href="./#cat-seido">制度とお金<span class="tabs__n">625</span></a><a href="./#cat-skill">資格・スキル<span class="tabs__n">300</span></a></nav>
+<nav class="crumb"><a href="../">財政課の転職求人</a> &rsaquo; <a href="./">記事</a> &rsaquo; <a href="./#cat-skill">資格・スキル</a></nav>
+<div class="layout layout--post">
+<div>
+<article class="post">
+<div class="post__tags"><p class="post__eyebrow">資格・スキル / データ品質</p><span class="post__date">2026年12月時点の情報</span></div>
+<h1>重複レコードは消してよいか｜履歴と二重登録を分ける判定表</h1>
+<p class="post__meta">2026-12時点の公開情報にもとづきます。制度や募集要項は変わることがあるため、手続きの前に各機関の公式情報をご確認ください。</p>
+<figure class="article-visual article-visual--hero"><img src="images/generated-skills-800.webp" srcset="images/generated-skills-480.webp 480w, images/generated-skills-800.webp 800w, images/generated-skills-1200.webp 1200w" sizes="(max-width:760px) calc(100vw - 28px), 720px" width="1200" height="800" alt="本とノート、パソコンで学ぶ架空の人物のイラスト" loading="eager" decoding="async" fetchpriority="high"><figcaption>AI生成イラスト（テーマのイメージ）。記事で扱う自治体・企業・人物の実写ではありません。</figcaption></figure>
+<p>同じ番号や同じ内容の行が見つかっても、すぐに削除してよいとは限りません。更新履歴、繰り返し発生した別のイベント、二重取込、矛盾する登録では、残す理由も確認先も異なります。必要な行を消さず、処理の根拠を説明できる状態にすることが、重複候補の点検の目的です。</p>
+<p>公務で台帳や受付一覧の不一致を確認した経験は、民間のデータ整備や品質管理の工程と比較できます。ただし、候補を抽出したことと、削除を判断したこと、処理を実装したことは分けて示します。</p>
+<p>本記事は2026年12月時点の公開情報にもとづきます。確認日は2026年12月5日です。以下のID、状態、件数、確認結果はすべて独立した架空の学習例で、実際の業務データや採用事例ではありません。</p>
+<h2>重複を調べる前に、表の役割を書く</h2>
+<p>顧客や拠点ごとに一行を持つ台帳と、対象の更新を行ごとに残す履歴表では、同じIDが複数回出る意味が違います。履歴表に対して対象IDだけで重複削除すると、過去の経過や再処理の記録を失うことがあります。</p>
+<p>今回の例は「対象の状態が更新されたイベントを残す履歴表」です。一行は一イベントの一つの版と定義します。対象IDだけで一行にするための表ではありません。現在の状態だけを知りたい場合は、この履歴を元に別の出力を作る課題になります。</p>
+<p>先に、何のために行を減らすのかを確認してください。二重に取り込んだ同じ記録を集計用の複製から除外するのか、履歴から最新状態を抽出するのかでは、条件が異なります。行数を減らすこと自体を成果にしません。</p>
+<h2>比較する列を選ぶと、重複の範囲が変わる</h2>
+<p>MicrosoftのPower Query資料では、重複する値を持つ行を抽出して確認したり、選んだ列に基づいて重複を削除したりできます。機能は一致を判定しますが、その一致が不要な記録を意味するかまでは決めません。</p>
+<p>対象IDだけを比べる、イベントIDと版を比べる、すべての業務項目を比べる、という選択で候補は変わります。ファイル取込時に付けた行番号まで含めると、業務内容が同じでも全行が異なるように見えます。行番号は元へ戻るために残し、重複判定の業務列とは分けます。</p>
+<p>同資料は大文字と小文字を区別すると説明しています。比較前の変換を行うなら、大小文字を区別しなくてよいという業務上の根拠が必要です。機能の設定だけで、識別子の意味を変えないようにします。</p>
+<h2>七行の架空履歴を、削除せずに並べる</h2>
+<div class="tw"><table>
+<thead><tr><th>元行ID</th><th>対象ID</th><th>イベントID</th><th>版</th><th>更新日</th><th>状態</th></tr></thead><tbody>
+<tr><td>L01</td><td>A01</td><td>U01</td><td>1</td><td>2026-01-05</td><td>確認中</td></tr>
+<tr><td>L02</td><td>A01</td><td>U01</td><td>1</td><td>2026-01-05</td><td>確認中</td></tr>
+<tr><td>L03</td><td>A01</td><td>U01</td><td>2</td><td>2026-02-01</td><td>完了</td></tr>
+<tr><td>L04</td><td>B02</td><td>U02</td><td>1</td><td>2026-02-10</td><td>確認中</td></tr>
+<tr><td>L05</td><td>B02</td><td>U03</td><td>1</td><td>2026-02-10</td><td>確認中</td></tr>
+<tr><td>L06</td><td>C03</td><td>U04</td><td>1</td><td>2026-02-11</td><td>確認中</td></tr>
+<tr><td>L07</td><td>C03</td><td>U04</td><td>1</td><td>2026-02-11</td><td>差戻し</td></tr>
+</tbody></table></div>
+<p>L01とL02は、元行ID以外が一致しています。L03は同じ対象・イベントでも版と状態が違います。L04とL05は同じ日・対象・状態ですがイベントIDが異なります。L06とL07は同一イベントの同じ版なのに状態が矛盾しています。</p>
+<p>見た目が似た行を一つの分類にまとめず、候補として別々に調べます。現在状態だけが欲しいからと、L03以外を削除する処理は、この履歴の整理とは別です。履歴を保持する出力と、時点を指定した集計用の出力を分けられます。</p>
+<p><a href="../apply.html">担当した点検と判断範囲を整理する</a>ときは、候補の発見、原資料の照会、除外案の作成、承認を別に示せます。ご利用は無料です（紹介手数料は採用企業の負担）。</p>
+<figure class="article-visual article-visual--inline"><img src="images/photo-technology-800.webp" srcset="images/photo-technology-480.webp 480w, images/photo-technology-800.webp 800w, images/photo-technology-1200.webp 1200w" sizes="(max-width:760px) calc(100vw - 28px), 720px" width="1200" height="800" alt="コードを表示したノートパソコンと作業机" loading="lazy" decoding="async"><figcaption>写真：<a href="https://www.pexels.com/photo/modern-workspace-with-laptop-and-code-display-34804003/" target="_blank" rel="noopener noreferrer">Daniil Komov / Pexels</a>（<a href="https://www.pexels.com/license/" target="_blank" rel="noopener noreferrer">利用条件</a>）。記事で扱う自治体・企業・人物の実写ではありません。</figcaption></figure>
+<h2>記入済みの判定表で根拠をそろえる</h2>
+<p>この架空例では、次の確認結果が得られた設定にします。実際の職場で同じ確認が不要になるという意味ではありません。</p>
+<div class="tw"><table>
+<thead><tr><th>候補</th><th>この例で確認したこと</th><th>分類</th><th>作業用出力の扱い</th></tr></thead><tbody>
+<tr><td>L01・L02</td><td>同じ配信記録を二回取込。管理担当が二重取込と確認</td><td>同一記録の二重取込</td><td>L01を採用しL02を除外対象にする</td></tr>
+<tr><td>L01・L03</td><td>元システムで版1から版2への更新を確認</td><td>更新履歴</td><td>両方を保持</td></tr>
+<tr><td>L04・L05</td><td>別々の更新イベントとして記録されていると確認</td><td>別イベント</td><td>両方を保持</td></tr>
+<tr><td>L06・L07</td><td>どちらが正しい状態か根拠未確認</td><td>矛盾する登録</td><td>両方を保留一覧で保持</td></tr>
+</tbody></table></div>
+<p>L01・L02のうちどちらを作業用出力へ採るかも、明示した規則が必要です。例では内容が同一と確認できた上で、取込履歴上の元行IDを使ってL01を残すと管理担当が承認した設定です。行の順番で何となく残したことにはしません。</p>
+<p>この表は候補ごとの比較なので、L01が二つの行に登場します。表の行数を足して元データの件数と検算するものではありません。元行IDごとの最終処理を別にまとめます。</p>
+<h2>原本の削除と、集計用出力からの除外を分ける</h2>
+<p>例では原本七行をそのまま保存します。作業用の派生データからL02だけを除外し、履歴を含む六行を保持します。そのうちL06とL07の二行は矛盾が解消していないため、確定した状態として使わず保留にします。</p>
+<p>記録として保持するか、現在状態の集計へ使うか、原システムを修正するかは別の判断です。保留一覧へ移したからといって原本から消す必要はありません。逆に、原本に存在するからといって、未確定の状態をそのまま集計に採用する理由にもなりません。</p>
+<p>保存期間や削除権限は組織の規程・契約等を確認します。学習上の除外規則を、実務の保存や廃棄へそのまま適用しないでください。点検者が原システムの値を直せないなら、確認材料をまとめて権限を持つ担当者へ渡します。</p>
+<aside class="blk blk--insight"><p class="blk__lbl">エージェントベストの見解</p><p>重複を減らした経験は、削除件数だけで説明するより、残す必要がある行と確認が要る行を区別した工程から示すことを勧めます。履歴を調べた、二重取込の根拠を確認した、矛盾を保留にしたという行動は別々に説明できます。本人が抽出と照会までを担当したなら、最終承認や原システムの修正まで自分の成果に含めなくてよい方法です。民間のマスタ整備や品質点検に接点があっても、データベースの設計・実装を経験済みと補いません。学習の作例は、実務と別に、比較列と除外条件をどう決めたかを示す材料にできます。削除できなかった理由も説明対象です。</p></aside>
+<aside class="ajobs" aria-label="公務員の経験が活きる求人"><p class="ajobs__h">公務員の経験が活きる求人</p><p class="ajobs__lead">行政・公共の仕事に近い求人から選んでいます。</p><div class="ajobs__list"><a class="ajob" href="../job/recHMXp4FLrQxCedN/"><span class="ajob__co">ライフイズテック株式会社</span><span class="ajob__t">【自治体向け新規事業／イノベーション人材育成事業】事業開発（事業責任者候補）</span><span class="ajob__m">新規事業企画・事業開発（事業企画）<i aria-hidden="true">／</i>東京都</span><span class="ajob__tags"><b>行政が相手</b><b>リモート可</b></span><span class="ajob__go">求人を見る &rarr;</span></a><a class="ajob" href="../job/recAJm6BvuwfNxMBk/"><span class="ajob__co">パーソルビジネスプロセスデザイン株式会社</span><span class="ajob__t">L_【梅田】自治体・官公庁向け_公共ソリューション営業_ BPO・DX経験者歓迎【BPO事業本部】＜全国転勤＞</span><span class="ajob__m">法人営業（営業）<i aria-hidden="true">／</i>大阪府<i aria-hidden="true">／</i>559〜597万円</span><span class="ajob__tags"><b>行政が相手</b></span><span class="ajob__go">求人を見る &rarr;</span></a><a class="ajob" href="../job/recRibKxPxr8kNO40/"><span class="ajob__co">株式会社POTETO Design</span><span class="ajob__t">BtoG(行政)のソリューション営業／経験1年以上／あなたの営業力で行政情報を国民に届ける／賞与あり</span><span class="ajob__m">法人営業（営業）<i aria-hidden="true">／</i>東京都<i aria-hidden="true">／</i>450〜650万円</span><span class="ajob__tags"><b>行政が相手</b><b>財政・会計が効く</b></span><span class="ajob__go">求人を見る &rarr;</span></a></div><p class="ajobs__more"><a href="../?gov=1">求人をもっと見る &rarr;</a></p></aside>
+<h2>最初の一行が残ると決めつけない</h2>
+<p>重複を削除する機能に任せれば、画面の先頭行が残ると考えがちです。しかしMicrosoftのTable.Distinctの説明は、一般に特定の重複行が保持される保証はないと注意しています。並び順だけを根拠に、最新の行や正しい行が選ばれたと報告しないようにします。</p>
+<p>必要なのは、どの業務上の条件で代表を選ぶかです。更新時刻、版、承認状態などを使う場合も、その項目の意味と同順位時の扱いを確認します。更新時刻が新しいことだけで、誤入力より正しいとは言えません。</p>
+<p>例のL06とL07は、イベントIDと版、日付が同じで状態が違います。行順を変えたり、片方を先頭へ持ってきたりしても、正しい状態を選ぶ根拠にはなりません。機能の実行結果と、業務上の採用判断を分けてください。</p>
+<h2>検算は元行IDごとの行き先で行う</h2>
+<p>この例の最終処理を数えると、原本七行のうち、作業用出力からの除外がL02の一行、保持が六行です。保持六行の中は、根拠確認済みの四行と、矛盾が未解決の保留二行に分かれます。</p>
+<p>七行＝除外一行＋確認済み保持四行＋保留保持二行、と照合できます。ただし四行は更新イベントの履歴であり、対象者や拠点が四つあるという意味ではありません。数えた単位を表題に残します。</p>
+<p>除外ログには、元行ID、比較列、分類、根拠資料、承認者の役割、実施日時、出力版を置けます。作業用出力から除いた行も、根拠と一緒に追える状態にします。再取込で同じ二重記録が入った場合は、今回の規則が適用できるかを改めて確認します。</p>
+<h2>一括置換や統合は別の変更として扱う</h2>
+<p>名前の空白や全角・半角をそろえてから重複判定すると、候補の範囲が増える場合があります。元は異なる文字列だった記録を同じ形にするためです。表記の変換と、同じ対象かどうかの判定を一つの無記録の処理にまとめないようにします。</p>
+<p>変換前と変換後の値を残し、候補が増えた組合せを確認します。異なるイベントを同じ名称だからと統合したり、矛盾する状態を単に上書きしたりしません。どの条件で候補を作ったかが追えれば、判定規則を見直すこともできます。</p>
+<p><a href="../">掲載中の求人で作業内容を確認する</a>際は、重複候補のチェック、名寄せ方針の設計、原データの修正、データ基盤の開発を区別します。同じ「データ整備」という名称でも、任される範囲は個別に確かめます。</p>
+<h2>架空の判定表を本人の実績にしない</h2>
+<p>自主学習では、元の七行、比較条件、判定表、除外ログ、件数検算を成果物にできます。自分で処理を組んだ場合は、その操作や結果を追加し、まだ実行していないなら設計した範囲までを示します。委託先の処理を管理した経験と、自作した経験を同じにしません。</p>
+<p>内部の履歴、住民や事業者の情報を持ち帰る必要はありません。私用AIや個人のクラウドへ業務データを入力せず、独立した架空の題材で考え方を再現します。本人の説明へ使う際は、架空例を実務の事実へ置き換え、未実施の工程は削除してください。</p>
+<p>資格や作例の完成が採用を保証するわけではありません。現職で点検や改善の経験を深める選択も、転職を調べる選択と同等です。<a href="../apply.html">情報収集から経験の整理を相談する</a>際も、担当した範囲を確かめるところから進められます。</p>
+<aside class="blk blk--insight"><p class="blk__lbl">エージェントベストの見解</p><p>矛盾する二行を保留にした結果は、処理を終えられなかったという説明に限らなくてよいと考えます。判断根拠がない状態で片方を消さず、確認先と影響を残したことも品質管理の工程です。本人の権限を越えて正しい値を決めたことにせず、誰に何を確認したかを示す方法を勧めます。現職で同じ整理を続ける判断にも理があります。応募先では表の単位や承認経路が変わるので、公務の規則をそのまま使えるとは限りません。学習で試した操作、業務で担当した照会、他者の最終判断を分けることで、経験と未経験の境界を確認できます。肩書や資格だけで工程を補う必要もありません。</p></aside>
+<h2>まとめとよくある質問</h2>
+<p>重複候補は、二重取込、履歴、別イベント、矛盾する登録に分けて調べます。原本を保持し、除外の根拠と権限、残った保留、元行ごとの行き先を記録してください。</p>
+<h3>すべての列が同じなら削除してよいですか</h3>
+<p>二重取込か、同じ内容の別イベントかを原資料の仕様で確認します。原本の削除と、派生した集計用データからの除外も別の判断です。権限と保存の規程に従います。</p>
+<h3>日付が新しい行だけ残せばよいですか</h3>
+<p>現在状態を作る目的なら、版や承認の規則も含めて選定条件を決めます。履歴表自体から過去を消すこととは分けてください。同日時の矛盾は日付だけでは解決しません。</p>
+<h3>候補を抽出しただけでも経験として説明できますか</h3>
+<p>本人が行った比較、抽出、照会、記録を示せます。判断や実装を他者が行った場合は分担を明記し、学習で作った処理とも分けます。</p>
+<section class="sources"><h2>出典</h2><ol><li><a href="https://learn.microsoft.com/ja-jp/power-query/working-with-duplicates" target="_blank" rel="noopener noreferrer">Microsoft Learn 重複する値の操作</a></li><li><a href="https://learn.microsoft.com/ja-jp/powerquery-m/table-distinct" target="_blank" rel="noopener noreferrer">Microsoft Learn Table.Distinct</a></li></ol></section>
+</article>
+<div class="author"><p class="author__lbl">監修</p>
+<p class="author__name"><a href="https://www.agent-best.net/profile" target="_blank" rel="noopener">松岡 良次</a></p>
+<p class="author__bio">株式会社エージェントベスト代表。大手人材会社およびスタートアップ人材企業にて、IT・スタートアップ・メガベンチャー企業の採用支援に従事。独立後はIT・スタートアップ・コンサル領域に特化し、20〜30代のキャリア支援を行う。（厚生労働大臣許可 13-ユ-316964）</p></div>
+<section class="related"><h2>関連する記事</h2><div class="cards"><a class="card" href="skill3-asof-snapshot.html"><div class="th" style="--th:#BE185D" aria-hidden="true"><img src="images/generated-skills-800.webp" srcset="images/generated-skills-480.webp 480w, images/generated-skills-800.webp 800w, images/generated-skills-1200.webp 1200w" sizes="(max-width:640px) 45vw, 320px" width="1200" height="800" alt="" loading="lazy" decoding="async"><span class="th__cat">資格・スキル</span><span class="th__ch">基</span><span class="th__kw">基準日と取得日の区別</span></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">いつ時点の数字かを残す｜更新データと確定値の版管理</p></div></a><a class="card" href="skill3-crosswalk.html"><div class="th" style="--th:#BE185D" aria-hidden="true"><img src="images/generated-skills-800.webp" srcset="images/generated-skills-480.webp 480w, images/generated-skills-800.webp 800w, images/generated-skills-1200.webp 1200w" sizes="(max-width:640px) 45vw, 320px" width="1200" height="800" alt="" loading="lazy" decoding="async"><span class="th__cat">資格・スキル</span><span class="th__ch">時</span><span class="th__kw">時系列の比較可能性</span></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">年度をまたぐ項目名の変更に対応する｜新旧対応表の作成</p></div></a><a class="card" href="skill3-csv-import.html"><div class="th" style="--th:#BE185D" aria-hidden="true"><img src="images/generated-skills-800.webp" srcset="images/generated-skills-480.webp 480w, images/generated-skills-800.webp 800w, images/generated-skills-1200.webp 1200w" sizes="(max-width:640px) 45vw, 320px" width="1200" height="800" alt="" loading="lazy" decoding="async"><span class="th__cat">資格・スキル</span><span class="th__ch">外</span><span class="th__kw">外部ファイルの取込検査</span></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">CSVの先頭ゼロを守る｜文字コード・日付変換の受入確認</p></div></a><a class="card" href="skill3-data-handover.html"><div class="th" style="--th:#BE185D" aria-hidden="true"><img src="images/generated-skills-800.webp" srcset="images/generated-skills-480.webp 480w, images/generated-skills-800.webp 800w, images/generated-skills-1200.webp 1200w" sizes="(max-width:640px) 45vw, 320px" width="1200" height="800" alt="" loading="lazy" decoding="async"><span class="th__cat">資格・スキル</span><span class="th__ch">デ</span><span class="th__kw">データ提供仕様書</span></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">データを渡すときに添える説明書｜列定義・制約・更新責任の書き方</p></div></a><a class="card" href="skill3-data-lineage.html"><div class="th" style="--th:#BE185D" aria-hidden="true"><img src="images/generated-skills-800.webp" srcset="images/generated-skills-480.webp 480w, images/generated-skills-800.webp 800w, images/generated-skills-1200.webp 1200w" sizes="(max-width:640px) 45vw, 320px" width="1200" height="800" alt="" loading="lazy" decoding="async"><span class="th__cat">資格・スキル</span><span class="th__ch">元</span><span class="th__kw">元資料から出力までの追跡</span></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">報告数値の出どころを追えるようにする｜加工経路の記録</p></div></a><a class="card" href="skill3-master-validity.html"><div class="th" style="--th:#BE185D" aria-hidden="true"><img src="images/generated-skills-800.webp" srcset="images/generated-skills-480.webp 480w, images/generated-skills-800.webp 800w, images/generated-skills-1200.webp 1200w" sizes="(max-width:640px) 45vw, 320px" width="1200" height="800" alt="" loading="lazy" decoding="async"><span class="th__cat">資格・スキル</span><span class="th__ch">旧</span><span class="th__kw">旧新コードと適用日</span></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">コード表の改定で集計がずれるとき｜有効期間付きマスタの管理</p></div></a></div><p class="related__more"><a href="./#cat-skill">資格・スキルの記事をもっと見る &rarr;</a></p></section>
+<section class="cta"><h2>「自分の経験に、どこで値段が付くのか」から相談できます</h2>
+<p>在職中でも、情報収集だけでも構いません。応募する求人が決まっていない段階のほうが、むしろ整理する意味があります。ご利用はすべて無料です。</p>
+<div class="cta__btns"><a class="cta__pri" href="../apply.html">無料で相談する</a>
+<a class="cta__sec" href="../">求人を見る</a>
+<a class="cta__sec" href="https://line.me/R/ti/p/@697nxhbt" target="_blank" rel="noopener noreferrer" data-line-cta="media-cta">LINEで相談する</a></div></section>
+</div>
+<aside class="side" aria-label="サイドバー">
+<section class="side__box"><h2 class="side__h">資格・スキルの記事</h2><div class="side__mini"><a class="mini" href="skill3-normalization-log.html"><div class="th" style="--th:#BE185D" aria-hidden="true"><img src="images/generated-skills-800.webp" srcset="images/generated-skills-480.webp 480w, images/generated-skills-800.webp 800w, images/generated-skills-1200.webp 1200w" sizes="(max-width:640px) 45vw, 320px" width="1200" height="800" alt="" loading="lazy" decoding="async"><span class="th__cat">資格・スキル</span><span class="th__ch">文</span><span class="th__kw">文字列正規化と例外記録</span></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">全角・半角をそろえる前に｜表記ゆれ修正と元データを残す方法</p></div></a><a class="mini" href="skill3-reconcile-totals.html"><div class="th" style="--th:#BE185D" aria-hidden="true"><img src="images/generated-skills-800.webp" srcset="images/generated-skills-480.webp 480w, images/generated-skills-800.webp 800w, images/generated-skills-1200.webp 1200w" sizes="(max-width:640px) 45vw, 320px" width="1200" height="800" alt="" loading="lazy" decoding="async"><span class="th__cat">資格・スキル</span><span class="th__ch">集</span><span class="th__kw">集計差異の段階別照合</span></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">明細と合計が合わないときの切り分け｜差額調査表を作る</p></div></a><a class="mini" href="skill3-unit-currency.html"><div class="th" style="--th:#BE185D" aria-hidden="true"><img src="images/generated-skills-800.webp" srcset="images/generated-skills-480.webp 480w, images/generated-skills-800.webp 800w, images/generated-skills-1200.webp 1200w" sizes="(max-width:640px) 45vw, 320px" width="1200" height="800" alt="" loading="lazy" decoding="async"><span class="th__cat">資格・スキル</span><span class="th__ch">単</span><span class="th__kw">単位と尺度の明示</span></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">千円と円を混ぜない｜単位・桁・税込区分をそろえるデータ辞書</p></div></a><a class="mini" href="skill3-row-grain.html"><div class="th" style="--th:#BE185D" aria-hidden="true"><img src="images/generated-skills-800.webp" srcset="images/generated-skills-480.webp 480w, images/generated-skills-800.webp 800w, images/generated-skills-1200.webp 1200w" sizes="(max-width:640px) 45vw, 320px" width="1200" height="800" alt="" loading="lazy" decoding="async"><span class="th__cat">資格・スキル</span><span class="th__ch">デ</span><span class="th__kw">データの粒度と集計単位</span></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">一行は何を表すか｜人・申請・明細が混ざる表の直し方</p></div></a><a class="mini" href="skill3-range-validation.html"><div class="th" style="--th:#BE185D" aria-hidden="true"><img src="images/generated-skills-800.webp" srcset="images/generated-skills-480.webp 480w, images/generated-skills-800.webp 800w, images/generated-skills-1200.webp 1200w" sizes="(max-width:640px) 45vw, 320px" width="1200" height="800" alt="" loading="lazy" decoding="async"><span class="th__cat">資格・スキル</span><span class="th__ch">デ</span><span class="th__kw">データ妥当性ルール</span></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">範囲外の値を見つける｜入力規則と例外承認の分け方</p></div></a></div><p class="related__more"><a href="./#cat-skill">もっと見る &rarr;</a></p></section>
+<section class="side__box"><h2 class="side__h">カテゴリ</h2><ul class="side__cats"><li><a href="./#cat-city">自治体別</a><span>350本</span></li><li><a href="./#cat-dept">部署別</a><span>350本</span></li><li><a href="./#cat-senkou">選考対策</a><span>495本</span></li><li><a href="./#cat-industry">業界研究</a><span>380本</span></li><li><a href="./#cat-seido">制度とお金</a><span>625本</span></li><li><a href="./#cat-skill">資格・スキル</a><span>300本</span></li></ul></section>
+<div class="side__sticky"><section class="side__box side__cta"><h2 class="side__h">転職の相談</h2><p>在職中でも、情報収集だけでも構いません。ご利用はすべて無料です。</p><a class="cta__pri" href="../apply.html">無料で相談する</a><a class="cta__sec" href="../">求人を見る</a><a class="cta__sec" href="https://line.me/R/ti/p/@697nxhbt" target="_blank" rel="noopener noreferrer" data-line-cta="media-side">LINEで相談する</a></section></div>
+</aside>
+</div>
+</main>
+<footer class="site-foot"><div class="foot__inner">
+<strong>エージェントベストジョブ財政課転職 — 公務員のための求人サイト</strong><br>
+<span>人材紹介サービス「エージェントベスト」が運営しています。ご利用はすべて無料です（紹介手数料は採用企業からいただきます）。</span>
+<nav class="foot__links"><a href="../">財政課の転職求人</a><a href="../zukan.html">部署別 仕事ガイド</a>
+<a href="./">記事</a><a href="../apply.html">転職支援サービス</a><a href="../terms.html">利用規約</a>
+<a href="../privacy.html">プライバシーポリシー（人材紹介）</a><a href="../privacy-ad.html">プライバシーポリシー（求人広告）</a>
+<a href="https://www.agent-best.net/" target="_blank" rel="noopener">運営会社サイト</a></nav>
+<p class="foot__copy">&copy; 株式会社エージェントベスト</p><!-- ab-network:start --><nav class="abn" aria-label="エージェントベストのサイト一覧"><style>.abn{margin:32px 0 0;padding:24px 0 0;border-top:1px solid rgba(127,127,127,.28);font-size:13px;line-height:1.6;text-align:left;color:inherit}.abn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px 32px}.abn-h{margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:.06em;opacity:.9}.abn ul{list-style:none;margin:0;padding:0}.abn li{margin:0 0 4px;padding:0}.abn li:before{content:none}.abn a{color:inherit;opacity:.78;text-decoration:none;border:0;background:none}.abn a:hover,.abn a:focus-visible{opacity:1;text-decoration:underline}.abn-op{margin:16px 0 0;font-size:12px;opacity:.75}</style><div class="abn-grid"><div><p class="abn-h">転職のご相談（特化サイト）</p><ul><li><a href="https://lp.pmtenshoku.com/" target="_blank" rel="noopener">PM・プロジェクトマネージャーの転職</a></li><li><a href="https://eng.agent-best.net/" target="_blank" rel="noopener">エンジニアからコンサルへの転職</a></li><li><a href="https://lp.matenshoku.com/" target="_blank" rel="noopener">未経験からM&amp;A業界へ</a></li><li><a href="https://lp.consultenshoku.com/" target="_blank" rel="noopener">未経験からコンサルへ</a></li><li><a href="https://engineertenshoku.com/" target="_blank" rel="noopener">未経験からエンジニアへ</a></li><li><a href="https://lp.kumikomitenshoku.com/" target="_blank" rel="noopener">IoT・組込みエンジニアの転職</a></li><li><a href="https://fde.agent-best.net/" target="_blank" rel="noopener">FDE（フォワードデプロイドエンジニア）</a></li><li><a href="https://consultingcareerchange50.agent-best.net/" target="_blank" rel="noopener">コンサルファーム出身者の次のキャリア</a></li><li><a href="https://student.agent-best.net/" target="_blank" rel="noopener">学生のキャリア支援</a></li><li><a href="https://skill.agent-best.net/genba/" target="_blank" rel="noopener">医療・介護・現場の仕事からの転職</a></li><li><a href="https://n1.agent-best.net/" target="_blank" rel="noopener">日本在住・日本語N1の外国籍の方の転職</a></li></ul></div><div><p class="abn-h">求人・情報を探す</p><ul><li><a href="https://jobs.agent-best.net/" target="_blank" rel="noopener">中途・ハイクラスの求人</a></li><li><a href="https://skill.agent-best.net/" target="_blank" rel="noopener">未経験・第二新卒の求人</a></li><li><a href="https://shinsotsu.agent-best.net/" target="_blank" rel="noopener">新卒・インターンの求人</a></li><li><a href="https://freelanceanken.com/" target="_blank" rel="noopener">フリーランス案件（エンジニア・コンサル）</a></li><li><a href="https://www.pmtenshoku.com/" target="_blank" rel="noopener">PM転職の求人検索</a></li><li><a href="https://www.consultenshoku.com/" target="_blank" rel="noopener">コンサル転職の求人検索</a></li><li><a href="https://www.matenshoku.com/" target="_blank" rel="noopener">M&amp;A転職の求人検索</a></li><li><a href="https://www.eigyotenshoku.com/" target="_blank" rel="noopener">営業転職の求人検索</a></li><li><a href="https://www.kumikomitenshoku.com/" target="_blank" rel="noopener">IoT・組込み転職の求人検索</a></li><li><a href="https://www.agent-best.net/media/" target="_blank" rel="noopener">転職メディア</a></li><li><a href="https://www.agent-best.net/cases/" target="_blank" rel="noopener">転職事例集</a></li><li><a href="https://www.agent-hi-kaku.com/" target="_blank" rel="noopener">転職エージェント比較</a></li></ul></div><div><p class="abn-h">採用ご担当者さまへ</p><ul><li><a href="https://www.agent-best.net/business/" target="_blank" rel="noopener">人材紹介（求人のご依頼）</a></li><li><a href="https://scout.agent-best.net/" target="_blank" rel="noopener">スカウト代行</a></li><li><a href="https://offerboxapp.com/" target="_blank" rel="noopener">OfferBox運用代行</a></li><li><a href="https://green.agent-best.net/" target="_blank" rel="noopener">Green運用代行</a></li><li><a href="https://infra.agent-best.net/" target="_blank" rel="noopener">長期インターン採用（Infra）</a></li><li><a href="https://saiyo-media.agent-best.net/" target="_blank" rel="noopener">求人広告代理店（求人媒体の比較・申込）</a></li><li><a href="https://eraberusaiyodaiko.com/" target="_blank" rel="noopener">採用代行の担当者を選ぶ「エラベル」</a></li></ul></div></div><p class="abn-op">運営：<a href="https://www.agent-best.net/" target="_blank" rel="noopener">株式会社エージェントベスト</a></p></nav><!-- ab-network:end --></div></footer>
+<!-- ab-chat:start --><script src="/ab-chat.js" defer data-ab-chat data-site="zaiseika" data-mode="seeker" data-label="財政課転職"></script><!-- ab-chat:end --></body>
+</html>

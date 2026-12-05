@@ -1,4 +1,4 @@
-// data/*.json から data/article_plan.tsv（1,000行）を生成する。
+// data/*.json から data/article_plan.tsv を生成する（2026-12-05追加分まで2,500本）。
 // 記事を書くときはこの計画表の行を引いて out/{slug}.md を作る。
 const fs = require('fs');
 const path = require('path');
@@ -137,6 +137,16 @@ for (const [ic, iname] of AX2.industry2) {
   for (const [tc, tn, tpl] of AX.industryTheme) {
     add('業界研究', iname, iname, tn, 'A', `industry-${ic}-${tc}`, tpl.replace('{X}', iname), '有価証券報告書／業界団体の公表資料');
   }
+}
+
+// ---- 2026-12-05 追加：2,001〜2,500本 ----
+// 既存2,000本の番号・slug・企画は変更しない。追加企画は検索意図の差分をnotesに残す。
+const expansionFiles = ['topics-expansion-seido3.json', 'topics-expansion-senko3.json', 'topics-expansion-skill3.json'];
+const expansion = expansionFiles.flatMap(file => JSON.parse(fs.readFileSync(path.join(D, file), 'utf8')));
+if (expansion.length !== 500) throw new Error('追加企画は500本必要です');
+for (const item of expansion) {
+  if (item.no !== rows.length + 1) throw new Error('追加企画の番号が連続していません: ' + item.no);
+  add(item.kind, item.area, item.target, item.theme, item.rank, item.slug, item.title, item.notes);
 }
 
 // ---- 出力 ----

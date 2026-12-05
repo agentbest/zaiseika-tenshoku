@@ -27,5 +27,6 @@ for (const file of fs.readdirSync(media).filter(f => f.endsWith('.html'))) {
     for (const url of urls) if (!fs.existsSync(path.join(media, url))) errors.push(file + ': missing ' + url);
   }
 }
-console.log(JSON.stringify({ articles: files.length, editorialImages: files.length * 2, errors }, null, 2));
-if (files.length !== 2000 || errors.length) process.exitCode = 1;
+const planned = fs.readFileSync(path.join(root, 'data/article_plan.tsv'), 'utf8').trim().split(/\r?\n/).length - 1;
+console.log(JSON.stringify({ planned, articles: files.length, editorialImages: files.length * 2, errors }, null, 2));
+if (files.length !== planned || errors.length) process.exitCode = 1;

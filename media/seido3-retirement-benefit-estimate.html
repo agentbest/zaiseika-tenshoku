@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index,follow">
+<title>共済の給付算定基礎額残高通知を退職手当の見込書と分ける｜財政課転職</title>
+<link rel="icon" href="../assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="canonical" href="https://zaiseikatenshoku.com/media/seido3-retirement-benefit-estimate.html">
+<meta name="description" content="給付算定基礎額残高通知書を、退職手当の見込書や年金見込額と区別します。対象年度、付与額、利息、基礎額、算定条件を読み、共済と所属へ分けて照会する手順です。">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="エージェントベストジョブ財政課転職">
+<meta property="og:title" content="共済の給付算定基礎額残高通知を退職手当の見込書と分ける">
+<meta property="og:description" content="給付算定基礎額残高通知書を、退職手当の見込書や年金見込額と区別します。対象年度、付与額、利息、基礎額、算定条件を読み、共済と所属へ分けて照会する手順です。">
+<meta property="og:url" content="https://zaiseikatenshoku.com/media/seido3-retirement-benefit-estimate.html">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://zaiseikatenshoku.com/media/images/generated-money-1200.webp">
+<meta property="og:image:alt" content="書類、電卓、カレンダーを並べて確認する机のイラスト">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://zaiseikatenshoku.com/media/images/generated-money-1200.webp">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1XXMP8Y1B4"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-1XXMP8Y1B4');</script>
+<style>:root{--paper:#F5F7FA;--surface:#FFFFFF;--surface-2:#EEF1F6;--ink:#161A26;--ink-2:#4A5261;--ink-3:#6E7686;
+--line:#DDE2EA;--line-2:#EAEEF4;--accent:#1E3A8A;--accent-soft:#E9EDF9;--accent-ink:#1B3374;
+--cta:#D6362A;--cta-ink:#FFF;--cta-hover:#B22A20;--r-card:14px;--r-pill:999px;
+--sans:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","YuGothic","Noto Sans JP",Meiryo,system-ui,sans-serif;--maxw:800px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0F131A;--surface:#171C26;--surface-2:#1F2530;
+--ink:#EAEEF5;--ink-2:#B4BCCA;--ink-3:#828C9E;--line:#2A313D;--line-2:#232A35;--accent:#8FA6F0;
+--accent-soft:#1B2338;--accent-ink:#BFCDFA;--cta:#D6392C;--cta-hover:#E44D3D}}
+:root[data-theme="dark"]{--paper:#0F131A;--surface:#171C26;--surface-2:#1F2530;--ink:#EAEEF5;--ink-2:#B4BCCA;
+--ink-3:#828C9E;--line:#2A313D;--line-2:#232A35;--accent:#8FA6F0;--accent-soft:#1B2338;--accent-ink:#BFCDFA;--cta:#D6392C;--cta-hover:#E44D3D}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.9;-webkit-text-size-adjust:100%}
+a{color:var(--accent-ink)}
+.topbar{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.topbar__inner{max-width:1080px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:inherit}
+.brand__mark{width:30px;height:30px;border-radius:7px}
+.brand__name{display:block;font-weight:800;font-size:15px;letter-spacing:.02em}
+.brand__sub{display:block;font-size:10px;color:var(--ink-3);letter-spacing:.12em}
+.gnav{display:flex;gap:16px;margin-left:auto;flex-wrap:wrap}
+.gnav a{font-size:13.5px;color:var(--ink-2);text-decoration:none}
+.gnav a[aria-current]{color:var(--accent-ink);font-weight:700}
+.btn-head{background:var(--cta);color:var(--cta-ink);text-decoration:none;font-size:13px;font-weight:700;padding:8px 14px;border-radius:var(--r-pill);white-space:nowrap}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:22px 16px 56px}
+.crumb{font-size:12px;color:var(--ink-3);margin-bottom:14px}
+.crumb a{color:var(--ink-3)}
+.post__eyebrow{display:inline-block;font-size:11.5px;letter-spacing:.08em;color:var(--accent-ink);background:var(--accent-soft);padding:4px 10px;border-radius:var(--r-pill);margin:0 0 10px}
+h1{font-size:27px;line-height:1.5;letter-spacing:.01em;margin:0 0 12px}
+.post__meta{font-size:12px;color:var(--ink-3);margin:0 0 26px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+h2{font-size:20px;line-height:1.55;margin:38px 0 12px;padding-left:11px;border-left:4px solid var(--accent)}
+h3{font-size:16.5px;margin:26px 0 8px}
+p{margin:0 0 16px}
+ul,ol{margin:0 0 18px;padding-left:1.35em}
+li{margin-bottom:7px}
+.tw{overflow-x:auto;margin:0 0 20px}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:420px}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:var(--surface-2);font-weight:700}
+blockquote{margin:0 0 20px;padding:12px 16px;border-left:4px solid var(--line);background:var(--surface-2);border-radius:0 8px 8px 0;color:var(--ink-2)}
+blockquote p:last-child{margin-bottom:0}
+.blk{border-radius:var(--r-card);padding:16px 18px;margin:24px 0}
+.blk p:last-child{margin-bottom:0}
+.blk__lbl{font-size:11.5px;letter-spacing:.08em;font-weight:800;margin:0 0 7px}
+.blk--insight{background:var(--accent-soft);border:1px solid var(--accent)}
+.blk--insight .blk__lbl{color:var(--accent-ink)}
+.blk--note{background:var(--surface-2);border:1px solid var(--line)}
+.blk--note .blk__lbl{color:var(--ink-3)}
+.blk--cta{background:var(--surface);border:1px dashed var(--accent)}
+.sources{margin:34px 0 0;padding:15px 17px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card)}
+.sources h2{font-size:14px;margin:0 0 8px;padding:0;border:0}
+.sources ol{margin:0;font-size:13px;color:var(--ink-2)}
+.author{margin:30px 0 0;padding:16px 18px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--surface)}
+.author__lbl{font-size:11px;letter-spacing:.1em;color:var(--ink-3);margin:0 0 3px}
+.author__name{font-size:16px;font-weight:800;margin:0 0 7px}
+.author__bio{font-size:13px;line-height:1.85;color:var(--ink-2);margin:0}
+.related{margin:34px 0 0}
+.related h2{font-size:15px;margin:0 0 10px;padding:0;border:0}
+.related ul,.idx__grp ul{list-style:none;padding:0;margin:0}
+.related li,.idx__grp li{border-bottom:1px solid var(--line-2);padding:9px 0;margin:0}
+.related a,.idx__grp a{font-size:14px;text-decoration:none}
+.related a:hover,.idx__grp a:hover{text-decoration:underline}
+.cta{margin:38px 0 0;padding:22px 20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);text-align:center}
+.cta h2{font-size:18px;margin:0 0 9px;padding:0;border:0}
+.cta p{font-size:13.5px;color:var(--ink-2)}
+.cta__btns{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.cta__pri{background:var(--cta);color:#fff;text-decoration:none;font-weight:700;padding:11px 22px;border-radius:var(--r-pill)}
+.cta__sec{background:var(--surface-2);color:var(--ink);text-decoration:none;font-weight:700;padding:11px 18px;border-radius:var(--r-pill)}
+.site-foot{background:var(--surface);border-top:1px solid var(--line);margin-top:44px}
+.foot__inner{max-width:1080px;margin:0 auto;padding:24px 16px;font-size:12.5px;color:var(--ink-2)}
+.foot__links{display:flex;flex-wrap:wrap;gap:12px;margin:11px 0}
+.foot__links a{color:var(--ink-2);text-decoration:none}
+.foot__copy{color:var(--ink-3);margin:0}
+.idx__grp{margin:30px 0 0}
+.idx__grp h2{font-size:17px}
+.idx__cnt{font-size:12px;color:var(--ink-3);font-weight:400;margin-left:8px}
+@media(max-width:640px){h1{font-size:22px}h2{font-size:18px}.wrap{padding:18px 14px 44px}}
+.wrap--wide{max-width:1080px}
+.layout{display:grid;gap:36px;grid-template-columns:minmax(0,1fr)}
+.layout>*{min-width:0}
+@media(min-width:1024px){.layout{grid-template-columns:minmax(0,1fr) 300px}.layout--post{grid-template-columns:minmax(0,720px) 300px;justify-content:space-between}}
+.tabs{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;margin:0 0 22px;padding:2px 0 8px;border-bottom:1px solid var(--line)}
+.tabs a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--ink-2);text-decoration:none;background:var(--surface);border:1px solid var(--line);padding:6px 13px;border-radius:var(--r-pill);white-space:nowrap}
+.tabs a:hover{color:var(--accent-ink);border-color:var(--accent)}
+.tabs a[aria-current]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.tabs__n{font-weight:400;opacity:.75;margin-left:4px;font-size:11.5px}
+.sec{margin:0 0 38px}
+.sec__h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:18px;line-height:1.5;margin:0 0 14px;padding:0 0 8px;border:0;border-bottom:2px solid var(--ink)}
+.sec__h .idx__cnt{margin-left:0}
+.sec__more{margin-left:auto;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}
+.sec__more:hover{text-decoration:underline}
+.sec__dot{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--th);align-self:center}
+.th{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;color:#fff;background:var(--th);background:linear-gradient(135deg,var(--th),color-mix(in srgb,var(--th) 62%,#000));display:flex;flex-direction:column;justify-content:flex-end;padding:10px 12px}
+.th__cat{position:absolute;top:9px;left:10px;font-size:10.5px;font-weight:800;letter-spacing:.06em;background:rgba(255,255,255,.2);padding:2px 8px;border-radius:var(--r-pill)}
+.th__ch{position:absolute;right:-6px;bottom:-22px;font-size:96px;font-weight:900;line-height:1;opacity:.14}
+.th__kw{position:relative;font-size:17px;font-weight:800;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.card{display:flex;flex-direction:column;gap:9px;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:10px}
+.card:hover{border-color:var(--accent)}
+.card:hover .card__t{text-decoration:underline}
+.card__meta{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:11.5px;color:var(--ink-3);margin:0}
+.lbl{font-weight:700;color:var(--accent-ink)}
+.card__t{font-size:14px;font-weight:700;line-height:1.6;margin:0;color:var(--ink);overflow-wrap:anywhere}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:14px}
+.feat{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:720px){.feat{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}}
+.feat__big .th{aspect-ratio:16/9}
+.feat__big .th__kw{font-size:24px}
+.feat__big .card__t{font-size:17px}
+.feat__list{display:grid;gap:10px;align-content:start}
+.mini{display:grid;grid-template-columns:104px minmax(0,1fr);gap:11px;align-items:start;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px}
+.mini:hover{border-color:var(--accent)}
+.mini:hover .card__t{text-decoration:underline}
+.mini .th{padding:6px 7px;border-radius:7px}
+.mini .th__cat{display:none}
+.mini .th__ch{font-size:54px;bottom:-12px}
+.mini .th__kw{font-size:12px}
+.mini .card__t{font-size:13px;line-height:1.55}
+.mini .card__meta{margin:0 0 3px}
+.more{margin:14px 0 0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card)}
+.more>summary{cursor:pointer;padding:11px 16px;font-size:13.5px;font-weight:700;color:var(--accent-ink)}
+.more__body{padding:0 16px 10px}
+.more__body h3{font-size:14px;margin:16px 0 4px;scroll-margin-top:70px}
+.more__body ul{list-style:none;padding:0;margin:0}
+.more__body li{border-bottom:1px solid var(--line-2);padding:7px 0;margin:0;font-size:14px;line-height:1.7}
+.more__body a{text-decoration:none}
+.more__body a:hover{text-decoration:underline}
+[id^="cat-"]{scroll-margin-top:70px}
+.side{display:flex;flex-direction:column;gap:22px}
+.side__box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:14px 16px}
+.side__h{font-size:14px;font-weight:800;margin:0 0 8px;padding:0 0 7px;border:0;border-bottom:1px solid var(--line)}
+.side__rank{list-style:none;counter-reset:r;padding:0;margin:0}
+.side__rank li{counter-increment:r;display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;padding:8px 0;margin:0;border-bottom:1px solid var(--line-2);font-size:13px;line-height:1.6}
+.side__rank li:last-child{border-bottom:0}
+.side__rank li::before{content:counter(r);font-weight:900;color:var(--accent-ink);font-size:15px;line-height:1.4}
+.side__rank a,.side__cats a{text-decoration:none;color:var(--ink)}
+.side__rank a:hover,.side__cats a:hover{text-decoration:underline;color:var(--accent-ink)}
+.side__cats{list-style:none;padding:0;margin:0}
+.side__cats li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;margin:0;border-bottom:1px solid var(--line-2);font-size:13.5px}
+.side__cats li:last-child{border-bottom:0}
+.side__cats span{color:var(--ink-3);font-size:12px}
+.side__mini{display:grid;gap:9px}
+.side__mini .mini{grid-template-columns:84px minmax(0,1fr);padding:6px;border-radius:10px}
+.side__mini .th__kw{font-size:11px}
+.side__mini .card__t{font-size:12.5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips a{font-size:12px;color:var(--ink-2);text-decoration:none;background:var(--surface-2);padding:4px 10px;border-radius:var(--r-pill)}
+.chips a:hover{color:var(--accent-ink);text-decoration:underline}
+.side__cta{background:var(--accent-soft);border-color:var(--accent)}
+.side__cta p{font-size:13px;line-height:1.75;color:var(--ink-2);margin:0 0 10px}
+.side__cta .cta__pri,.side__cta .cta__sec{display:block;text-align:center;font-size:13.5px;padding:9px 12px;margin-top:7px}
+@media(min-width:1024px){.side__sticky{position:sticky;top:76px}}
+.post__tags{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:0 0 10px}
+.post__tags .post__eyebrow{margin:0}
+.post__date{font-size:12px;color:var(--ink-3)}
+.related .cards{margin-top:4px}
+.related__more{margin:14px 0 0;text-align:right;font-size:13.5px;font-weight:700}
+.related__more a{text-decoration:none}
+.related__more a:hover{text-decoration:underline}
+.article-visual{margin:24px 0 30px}.article-visual img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:12px;background:var(--surface-2)}
+.article-visual figcaption{font-size:11px;line-height:1.7;color:var(--ink-3);margin-top:8px}.article-visual figcaption a{color:inherit;text-underline-offset:2px}
+.article-visual--inline{margin:34px 0}.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.th::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,25,40,.08) 10%,rgba(10,25,40,.78) 100%)}
+.th__cat,.th__kw{z-index:1}.th__cat{background:rgba(10,25,40,.72)}.th__ch{display:none}
+@media(max-width:640px){.topbar__inner{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px}.brand{min-width:0}.brand__mark{flex-shrink:0}.brand__name,.brand__sub{white-space:nowrap}.btn-head{grid-column:2;grid-row:1;font-size:12px;padding:8px 12px}.gnav{grid-column:1/-1;grid-row:2;margin:0;gap:5px 14px}.gnav a{font-size:12px}}.ajobs{margin:36px 0;padding:20px 20px 14px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px}.ajobs__h{margin:0;font-size:17px;font-weight:700;color:var(--ink);line-height:1.5}.ajobs__lead{margin:4px 0 14px;font-size:13px;color:var(--ink-3);line-height:1.7}.ajobs__list{display:grid;gap:10px}.ajob{display:block;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);transition:border-color .15s}.ajob:hover,.ajob:focus-visible{border-color:var(--accent)}.ajob>span{display:block}.ajob__co{font-size:12px;color:var(--ink-3);line-height:1.5}.ajob__t{font-size:15px;font-weight:700;line-height:1.55;margin:2px 0 4px}.ajob__m{font-size:12.5px;color:var(--ink-2);line-height:1.6}.ajob__m i{font-style:normal;margin:0 4px;opacity:.5}.ajob__tags{margin-top:6px}.ajob__tags b{display:inline-block;font-weight:600;font-size:11px;padding:1px 8px;margin:0 6px 4px 0;border-radius:99px;background:var(--accent-soft);color:var(--accent-ink)}.ajob__go{margin-top:4px;font-size:12.5px;font-weight:700;color:var(--accent-ink)}.ajobs__more{margin:12px 0 0;text-align:right;font-size:13px}.ajobs__more a{font-weight:700}</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"共済の給付算定基礎額残高通知を退職手当の見込書と分ける","description":"給付算定基礎額残高通知書を、退職手当の見込書や年金見込額と区別します。対象年度、付与額、利息、基礎額、算定条件を読み、共済と所属へ分けて照会する手順です。","mainEntityOfPage":"https://zaiseikatenshoku.com/media/seido3-retirement-benefit-estimate.html","image":["https://zaiseikatenshoku.com/media/images/generated-money-1200.webp"],"author":{"@type":"Organization","name":"株式会社エージェントベスト"},"publisher":{"@type":"Organization","name":"エージェントベストジョブ財政課転職"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"財政課の転職求人","item":"https://zaiseikatenshoku.com/"},{"@type":"ListItem","position":2,"name":"記事","item":"https://zaiseikatenshoku.com/media/"},{"@type":"ListItem","position":3,"name":"共済の給付算定基礎額残高通知を退職手当の見込書と分ける","item":"https://zaiseikatenshoku.com/media/seido3-retirement-benefit-estimate.html"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"残高通知の額が退職時の退職手当ですか","acceptedAnswer":{"@type":"Answer","text":"違います。年金払い退職給付の算定の基礎となる額です。退職手当の見込書は所属へ別に確認してください。"}},{"@type":"Question","name":"通知の残高をそのまま年金年額と見てよいですか","acceptedAnswer":{"@type":"Answer","text":"同じではありません。年金額は現価率等を使って計算します。通知の基準日と給付条件を共済へ確認してください。"}},{"@type":"Question","name":"退職後に通知が来たら請求が必要ですか","acceptedAnswer":{"@type":"Answer","text":"通知の到着だけで判断せず、内容を確認します。記録の漏れや誤り、必要な手続があるかは通知の問い合わせ先へ尋ねてください。"}}]}]</script>
+</head>
+<body>
+<header class="topbar"><div class="topbar__inner">
+<a class="brand" href="../" aria-label="エージェントベストジョブ財政課転職トップ">
+<img class="brand__mark" src="../assets/mark.png" alt="" aria-hidden="true">
+<span><span class="brand__name"><span style="display:block;font-size:10px;line-height:1.5">エージェントベストジョブ</span>財政課転職</span><span class="brand__sub">PUBLIC &rarr; PRIVATE</span></span></a>
+<nav class="gnav" aria-label="メインメニュー">
+<a href="../">求人を探す</a>
+<a href="../zukan.html">部署別 仕事ガイド</a>
+<a href="./" aria-current="page">記事</a>
+<a href="../apply.html">転職支援サービス</a></nav>
+<a class="btn-head" href="../apply.html">無料で相談する</a></div></header>
+<main class="wrap wrap--wide">
+<nav class="tabs" aria-label="記事のカテゴリ"><a href="./">すべて</a><a href="./#cat-city">自治体別<span class="tabs__n">350</span></a><a href="./#cat-dept">部署別<span class="tabs__n">350</span></a><a href="./#cat-senkou">選考対策<span class="tabs__n">495</span></a><a href="./#cat-industry">業界研究<span class="tabs__n">380</span></a><a href="./#cat-seido">制度とお金<span class="tabs__n">625</span></a><a href="./#cat-skill">資格・スキル<span class="tabs__n">300</span></a></nav>
+<nav class="crumb"><a href="../">財政課の転職求人</a> &rsaquo; <a href="./">記事</a> &rsaquo; <a href="./#cat-seido">制度とお金</a></nav>
+<div class="layout layout--post">
+<div>
+<article class="post">
+<div class="post__tags"><p class="post__eyebrow">制度とお金 / 退職金と企業年金の受取資料</p><span class="post__date">2026年12月時点の情報</span></div>
+<h1>共済の給付算定基礎額残高通知を退職手当の見込書と分ける</h1>
+<p class="post__meta">2026-12時点の公開情報にもとづきます。制度や募集要項は変わることがあるため、手続きの前に各機関の公式情報をご確認ください。</p>
+<figure class="article-visual article-visual--hero"><img src="images/generated-money-800.webp" srcset="images/generated-money-480.webp 480w, images/generated-money-800.webp 800w, images/generated-money-1200.webp 1200w" sizes="(max-width:760px) calc(100vw - 28px), 720px" width="1200" height="800" alt="書類、電卓、カレンダーを並べて確認する机のイラスト" loading="eager" decoding="async" fetchpriority="high"><figcaption>AI生成イラスト（テーマのイメージ）。記事で扱う自治体・企業・人物の実写ではありません。</figcaption></figure>
+<p>共済から届く給付算定基礎額残高通知書の「残高」は、退職時に所属から支給される退職手当の見込額ではありません。年金払い退職給付の算定の基礎となる額を知らせる資料です。退職手当の見込書、年金額の見込み、残高通知を分け、同じお金を二重に見込んだり、残高全額を退職直後の生活費に入れたりしないようにします。</p>
+<p>本記事は2026年12月時点の公開情報にもとづきます。確認日は2026年12月5日です。地方職員共済組合等の通知を例に資料の読み方を整理します。本人の任用形態や所属共済、退職手当の制度に応じた適用は、共済と所属の支給担当へ確認してください。</p>
+<h2>資料の発行者と何を示す額かを読む</h2>
+<p>給付算定基礎額残高通知書は、年金払い退職給付の原資に関する情報を示すものです。地方職員共済組合は、毎月の標準報酬月額や標準期末手当等をもとにした付与額と利息から、給付算定基礎額が形成されると説明しています。将来の年金額そのものと同じではありません。</p>
+<p>退職手当は別の制度です。国家公務員の例では、内閣人事局が、退職日の俸給月額、退職理由、勤続期間等に基づく基本額と調整額という算定構造を説明しています。地方公務員の本人の退職手当については、所属の条例等と支給担当の案内を確認してください。国の説明をそのまま地方の本人の見込額へ当てはめるものではありません。</p>
+<p>ねんきん定期便等の年金額の情報も、資料名と対象制度を確認します。残高通知があるから、公的年金全体の見込額もその紙にまとまっているとは考えないようにします。発行者、制度、対象時点、数字の意味を一枚ずつ確認してください。</p>
+<p>仕事の条件を比較する場合は、<a href="../?gov=1">公務の経験に関連する掲載求人</a>で職務や雇用条件も確認できます。残高を理由に退職を急ぐものではなく、現職を続ける判断も等しく扱います。</p>
+<h2>作成日と残高の基準日を分ける</h2>
+<p>地方職員共済組合の令和八年度の案内は、令和八年三月までに積み立てられた給付算定基礎額等を通知すると説明しています。通知が六月に届いたから六月末の残高、十二月に読み返したから十二月現在の額、と読み替えないでください。対象年度と基準日を先に記録します。</p>
+<p>公立学校共済組合も、令和八年の送付案内で、令和七年度末の残高を知らせる通知であると明示しています。送付の時期や対象者の条件は組合の案内によるため、別の共済の発送日を本人へ一律に当てはめないようにします。</p>
+<p>退職手当の見込書も、作成した時点と、試算に使った退職予定日を分けて確認します。残高通知の対象時点と退職手当の試算日が違えば、二つの額を同じ時点の確定した受取額として並べられません。最新の情報を確認したい場合は、その目的と必要な時点を共済へ伝えます。</p>
+<aside class="blk blk--insight"><p class="blk__lbl">エージェントベストの見解</p><p>二つの資料を比べる前に、「何の制度の、いつの時点の、何の額か」をそろえたいものです。残高通知と退職手当の見込書は、発行月が近くても同じ性質の額ではありません。通知の作成日を残高の基準日へ置き換えたり、退職手当の予定額と年金の原資を合計してすぐ使える資金としたりしないようにしましょう。比較表には、制度と基準日に加えて、確定額か試算かも記入します。本人が確認したいのが退職直後の入金なのか、将来の年金なのかを分ければ、所属と共済へ尋ねる事項が具体化します。数字が増えたことだけで、同じ額の給付が増えたと判断しないことが大切です。</p></aside>
+<h2>通知の項目を一つずつ確認する</h2>
+<p>地方職員共済組合の見方の案内には、標準報酬月額、付与額、利息、給付算定基礎額残高、前年度末、今回通知、付与額・利息の累計等の欄があります。本人の通知にある正式な項目名を使い、年金の年額や退職手当の総額に名称を変えて記録しないようにします。</p>
+<p>標準報酬月額の欄は、実際の手取り給料を示す欄ではありません。期末手当等がある月について、同月の標準期末手当等を合わせて表示する説明もあります。ある月の数字が大きいだけで誤記と決めず、その欄が何を含むかを通知の見方で確認します。</p>
+<p>付与額と利息も区別します。通知には適用した付与率や基準利率と対象期間が示されるため、古い資料の率を現在の本人の計算へそのまま使わないでください。利息の欄と、将来の年金額を計算する現価率は、役割が異なります。</p>
+<p>年金払い退職給付の加入期間は、通知が対象とする制度の期間です。すべての公務在職期間や退職手当の算定期間と同じだと決めないようにします。制度創設前から勤務している人や、他の共済へ転出入した人は、記載される期間の範囲を共済へ確認してください。</p>
+<figure class="article-visual article-visual--inline"><img src="images/photo-finance-800.webp" srcset="images/photo-finance-480.webp 480w, images/photo-finance-800.webp 800w, images/photo-finance-1200.webp 1200w" sizes="(max-width:760px) calc(100vw - 28px), 720px" width="1200" height="800" alt="書類フォルダーと電卓を置いた机" loading="lazy" decoding="async"><figcaption>写真：<a href="https://www.pexels.com/photo/a-calculator-and-documents-on-the-table-8296948/" target="_blank" rel="noopener noreferrer">Mikhail Nilov / Pexels</a>（<a href="https://www.pexels.com/license/" target="_blank" rel="noopener noreferrer">利用条件</a>）。記事で扱う自治体・企業・人物の実写ではありません。</figcaption></figure>
+<h2>残高をそのまま年額や一時金にしない</h2>
+<p>地方職員共済組合のQ&amp;Aは、給付算定基礎額をもとに現価率を用いて年金額を計算し、残高通知には将来の年金見込額を記載していないと説明しています。通知の残高を十二で割れば毎月の年金になる、といった計算はしないでください。</p>
+<p>年金払い退職給付の退職年金は、終身退職年金と有期退職年金に分かれます。有期部分には一時金として受ける方法もありますが、残高全額が退職直後に引き出せるという意味ではありません。受給の条件、時期、選択できる方法は本人の状況で共済へ確認します。</p>
+<p>通知の額を、退職時に受け取る退職手当へ足して生活費を組む場合にも注意が必要です。給付の条件や時期が未確認なら、退職直後の確定収入として扱わないようにします。見込みの生活費表には「残高の通知であり、入金見込額ではない」と明記できます。</p>
+<aside class="ajobs" aria-label="公務員の経験が活きる求人"><p class="ajobs__h">公務員の経験が活きる求人</p><p class="ajobs__lead">行政・公共の仕事に近い求人から選んでいます。</p><div class="ajobs__list"><a class="ajob" href="../job/recGvWK67qWC0HbD0/"><span class="ajob__co">パーソルビジネスプロセスデザイン株式会社</span><span class="ajob__t">D_043_【政策支援統括部】【国や自治体のプロジェクト推進】エネルギー関連の企画・設計・構築・改善_業界未経験者歓迎</span><span class="ajob__m">業務プロセスコンサルタント（コンサルタント）<i aria-hidden="true">／</i>東京都<i aria-hidden="true">／</i>457〜784万円</span><span class="ajob__tags"><b>行政が相手</b></span><span class="ajob__go">求人を見る &rarr;</span></a><a class="ajob" href="../job/rec6Fj74GsdiKGB54/"><span class="ajob__co">株式会社Solafune</span><span class="ajob__t">官公庁向け事業開発｜メンバークラス</span><span class="ajob__m">新規事業企画・事業開発（事業企画）<i aria-hidden="true">／</i>東京都<i aria-hidden="true">／</i>500〜800万円</span><span class="ajob__tags"><b>行政が相手</b></span><span class="ajob__go">求人を見る &rarr;</span></a><a class="ajob" href="../job/recIsjr2ksB7UyZQW/"><span class="ajob__co">株式会社PoliPoli</span><span class="ajob__t">自治体AX推進担当</span><span class="ajob__m">事業企画・事業統括（事業企画）<i aria-hidden="true">／</i>東京都<i aria-hidden="true">／</i>770〜1370万円</span><span class="ajob__tags"><b>行政が相手</b><b>財政・会計が効く</b></span><span class="ajob__go">求人を見る &rarr;</span></a></div><p class="ajobs__more"><a href="../?gov=1">求人をもっと見る &rarr;</a></p></aside>
+<h2>記入済みの架空比較表を作る</h2>
+<p>以下は独立した架空の整理例です。実際の相談や試算結果、給付の事例ではありません。本人の事実へ置き換え、保有していない資料や未実施の照会は削除してください。金額を合算するための例ではなく、資料の役割を分ける例です。</p>
+<div class="tw"><table>
+<thead><tr><th>資料・事項</th><th>架空例の記入内容</th><th>次の確認</th></tr></thead><tbody>
+<tr><td>共済の残高通知</td><td>令和八年度通知、令和八年三月末の情報</td><td>給付算定基礎額の対象時点</td></tr>
+<tr><td>本人の整理欄</td><td>残高の数字は転記済み、受取額には未算入</td><td>年金額ではないことを確認</td></tr>
+<tr><td>退職手当の見込書</td><td>所属が令和九年三月退職を仮定して試算</td><td>任用形態、退職理由、算定条件</td></tr>
+<tr><td>年金の見込資料</td><td>別の通知を保管、制度の区分は未確認</td><td>何の年金の額かを共済へ照会</td></tr>
+<tr><td>勤務の経過</td><td>過去に別共済の期間あり</td><td>期間の集約と表示の範囲</td></tr>
+<tr><td>退職直後の資金</td><td>残高通知分は入金予定へ入れていない</td><td>実際に支給されるものを別確認</td></tr>
+<tr><td>進捗</td><td>共済・所属への照会は未実施</td><td>質問を制度ごとに分ける</td></tr>
+</tbody></table></div>
+<p>この例では、退職手当の試算に使う日付と、残高通知の基準日を分けています。年金見込資料の制度が未確認なら、同じ給付が重複しているかもまだ判断しません。金額の比較より先に、資料が対象とする制度を確認します。</p>
+<p>共済への質問は「残高通知の給付算定基礎額を、年金額や退職時の受取額と区別して整理したいです。通知の対象時点、加入期間の範囲、将来の受給条件を確認する資料を教えてください」とできます。所属には、退職手当の試算の条件を別に尋ねます。回答欄は実際の説明を受けてから記入します。</p>
+<p>仕事と生活の条件を整理する場合は、<a href="../apply.html">相談の申込み</a>から希望を伝えられます。ご利用は無料です（紹介手数料は採用企業の負担）。経験や希望等により、求人の紹介や面談等をご提供できない場合があります。給付の条件や見込額は共済と所属へ分けて確認します。</p>
+<h2>退職後の通知や空欄の意味を確認する</h2>
+<p>地方職員共済組合の令和八年度Q&amp;Aは、退職者や年金待機者にも一定の場合に通知すること、退職者等では標準報酬月額や付与額の欄が空欄となる取扱いを説明しています。空欄だけで、記録がすべて消えたとか、掛金が未納だったと判断しないようにします。</p>
+<p>終身・有期退職年金算定基礎額の欄についても、特定の受給決定後に再び組合員となった場合等の説明があります。欄がないことだけで給付の対象外と決めず、本人の状態と通知の見方を照合します。組合ごとの様式や表示の違いもあるため、通知にある問い合わせ先を使います。</p>
+<p>通知が届いたこと自体で、退職手当の請求や年金の請求をする義務が新たに生じたとは考えないでください。地方職員共済組合のQ&amp;Aは、通知内容を確認し、漏れや誤りがあれば連絡するよう案内しています。受給の請求書と残高のお知らせは区別します。</p>
+<aside class="blk blk--insight"><p class="blk__lbl">エージェントベストの見解</p><p>空欄や通知の到着時期だけで、給付の成否を決めないことが大切です。退職後の通知には、在職者の通知とは異なる表示になる項目があります。本人がどの区分で通知を受けたかを確認し、該当する見方を使いましょう。資料を受け取ったことと、給付を請求して決定を受けたことも別です。疑問のある欄は、欄名、対象年度、本人の退職や転出入の経過を示して共済へ尋ねます。所属には退職手当の質問を別に伝えれば、違う制度の数字を答え合わせする混乱を避けられます。空欄へ本人の予想額を書き足さず、未確認の意味をそのまま残して照会してください。</p></aside>
+<h2>漏れや相違は資料名と時点を示して照会する</h2>
+<p>記録に疑問がある場合は、通知の年度、項目名、対象月と、手元のどの資料と違うかを整理します。給与の手取額と標準報酬月額の違いのように、性質が異なる数字ではないかも確認してください。修正が必要かは共済へ照会し、本人が通知を書き換えないようにします。</p>
+<p>退職後に住所や氏名が変わった場合は、本人の共済で必要な手続を確認します。ほかの年金の郵便が現住所に届くことだけで、残高通知の住所情報も変更済みとは判断しないでください。受給中か待機中か等による案内の違いもあるため、本人の状態を伝えます。</p>
+<p>確認できたら、共済の回答、所属の退職手当試算、年金見込資料を別々に保管します。税の取扱いは税務署、公的年金や共済の個別の受給条件は各担当窓口へ確認してください。残高を資料に残すことと、使える入金額として計上することを分けて管理しましょう。</p>
+<p>働き方を文字で整理したい場合は、<a href="https://line.me/R/ti/p/@697nxhbt" target="_blank" rel="noopener noreferrer">LINEでの相談</a>も利用できます。共済の番号や残高通知を求人相談へ送る必要はありません。仕事の希望と給付の照会資料を分けて準備します。</p>
+<h2>よくある質問</h2>
+<h3>残高通知の額が退職時の退職手当ですか</h3>
+<p>違います。年金払い退職給付の算定の基礎となる額です。退職手当の見込書は所属へ別に確認してください。</p>
+<h3>通知の残高をそのまま年金年額と見てよいですか</h3>
+<p>同じではありません。年金額は現価率等を使って計算します。通知の基準日と給付条件を共済へ確認してください。</p>
+<h3>退職後に通知が来たら請求が必要ですか</h3>
+<p>通知の到着だけで判断せず、内容を確認します。記録の漏れや誤り、必要な手続があるかは通知の問い合わせ先へ尋ねてください。</p>
+<section class="sources"><h2>出典</h2><ol><li><a href="https://www.chikyosai.or.jp/info/pension/pdf/info_260630.pdf" target="_blank" rel="noopener noreferrer">地方職員共済組合 令和8年度の残高通知書送付と見方</a></li><li><a href="https://www.chikyosai.or.jp/info/pension/pdf/info_260630_03.pdf" target="_blank" rel="noopener noreferrer">地方職員共済組合 令和8年6月の残高通知書Q&amp;A</a></li><li><a href="https://www.chikyosai.or.jp/division/long/retirement_benefit.html" target="_blank" rel="noopener noreferrer">地方職員共済組合 年金払い退職給付</a></li><li><a href="https://www.kouritu.or.jp/topics/kumiai/zandakatsuchi/index.html" target="_blank" rel="noopener noreferrer">公立学校共済組合 令和8年度の給付算定基礎額残高通知</a></li><li><a href="https://www.cas.go.jp/jp/gaiyou/jimu/jinjikyoku/jinji_c3.html" target="_blank" rel="noopener noreferrer">内閣人事局 国家公務員の退職手当制度の概要</a></li></ol></section>
+</article>
+<div class="author"><p class="author__lbl">監修</p>
+<p class="author__name"><a href="https://www.agent-best.net/profile" target="_blank" rel="noopener">松岡 良次</a></p>
+<p class="author__bio">株式会社エージェントベスト代表。大手人材会社およびスタートアップ人材企業にて、IT・スタートアップ・メガベンチャー企業の採用支援に従事。独立後はIT・スタートアップ・コンサル領域に特化し、20〜30代のキャリア支援を行う。（厚生労働大臣許可 13-ユ-316964）</p></div>
+<section class="related"><h2>関連する記事</h2><div class="cards"><a class="card" href="seido3-db-portability-certificate.html"><div class="th" style="--th:#047857" aria-hidden="true"><img src="images/generated-money-800.webp" srcset="images/generated-money-480.webp 480w, images/generated-money-800.webp 800w, images/generated-money-1200.webp 1200w" sizes="(max-width:640px) 45vw, 320px" width="1200" height="800" alt="" loading="lazy" decoding="async"><span class="th__cat">制度とお金</span><span class="th__ch">公</span><span class="th__kw">公務員・公務から転職する人</span></div><div><p class="card__meta"><span class="lbl">制度とお金</span><span>2026年12月時点</span></p><p class="card__t">確定給付企業年金の脱退一時金相当額を移すとき</p></div></a><a class="card" href="seido3-dc-auto-transfer.html"><div class="th" style="--th:#047857" aria-hidden="true"><img src="images/generated-money-800.webp" srcset="images/generated-money-480.webp 480w, images/generated-money-800.webp 800w, images/generated-money-1200.webp 1200w" sizes="(max-width:640px) 45vw, 320px" width="1200" height="800" alt="" loading="lazy" decoding="async"><span class="th__cat">制度とお金</span><span class="th__ch">公</span><span class="th__kw">公務員・公務から転職する人</span></div><div><p class="card__meta"><span class="lbl">制度とお金</span><span>2026年12月時点</span></p><p class="card__t">企業型DCの資産が自動移換された通知を受けたとき</p></div></a><a class="card" href="seido3-dc-beneficiary.html"><div class="th" style="--th:#047857" aria-hidden="true"><img src="images/generated-money-800.webp" srcset="images/generated-money-480.webp 480w, images/generated-money-800.webp 800w, images/generated-money-1200.webp 1200w" sizes="(max-width:640px) 45vw, 320px" width="1200" height="800" alt="" loading="lazy" decoding="async"><span class="th__cat">制度とお金</span><span class="th__ch">公</span><span class="th__kw">公務員・公務から転職する人</span></div><div><p class="card__meta"><span class="lbl">制度とお金</span><span>2026年12月時点</span></p><p class="card__t">転職に伴いDCの死亡一時金の受取人指定を見直す</p></div></a><a class="card" href="seido3-dc-no-new-plan.html"><div class="th" style="--th:#047857" aria-hidden="true"><img src="images/generated-money-800.webp" srcset="images/generated-money-480.webp 480w, images/generated-money-800.webp 800w, images/generated-money-1200.webp 1200w" sizes="(max-width:640px) 45vw, 320px" width="1200" height="800" alt="" loading="lazy" decoding="async"><span class="th__cat">制度とお金</span><span class="th__ch">公</span><span class="th__kw">公務員・公務から転職する人</span></div><div><p class="card__meta"><span class="lbl">制度とお金</span><span>2026年12月時点</span></p><p class="card__t">転職先に企業年金がないときの旧DC資産の扱い</p></div></a><a class="card" href="seido3-dc-retirement-order.html"><div class="th" style="--th:#047857" aria-hidden="true"><img src="images/generated-money-800.webp" srcset="images/generated-money-480.webp 480w, images/generated-money-800.webp 800w, images/generated-money-1200.webp 1200w" sizes="(max-width:640px) 45vw, 320px" width="1200" height="800" alt="" loading="lazy" decoding="async"><span class="th__cat">制度とお金</span><span class="th__ch">公</span><span class="th__kw">公務員・公務から転職する人</span></div><div><p class="card__meta"><span class="lbl">制度とお金</span><span>2026年12月時点</span></p><p class="card__t">DC一時金と退職手当を別の年に受け取るときの確認資料</p></div></a><a class="card" href="seido3-dc-transfer-not-arrived.html"><div class="th" style="--th:#047857" aria-hidden="true"><img src="images/generated-money-800.webp" srcset="images/generated-money-480.webp 480w, images/generated-money-800.webp 800w, images/generated-money-1200.webp 1200w" sizes="(max-width:640px) 45vw, 320px" width="1200" height="800" alt="" loading="lazy" decoding="async"><span class="th__cat">制度とお金</span><span class="th__ch">公</span><span class="th__kw">公務員・公務から転職する人</span></div><div><p class="card__meta"><span class="lbl">制度とお金</span><span>2026年12月時点</span></p><p class="card__t">企業型DCへの移換先から入金確認が届かないとき</p></div></a></div><p class="related__more"><a href="./#cat-seido">制度とお金の記事をもっと見る &rarr;</a></p></section>
+<section class="cta"><h2>「自分の経験に、どこで値段が付くのか」から相談できます</h2>
+<p>在職中でも、情報収集だけでも構いません。応募する求人が決まっていない段階のほうが、むしろ整理する意味があります。ご利用はすべて無料です。</p>
+<div class="cta__btns"><a class="cta__pri" href="../apply.html">無料で相談する</a>
+<a class="cta__sec" href="../">求人を見る</a>
+<a class="cta__sec" href="https://line.me/R/ti/p/@697nxhbt" target="_blank" rel="noopener noreferrer" data-line-cta="media-cta">LINEで相談する</a></div></section>
+</div>
+<aside class="side" aria-label="サイドバー">
+<section class="side__box"><h2 class="side__h">制度とお金の記事</h2><div class="side__mini"><a class="mini" href="seido3-withholding-not-issued.html"><div class="th" style="--th:#047857" aria-hidden="true"><img src="images/generated-money-800.webp" srcset="images/generated-money-480.webp 480w, images/generated-money-800.webp 800w, images/generated-money-1200.webp 1200w" sizes="(max-width:640px) 45vw, 320px" width="1200" height="800" alt="" loading="lazy" decoding="async"><span class="th__cat">制度とお金</span><span class="th__ch">公</span><span class="th__kw">公務員・公務から転職する人</span></div><div><p class="card__meta"><span class="lbl">制度とお金</span><span>2026年12月時点</span></p><p class="card__t">退職先から給与の源泉徴収票が交付されないとき</p></div></a><a class="mini" href="seido3-withholding-revision.html"><div class="th" style="--th:#047857" aria-hidden="true"><img src="images/generated-money-800.webp" srcset="images/generated-money-480.webp 480w, images/generated-money-800.webp 800w, images/generated-money-1200.webp 1200w" sizes="(max-width:640px) 45vw, 320px" width="1200" height="800" alt="" loading="lazy" decoding="async"><span class="th__cat">制度とお金</span><span class="th__ch">公</span><span class="th__kw">公務員・公務から転職する人</span></div><div><p class="card__meta"><span class="lbl">制度とお金</span><span>2026年12月時点</span></p><p class="card__t">前職の源泉徴収票が訂正された後の年末調整</p></div></a><a class="mini" href="seido3-two-main-salaries.html"><div class="th" style="--th:#047857" aria-hidden="true"><img src="images/generated-money-800.webp" srcset="images/generated-money-480.webp 480w, images/generated-money-800.webp 800w, images/generated-money-1200.webp 1200w" sizes="(max-width:640px) 45vw, 320px" width="1200" height="800" alt="" loading="lazy" decoding="async"><span class="th__cat">制度とお金</span><span class="th__ch">公</span><span class="th__kw">公務員・公務から転職する人</span></div><div><p class="card__meta"><span class="lbl">制度とお金</span><span>2026年12月時点</span></p><p class="card__t">同じ月に前職と転職先から給与が出たときの甲欄・乙欄</p></div></a><a class="mini" href="seido3-last-salary-next-year.html"><div class="th" style="--th:#047857" aria-hidden="true"><img src="images/generated-money-800.webp" srcset="images/generated-money-480.webp 480w, images/generated-money-800.webp 800w, images/generated-money-1200.webp 1200w" sizes="(max-width:640px) 45vw, 320px" width="1200" height="800" alt="" loading="lazy" decoding="async"><span class="th__cat">制度とお金</span><span class="th__ch">公</span><span class="th__kw">公務員・公務から転職する人</span></div><div><p class="card__meta"><span class="lbl">制度とお金</span><span>2026年12月時点</span></p><p class="card__t">退職した年の未払給与が翌年に振り込まれたとき</p></div></a><a class="mini" href="seido3-retroactive-pay-tax.html"><div class="th" style="--th:#047857" aria-hidden="true"><img src="images/generated-money-800.webp" srcset="images/generated-money-480.webp 480w, images/generated-money-800.webp 800w, images/generated-money-1200.webp 1200w" sizes="(max-width:640px) 45vw, 320px" width="1200" height="800" alt="" loading="lazy" decoding="async"><span class="th__cat">制度とお金</span><span class="th__ch">公</span><span class="th__kw">公務員・公務から転職する人</span></div><div><p class="card__meta"><span class="lbl">制度とお金</span><span>2026年12月時点</span></p><p class="card__t">給与改定の差額が退職後に支給されたときの税資料</p></div></a></div><p class="related__more"><a href="./#cat-seido">もっと見る &rarr;</a></p></section>
+<section class="side__box"><h2 class="side__h">カテゴリ</h2><ul class="side__cats"><li><a href="./#cat-city">自治体別</a><span>350本</span></li><li><a href="./#cat-dept">部署別</a><span>350本</span></li><li><a href="./#cat-senkou">選考対策</a><span>495本</span></li><li><a href="./#cat-industry">業界研究</a><span>380本</span></li><li><a href="./#cat-seido">制度とお金</a><span>625本</span></li><li><a href="./#cat-skill">資格・スキル</a><span>300本</span></li></ul></section>
+<div class="side__sticky"><section class="side__box side__cta"><h2 class="side__h">転職の相談</h2><p>在職中でも、情報収集だけでも構いません。ご利用はすべて無料です。</p><a class="cta__pri" href="../apply.html">無料で相談する</a><a class="cta__sec" href="../">求人を見る</a><a class="cta__sec" href="https://line.me/R/ti/p/@697nxhbt" target="_blank" rel="noopener noreferrer" data-line-cta="media-side">LINEで相談する</a></section></div>
+</aside>
+</div>
+</main>
+<footer class="site-foot"><div class="foot__inner">
+<strong>エージェントベストジョブ財政課転職 — 公務員のための求人サイト</strong><br>
+<span>人材紹介サービス「エージェントベスト」が運営しています。ご利用はすべて無料です（紹介手数料は採用企業からいただきます）。</span>
+<nav class="foot__links"><a href="../">財政課の転職求人</a><a href="../zukan.html">部署別 仕事ガイド</a>
+<a href="./">記事</a><a href="../apply.html">転職支援サービス</a><a href="../terms.html">利用規約</a>
+<a href="../privacy.html">プライバシーポリシー（人材紹介）</a><a href="../privacy-ad.html">プライバシーポリシー（求人広告）</a>
+<a href="https://www.agent-best.net/" target="_blank" rel="noopener">運営会社サイト</a></nav>
+<p class="foot__copy">&copy; 株式会社エージェントベスト</p><!-- ab-network:start --><nav class="abn" aria-label="エージェントベストのサイト一覧"><style>.abn{margin:32px 0 0;padding:24px 0 0;border-top:1px solid rgba(127,127,127,.28);font-size:13px;line-height:1.6;text-align:left;color:inherit}.abn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px 32px}.abn-h{margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:.06em;opacity:.9}.abn ul{list-style:none;margin:0;padding:0}.abn li{margin:0 0 4px;padding:0}.abn li:before{content:none}.abn a{color:inherit;opacity:.78;text-decoration:none;border:0;background:none}.abn a:hover,.abn a:focus-visible{opacity:1;text-decoration:underline}.abn-op{margin:16px 0 0;font-size:12px;opacity:.75}</style><div class="abn-grid"><div><p class="abn-h">転職のご相談（特化サイト）</p><ul><li><a href="https://lp.pmtenshoku.com/" target="_blank" rel="noopener">PM・プロジェクトマネージャーの転職</a></li><li><a href="https://eng.agent-best.net/" target="_blank" rel="noopener">エンジニアからコンサルへの転職</a></li><li><a href="https://lp.matenshoku.com/" target="_blank" rel="noopener">未経験からM&amp;A業界へ</a></li><li><a href="https://lp.consultenshoku.com/" target="_blank" rel="noopener">未経験からコンサルへ</a></li><li><a href="https://engineertenshoku.com/" target="_blank" rel="noopener">未経験からエンジニアへ</a></li><li><a href="https://lp.kumikomitenshoku.com/" target="_blank" rel="noopener">IoT・組込みエンジニアの転職</a></li><li><a href="https://fde.agent-best.net/" target="_blank" rel="noopener">FDE（フォワードデプロイドエンジニア）</a></li><li><a href="https://consultingcareerchange50.agent-best.net/" target="_blank" rel="noopener">コンサルファーム出身者の次のキャリア</a></li><li><a href="https://student.agent-best.net/" target="_blank" rel="noopener">学生のキャリア支援</a></li><li><a href="https://skill.agent-best.net/genba/" target="_blank" rel="noopener">医療・介護・現場の仕事からの転職</a></li><li><a href="https://n1.agent-best.net/" target="_blank" rel="noopener">日本在住・日本語N1の外国籍の方の転職</a></li></ul></div><div><p class="abn-h">求人・情報を探す</p><ul><li><a href="https://jobs.agent-best.net/" target="_blank" rel="noopener">中途・ハイクラスの求人</a></li><li><a href="https://skill.agent-best.net/" target="_blank" rel="noopener">未経験・第二新卒の求人</a></li><li><a href="https://shinsotsu.agent-best.net/" target="_blank" rel="noopener">新卒・インターンの求人</a></li><li><a href="https://freelanceanken.com/" target="_blank" rel="noopener">フリーランス案件（エンジニア・コンサル）</a></li><li><a href="https://www.pmtenshoku.com/" target="_blank" rel="noopener">PM転職の求人検索</a></li><li><a href="https://www.consultenshoku.com/" target="_blank" rel="noopener">コンサル転職の求人検索</a></li><li><a href="https://www.matenshoku.com/" target="_blank" rel="noopener">M&amp;A転職の求人検索</a></li><li><a href="https://www.eigyotenshoku.com/" target="_blank" rel="noopener">営業転職の求人検索</a></li><li><a href="https://www.kumikomitenshoku.com/" target="_blank" rel="noopener">IoT・組込み転職の求人検索</a></li><li><a href="https://www.agent-best.net/media/" target="_blank" rel="noopener">転職メディア</a></li><li><a href="https://www.agent-best.net/cases/" target="_blank" rel="noopener">転職事例集</a></li><li><a href="https://www.agent-hi-kaku.com/" target="_blank" rel="noopener">転職エージェント比較</a></li></ul></div><div><p class="abn-h">採用ご担当者さまへ</p><ul><li><a href="https://www.agent-best.net/business/" target="_blank" rel="noopener">人材紹介（求人のご依頼）</a></li><li><a href="https://scout.agent-best.net/" target="_blank" rel="noopener">スカウト代行</a></li><li><a href="https://offerboxapp.com/" target="_blank" rel="noopener">OfferBox運用代行</a></li><li><a href="https://green.agent-best.net/" target="_blank" rel="noopener">Green運用代行</a></li><li><a href="https://infra.agent-best.net/" target="_blank" rel="noopener">長期インターン採用（Infra）</a></li><li><a href="https://saiyo-media.agent-best.net/" target="_blank" rel="noopener">求人広告代理店（求人媒体の比較・申込）</a></li><li><a href="https://eraberusaiyodaiko.com/" target="_blank" rel="noopener">採用代行の担当者を選ぶ「エラベル」</a></li></ul></div></div><p class="abn-op">運営：<a href="https://www.agent-best.net/" target="_blank" rel="noopener">株式会社エージェントベスト</a></p></nav><!-- ab-network:end --></div></footer>
+<!-- ab-chat:start --><script src="/ab-chat.js" defer data-ab-chat data-site="zaiseika" data-mode="seeker" data-label="財政課転職"></script><!-- ab-chat:end --></body>
+</html>
