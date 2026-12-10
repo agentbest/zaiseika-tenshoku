@@ -2,7 +2,8 @@
 //
 // 掲載中の求人（job/<求人ID>/ がある＝rebuild.js が公開した求人）から、記事ごとに3件を選ぶ。
 //   部署別・業界研究 … 部署名・業界名から作った語（下の TERMS）で職種名・本文を照合
-//   自治体別       … 記事本文に最初に出る都道府県（特別区は東京都）と勤務地を照合
+//   自治体別       … 記事の自治体（target。市は municipalities.json の ranked で県を引く／特別区は東京都）の県と勤務地を照合。
+//                     県が決まらなければ県で絞らない。県内に求人が無ければ同じ地方ブロック→全国の順に広げ、見出しも実態に合わせる
 //   制度とお金・選考対策・資格 … 記事の領域・題名から拾える語で照合。弱ければ「公務員の経験が活きる求人」
 // 同じ点数の求人は記事ごとに順番を散らす（2,000本が同じ3件を指さないように）。
 // 1社1件まで。差し込む位置は本文の真ん中あたりの見出し（h2）の手前。よくある質問より後ろには入れない。
@@ -130,6 +131,7 @@ function loadJobs() {
     if (!fs.existsSync(f)) continue;
     const j = JSON.parse(fs.readFileSync(f, 'utf8'));
     j._head = [j.title, j.position, j.jobCategory, j.industry].filter(Boolean).join(' ');
+    j._content = String(j.jobContent || '');
     j._body = [j.jobContent, j.must, j.welcome, j.idealPerson].filter(Boolean).join('\n');
     j._remote = /フルリモート|完全リモート|全国どこでも|在宅勤務可|リモートワーク可/.test([j.location, j.workHours, j.benefits].join(' '));
     JOBS.push(j);
@@ -140,13 +142,36 @@ function loadJobs() {
 function hash(s) { let h = 2166136261; for (const c of s) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
 const count = (s, w) => { if (!w) return 0; let n = 0, i = 0; while ((i = s.indexOf(w, i)) >= 0) { n++; i += w.length; } return n; };
 
-function prefOf(meta, body) {
-  if (meta.area === '特別区') return '東京都';
-  if (meta.kind === '自治体別' && PREFS.includes(meta.target)) return meta.target;
+// 記事の自治体から県を決める。本文の最初の県名は使わない（県名を書かない政令市・中核市で他県になるため）。
+let CITY_PREF = null;
+function cityPref() {
+  if (CITY_PREF) return CITY_PREF;
+  CITY_PREF = {};
+  try {
+    const m = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'municipalities.json'), 'utf8'));
+    for (const r of m.ranked || []) { const [c, p] = r.split('|'); if (c && PREFS.includes(p)) CITY_PREF[c] = p; }
+  } catch (e) { /* 表が読めなければ県で絞らない */ }
+  return CITY_PREF;
+}
+function prefOf(meta) {
   if (meta.kind !== '自治体別') return '';
-  let best = '', at = Infinity;
-  for (const p of PREFS) { const i = body.indexOf(p); if (i >= 0 && i < at) { at = i; best = p; } }
-  return best;
+  const t = String(meta.target || '');
+  if (meta.area === '特別区' || /区$/.test(t)) return '東京都';
+  if (PREFS.includes(t)) return t;
+  return cityPref()[t] || '';
+}
+
+// 求人側の「一致」判定：職種名・ポジション・業種（_head）と仕事内容（jobContent）だけを見る。
+// 応募条件・歓迎・求める人物の本文は見ない。1文字の語、2文字以下の英字（IT・PR）は仕事内容では拾わない。
+const bodyEligible = w => w.length >= 2 && !(/^[A-Za-z&]+$/.test(w) && w.length < 3);
+function matchOf(j, terms) {
+  let head = 0, content = 0;
+  for (const w of terms) {
+    if (!w) continue;
+    head += Math.min(count(j._head, w), 2);
+    if (bodyEligible(w)) content += Math.min(count(j._content, w), 3);
+  }
+  return { head, content, hit: head > 0 || content >= 3 };
 }
 
 // 返り値 { heading, lead, jobs[], more:{href,label} } または null
@@ -155,20 +180,21 @@ function pick(meta, body, n) {
   const jobs = loadJobs();
   if (!jobs.length) return null;
   const terms = termsFor(meta);
-  const pref = prefOf(meta, body);
+  const pref = prefOf(meta);
   const region = pref ? regionOf(pref) : '';
   const salt = hash(meta.slug || meta.title || '');
   const finArticle = /財政|会計|出納|税|監査|経理/.test((meta.area || '') + (meta.title || ''));
 
   const scored = jobs.map(j => {
-    let topic = 0;
-    for (const w of terms) topic += Math.min(count(j._head, w), 2) * 3 + Math.min(count(j._body, w), 3);
+    const mt = matchOf(j, terms);
+    const topic = mt.head * 3 + mt.content;
     let s = topic * 2;
+    let tier = 0; // 3=県内 2=同じ地方 1=リモート可 0=その他
     if (pref) {
       const ps = j.prefs || [];
-      if (ps.includes(pref)) s += 20;
-      else if (ps.some(p => regionOf(p) === region)) s += 8;
-      else if (j._remote) s += 6;
+      if (ps.includes(pref)) { s += 20; tier = 3; }
+      else if (ps.some(p => regionOf(p) === region)) { s += 8; tier = 2; }
+      else if (j._remote) { s += 6; tier = 1; }
     }
     if (finArticle && j.finFit) s += 4;
     if (j.govFront) s += 2;
@@ -176,8 +202,8 @@ function pick(meta, body, n) {
     // 同点のときの並びを記事ごとに散らす
     // 話題で選べない記事（制度とお金・選考対策の多く）は、公共度の高い求人の中で大きく散らす
     s += ((hash(j.id) ^ salt) % 1000) / 1000 * (terms.length || pref ? 1 : 12);
-    return { j, s, topic };
-  }).sort((a, b) => b.s - a.s);
+    return { j, s, topic, tier, hit: mt.hit };
+  }).sort((a, b) => (pref ? b.tier - a.tier : 0) || b.s - a.s);
 
   const out = [], seen = new Set();
   for (const x of scored) {
@@ -187,13 +213,24 @@ function pick(meta, body, n) {
   }
   if (!out.length) return null;
 
-  const strong = out.filter(x => x.topic >= 3).length >= 2;
-  const local = pref && out.filter(x => (x.j.prefs || []).includes(pref)).length;
+  // 職種名か仕事内容に語がある求人が2件以上あるときだけ「経験が活きる／近い」と見せる
+  const strong = out.filter(x => x.hit).length >= 2;
+  const nPref = pref ? out.filter(x => x.tier === 3).length : 0;
+  const nNear = pref ? out.filter(x => x.tier >= 2).length : 0;
+  const regName = (region === '中国四国' || region === '九州沖縄' || region === '北海道') ? region : region + '地方';
   let heading, lead, more;
-  if (meta.kind === '自治体別' && local) {
+  if (meta.kind === '自治体別' && pref && nPref === out.length) {
     heading = pref + 'で働ける、公務員の経験が活きる求人';
     lead = '勤務地に' + pref + 'を含む求人から、行政・公共の仕事に近いものを選んでいます。';
     more = { href: '../?q=' + encodeURIComponent(pref.replace(/[都府県]$/, '')), label: pref + 'の求人をもっと見る' };
+  } else if (meta.kind === '自治体別' && pref && nNear === out.length) {
+    heading = (nPref ? pref + 'と、' : '') + regName + 'の公務員の経験が活きる求人';
+    lead = pref + 'の求人は' + (nPref ? 'まだ少ないため、' + pref + 'を含む' + nPref + '件に加えて、' : '今は掲載がないため、') + '同じ' + regName + 'の求人から、行政・公共の仕事に近いものを選んでいます。';
+    more = { href: '../', label: '求人をもっと見る' };
+  } else if (meta.kind === '自治体別') {
+    heading = '公務員の経験が活きる求人';
+    lead = (pref ? pref + 'と' + regName + 'で掲載中の求人が少ないため、' : '') + '全国の求人から、行政・公共の仕事に近いものを選んでいます。';
+    more = { href: '../?gov=1', label: '求人をもっと見る' };
   } else if (meta.kind === '部署別' && strong) {
     heading = (meta.area || '') + 'の経験が活きる求人';
     lead = (meta.area || '') + 'でしてきた仕事と、職種や仕事内容が重なる求人です。';
@@ -280,4 +317,4 @@ const CSS = [
   '.ajobs__more{margin:12px 0 0;text-align:right;font-size:13px}.ajobs__more a{font-weight:700}',
 ].join('');
 
-module.exports = { insert, pick, CSS };
+module.exports = { insert, pick, CSS, _terms: termsFor };
