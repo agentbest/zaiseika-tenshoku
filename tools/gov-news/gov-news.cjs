@@ -4,6 +4,7 @@
 // saiyo-media・offerboxapp.com＝厚生労働省（採用・労働の制度）。jobs・skill の統計レポート（tools/stats-news）とは別物。
 //
 //   node tools/gov-news/gov-news.cjs                    … 前の週（月〜日）の発表を集めて _gov-news/<月曜の日付>.json に保存し、news/ を作り直す
+//                                                         （config の period が "month" なら前の月を _gov-news/<YYYY-MM>.json に。毎週回してよい）
 //   node tools/gov-news/gov-news.cjs --date 2026-12-14  … その日に回したことにする
 //   node tools/gov-news/gov-news.cjs --dry              … 書き込まずに、拾う発表だけ表示
 //   node tools/gov-news/gov-news.cjs --build-only       … 取りに行かず、保存済みの週から news/ だけ作り直す
@@ -129,13 +130,13 @@ const CSS = `<style>
 
 /* ---------- ページ ---------- */
 function build(){
-  const weeks = fs.existsSync(DATA) ? fs.readdirSync(DATA).filter(f => /^\d{4}-\d\d-\d\d\.json$/.test(f)).sort().reverse().map(f => JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8'))).filter(w => w.items.length) : [];
+  const weeks = fs.existsSync(DATA) ? fs.readdirSync(DATA).filter(f => /^\d{4}-\d\d(-\d\d)?\.json$/.test(f)).sort().reverse().map(f => JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8'))).filter(w => w.items.length) : [];
   if(DRY) return;
   fs.rmSync(OUT, { recursive: true, force: true });
   if(!weeks.length) return;
   const page = shell();
   const write = (rel, html) => { const d = path.join(OUT, rel); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, 'index.html'), html, 'utf8'); };
-  const titleOf = w => `${cfg.title}（${md(w.from)}〜${md(w.to)}）`;
+  const titleOf = w => MONTHLY ? `${cfg.title}（${w.from.slice(0, 4)}年${Number(w.from.slice(5, 7))}月）` : `${cfg.title}（${md(w.from)}〜${md(w.to)}）`;
   const cta = cfg.cta ? `<div class="gn-cta"><b>${esc(cfg.cta.title)}</b><p>${esc(cfg.cta.text)}</p><a class="gn-btn" href="${esc(cfg.cta.href)}">${esc(cfg.cta.label)}</a></div>` : '';
   const urls = [];
   weeks.forEach((w, i) => {
@@ -158,23 +159,42 @@ function build(){
   urls.unshift([BASE, weeks[0].date]);
   fs.writeFileSync(path.join(OUT, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + urls.map(([u, d]) => `<url><loc>${esc(cfg.site + u)}</loc><lastmod>${d}</lastmod></url>`).join('\n') + '\n</urlset>\n', 'utf8');
-  console.log(`news/ を作りました：${weeks.length}週ぶん`);
+  console.log(`news/ を作りました：${weeks.length}本`);
 }
 
+/* period: "week"（既定）＝回した日の前の月〜日を1本／"month"＝回した日の前の月を1本（その月に初めて回したとき）。
+   月1回でも毎週回す：RSS は直近2週間しか載らないので、毎週 _gov-news/_buffer.json に貯めておき、月が替わったら使う */
+const MONTHLY = cfg.period === 'month';
 (async () => {
   if(!opt('--build-only')){
-    const to = addDays(today, -1), from = addDays(today, -7);
-    const file = path.join(DATA, `${today}.json`);
-    if(fs.existsSync(file) && !DRY){ console.log(`${today} の週は取り込み済みです`); }
+    let from, to, key;
+    if(MONTHLY){ const first = today.slice(0, 8) + '01'; to = addDays(first, -1); from = to.slice(0, 8) + '01'; key = to.slice(0, 7); }
+    else { to = addDays(today, -1); from = addDays(today, -7); key = today; }
+    const unit = MONTHLY ? 'この月' : 'この週';
+    const file = path.join(DATA, `${key}.json`), bufFile = path.join(DATA, '_buffer.json');
+    const buffered = MONTHLY && fs.existsSync(bufFile) ? JSON.parse(fs.readFileSync(bufFile, 'utf8')) : [];
+    let all = buffered.slice();
+    const need = DRY || !fs.existsSync(file);
+    if(need || MONTHLY){
+      for(const s of cfg.sources){
+        if(!need && s !== 'mhlwRss') continue;                     /* 取り込み済みの月は RSS を貯めるだけ */
+        all = all.concat(await SOURCES[s](MONTHLY && !need ? addDays(today, -14) : from, MONTHLY && !need ? today : to));
+      }
+    }
+    if(MONTHLY && !DRY){                                          /* 先月より前は捨てて貯め直す */
+      const seenB = new Set(), keep = from;
+      const buf = all.filter(it => it.date >= keep && !seenB.has(it.url) && seenB.add(it.url));
+      fs.mkdirSync(DATA, { recursive: true }); fs.writeFileSync(bufFile, JSON.stringify(buf, null, 1) + '\n', 'utf8');
+    }
+    if(!need){ console.log(`${key} は取り込み済みです`); }
     else {
-      let all = [];
-      for(const s of cfg.sources) all = all.concat(await SOURCES[s](from, to));
       const seen = new Set();
-      const items = pick(all.filter(it => it.date >= from && it.date <= to)).filter(it => !seen.has(it.url) && seen.add(it.url));
-      console.log(`${from}〜${to}：全${all.filter(it => it.date >= from && it.date <= to).length}件中 ${items.length}件を拾いました`);
+      const inRange = all.filter(it => it.date >= from && it.date <= to);
+      const items = pick(inRange).filter(it => !seen.has(it.url) && seen.add(it.url));
+      console.log(`${from}〜${to}：全${inRange.length}件中 ${items.length}件を拾いました`);
       if(DRY) items.forEach(it => console.log(`  [${it.cat}] ${it.date} ${it.dept} ${it.title}`));
-      if(!DRY){ fs.mkdirSync(DATA, { recursive: true }); fs.writeFileSync(file, JSON.stringify({ date: today, made: realToday, from, to, items }, null, 1) + '\n', 'utf8'); }
-      if(!items.length) console.log('この週は該当する発表がありませんでした（ページは作りません）');
+      if(!DRY){ fs.mkdirSync(DATA, { recursive: true }); fs.writeFileSync(file, JSON.stringify({ date: key, made: realToday, from, to, items }, null, 1) + '\n', 'utf8'); }
+      if(!items.length) console.log(`${unit}は該当する発表がありませんでした（ページは作りません）`);
     }
   }
   build();
