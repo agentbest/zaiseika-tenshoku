@@ -73,7 +73,16 @@ async function soumu(from, to){
   }
   return out;
 }
-const SOURCES = { mhlw, soumu };
+/* 厚生労働省「新着情報」RSS（直近2週間ほど・UTF-8）。報道発表に載らない審議会の資料・公表事案・調査も入る */
+async function mhlwRss(from, to){
+  const x = await get('https://www.mhlw.go.jp/stf/news.rdf');
+  return [...x.matchAll(/<item[^>]*>([\s\S]*?)<\/item>/g)].map(m => {
+    const g = re => (m[1].match(re) || [])[1] || '';
+    return { date: g(/<dc:date>([^<]+)/).slice(0, 10), title: strip(g(/<title>([\s\S]*?)<\/title>/).replace(/<!\[CDATA\[|\]\]>/g, '')), url: g(/<link>([^<]+)/).trim(), org: '厚生労働省', dept: '' };
+  }).filter(it => it.date && it.url);
+}
+const SOURCES = { mhlw, mhlwRss, soumu };
+const SOURCE_NAME = { mhlw: '厚生労働省「報道発表資料」', mhlwRss: '厚生労働省「新着情報」', soumu: '総務省「報道資料」' };
 
 /* ---------- 選ぶ・分ける ---------- */
 /* 分類は ①担当局（config の dept）→ ②見出しの語（re・上から順）→ ③最後の分類 */
@@ -137,7 +146,7 @@ function build(){
       <p>${esc(jd(w.from))}から${esc(jd(w.to))}までに${esc(orgs)}が公表した発表のうち、${esc(cfg.scope)}に関係するもの${w.items.length}件を、分野ごとに並べました。見出しは公表時のままです。中身は各リンク先の原文でご確認ください。</p>
       ${by.map(([c, its]) => `<h2>${esc(c.name)}（${its.length}件）</h2>${c.note ? `<p class="gn-note">${esc(c.note)}</p>` : ''}
         <ul class="gn-items">${its.sort((a, b) => a.date.localeCompare(b.date)).map(it => `<li><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a><small>${esc(jd(it.date))}・${esc(it.org)}${it.dept ? ' ' + esc(it.dept) : ''}</small></li>`).join('')}</ul>`).join('')}
-      <div class="gn-box">出典：${esc(orgs)}のウェブサイト（${cfg.sources.map(s => s === 'mhlw' ? '厚生労働省「報道発表資料」' : '総務省「報道資料」').join('・')}）。公表日・見出しを${esc(cfg.siteName)}が分野ごとに整理して掲載しています。${esc(cfg.footnote || '')}</div>
+      <div class="gn-box">出典：${esc(orgs)}のウェブサイト（${cfg.sources.map(s => SOURCE_NAME[s]).join('・')}）。公表日・見出しを${esc(cfg.siteName)}が分野ごとに整理して掲載しています。${esc(cfg.footnote || '')}</div>
       ${cta}
       ${weeks.length > 1 ? `<h2>これまでのまとめ</h2><ul class="gn-items">${weeks.filter(x => x !== w).slice(0, 8).map(x => `<li><a href="${BASE}${x.date}/">${esc(titleOf(x))}</a><small>${x.items.length}件</small></li>`).join('')}</ul><p><a href="${BASE}">一覧を見る →</a></p>` : ''}`;
     write(w.date, page({ title, desc: `${title}。${cfg.scope}に関係する${orgs}の発表${w.items.length}件を、公表日・見出し・リンクで分野ごとにまとめました。`.slice(0, 160), canon: `${BASE}${w.date}/`, main }));
