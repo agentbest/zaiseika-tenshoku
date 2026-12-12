@@ -1,0 +1,72 @@
+{
+ "date": "2026-11-30",
+ "made": "2026-12-12",
+ "from": "2026-11-23",
+ "to": "2026-11-29",
+ "items": [
+  {
+   "date": "2026-11-27",
+   "title": "「令和7年分政治資金収支報告書の概要（総務大臣届出分）」",
+   "url": "https://www.soumu.go.jp/menu_news/s-news/01gyosei17_02000277.html",
+   "org": "総務省",
+   "dept": "自治行政局",
+   "cat": "gyosei"
+  },
+  {
+   "date": "2026-11-27",
+   "title": "令和7年度選挙管理委員会による主権者教育等に関する調査の結果",
+   "url": "https://www.soumu.go.jp/menu_news/s-news/01gyosei15_02000488.html",
+   "org": "総務省",
+   "dept": "自治行政局",
+   "cat": "gyosei"
+  },
+  {
+   "date": "2026-11-27",
+   "title": "法定外税の新設",
+   "url": "https://www.soumu.go.jp/menu_news/s-news/01zeimu02_02000481.html",
+   "org": "総務省",
+   "dept": "自治税務局",
+   "cat": "zei"
+  },
+  {
+   "date": "2026-11-27",
+   "title": "令和7年度決算に基づく健全化判断比率・資金不足比率の概要（確報）",
+   "url": "https://www.soumu.go.jp/menu_news/s-news/01zaisei07_02000467.html",
+   "org": "総務省",
+   "dept": "自治財政局",
+   "cat": "zaisei"
+  },
+  {
+   "date": "2026-11-27",
+   "title": "令和7年度の財政再生計画等の実施状況報告の概要",
+   "url": "https://www.soumu.go.jp/menu_news/s-news/01zaisei07_02000466.html",
+   "org": "総務省",
+   "dept": "自治財政局",
+   "cat": "zaisei"
+  },
+  {
+   "date": "2026-11-27",
+   "title": "令和7年度地方公共団体普通会計決算の概要",
+   "url": "https://www.soumu.go.jp/menu_news/s-news/01zaisei07_02000465.html",
+   "org": "総務省",
+   "dept": "自治財政局",
+   "cat": "zaisei"
+  },
+  {
+   "date": "2026-11-27",
+   "title": "令和7年度市町村普通会計決算の概要",
+   "url": "https://www.soumu.go.jp/menu_news/s-news/01zaisei07_02000463.html",
+   "org": "総務省",
+   "dept": "自治財政局",
+   "cat": "zaisei"
+  },
+  {
+   "date": "2026-11-27",
+   "title": "令和7年度都道府県普通会計決算の概要",
+   "url": "https://www.soumu.go.jp/menu_news/s-news/01zaisei07_02000462.html",
+   "org": "総務省",
+   "dept": "自治財政局",
+   "cat": "zaisei"
+  }
+ ]
+}

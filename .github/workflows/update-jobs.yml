@@ -52,6 +52,10 @@ jobs:
           node fetch-tags.js
           node fetch-employees.js
 
+      - name: 総務省の発表まとめ（/news/・週1本）
+        # 前の週（月〜日）の総務省 報道資料から自治体・地方財政に関係するものを集める（tools/gov-news）。失敗しても求人の更新は止めない
+        run: node tools/gov-news/gov-news.cjs || echo "::warning::総務省の発表まとめを作れませんでした（前回のまま）"
+
       - name: 再生成
         run: |
           node rebuild.js

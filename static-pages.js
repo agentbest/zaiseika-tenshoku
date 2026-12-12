@@ -359,7 +359,7 @@ function build(root, jobs){
   fs.writeFileSync(path.join(root, 'sitemap-jobs.xml'), xml, 'utf8');
   /* 応募フォーム（apply.html?job=…）と ?job= / ?tag= / ?q= / ?gov= 付きのトップは、どれも canonical でまとめられるだけのURLなので巡回させない（jobs・skill と同じ）。
      「/?」はクエリ付きのトップだけに当たり、トップ自体（/）は対象外 */
-  fs.writeFileSync(path.join(root, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /apply.html\nDisallow: /?\n\nSitemap: ${SITE}/sitemap.xml\nSitemap: ${SITE}/sitemap-jobs.xml\n`, 'utf8');
+  fs.writeFileSync(path.join(root, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /apply.html\nDisallow: /?\n\nSitemap: ${SITE}/sitemap.xml\nSitemap: ${SITE}/sitemap-jobs.xml\n${fs.existsSync(path.join(root, 'news', 'sitemap.xml')) ? `Sitemap: ${SITE}/news/sitemap.xml\n` : ''}`, 'utf8');
   console.log(`sitemap-jobs.xml を書き出しました: ${urls.length} URL`);
 }
 

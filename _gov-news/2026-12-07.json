@@ -1,0 +1,40 @@
+{
+ "date": "2026-12-07",
+ "made": "2026-12-12",
+ "from": "2026-11-30",
+ "to": "2026-12-06",
+ "items": [
+  {
+   "date": "2026-11-30",
+   "title": "令和8年11月20日からの大雪に係る特別交付税(12月交付分)の繰上げ交付",
+   "url": "https://www.soumu.go.jp/menu_news/s-news/01zaisei02_02000425.html",
+   "org": "総務省",
+   "dept": "自治財政局",
+   "cat": "zaisei"
+  },
+  {
+   "date": "2026-11-30",
+   "title": "令和8年度11月期における地方譲与税譲与金の譲与",
+   "url": "https://www.soumu.go.jp/menu_news/s-news/01zeimu02_02000480.html",
+   "org": "総務省",
+   "dept": "自治税務局",
+   "cat": "zei"
+  },
+  {
+   "date": "2026-12-04",
+   "title": "被災地方公共団体への地方公務員の中長期派遣状況調査等の結果の公表（令和8年4月1日時点）",
+   "url": "https://www.soumu.go.jp/menu_news/s-news/01gyosei11_02000264.html",
+   "org": "総務省",
+   "dept": "自治行政局",
+   "cat": "jinji"
+  },
+  {
+   "date": "2026-12-01",
+   "title": "令和8年度特定地域づくり事業推進交付金の交付決定",
+   "url": "https://www.soumu.go.jp/menu_news/s-news/01gyosei08_02000337.html",
+   "org": "総務省",
+   "dept": "自治行政局",
+   "cat": "gyosei"
+  }
+ ]
+}

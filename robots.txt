@@ -5,3 +5,4 @@ Disallow: /?
 
 Sitemap: https://zaiseikatenshoku.com/sitemap.xml
 Sitemap: https://zaiseikatenshoku.com/sitemap-jobs.xml
+Sitemap: https://zaiseikatenshoku.com/news/sitemap.xml

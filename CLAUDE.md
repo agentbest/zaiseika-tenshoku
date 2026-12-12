@@ -156,6 +156,18 @@ Sが終わったらAへ移る。
 - 別端末と衝突したら `git pull --rebase`。**force push はしない**
 - 判断に迷うことが出たら、**書かずに止めて報告する**
 
+### 4-6. 総務省の発表まとめ（`news/`）— 2026-12-12
+
+ハチワレさん「各ドメインでニュースを毎週配信」→ 財政課転職は総務省。**毎週月曜 06:00 の update-jobs.yml で1本**（前の週の月〜日）。
+`tools/gov-news/gov-news.cjs`（設定は同じフォルダの `config.json`）→ `_gov-news/<月曜の日付>.json`（拾った発表を保存。一覧ページは過去の月が別URLになるため）→ `news/<月曜の日付>/`・`news/index.html`・`news/sitemap.xml`。
+
+- 元は総務省「報道資料」の月別一覧（Shift_JIS）。担当局が自治財政局・自治行政局・自治税務局の発表と、見出しに自治体・地方財政の語がある発表を拾う。分類は担当局 → 見出しの語の順
+- ⚠ 載せるのは公表日・見出し（原文のまま）・リンク・担当局だけ。要約・解説・推測は書かない（自動で公開されるため）。分類ごとの説明文は config.json の固定の文
+- 外枠は `media/index.html` のヘッダー・フッターを借りる（`shellFrom`）。該当0件の週はページを作らない
+- 導線は記事のフッター「自治体・地方財政の動き」（build-articles.js）と robots.txt の3本目のサイトマップ（static-pages.js）。`template.html`（求人サイト本体）には入れていない
+- 試すとき：`node tools/gov-news/gov-news.cjs --dry --date YYYY-MM-DD`。作り直し：`--build-only`。同じ週をやり直すときは `_gov-news/<日付>.json` を消してから
+- ⚠ `gov-news.cjs` は offerboxapp.com・saiyo-media にも同じものを置く予定（鏡写し・違いは config.json だけ）
+
 ### 4-4. 求人ページ（検索エンジン向け・2026-10-29）
 
 それまで求人は検索画面の中（`?job=`）でしか開けず、Google からは求人が1件も見えていなかった（Search Console の「代替ページ」約120件は `?job=` のURL）。
