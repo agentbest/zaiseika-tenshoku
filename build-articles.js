@@ -342,6 +342,8 @@ const CSS = [
 '.article-visual figcaption{font-size:11px;line-height:1.7;color:var(--ink-3);margin-top:8px}.article-visual figcaption a{color:inherit;text-underline-offset:2px}',
 '.article-visual--inline{margin:34px 0}.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.th::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,25,40,.08) 10%,rgba(10,25,40,.78) 100%)}',
 '.th__cat,.th__kw{z-index:1}.th__cat{background:rgba(10,25,40,.72)}.th__ch{display:none}',
+'.th.th--cover{padding:0;aspect-ratio:1200/630;background:var(--surface-2)}.th.th--cover::after{display:none}',
+'.post__cover{display:block;width:100%;height:auto;aspect-ratio:1200/630;border-radius:12px;margin:24px 0 30px;background:var(--surface-2)}',
 '@media(max-width:640px){.topbar__inner{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px}.brand{min-width:0}.brand__mark{flex-shrink:0}.brand__name,.brand__sub{white-space:nowrap}.btn-head{grid-column:2;grid-row:1;font-size:12px;padding:8px 12px}.gnav{grid-column:1/-1;grid-row:2;margin:0;gap:5px 14px}.gnav a{font-size:12px}}'
 ].join('\n');
 
@@ -383,7 +385,18 @@ function thumbKeyword(meta) {
   const t = String(meta.target || '');
   return (t && t.length <= 14) ? t : (meta.area || meta.kind || '');
 }
+// 記事ごとの画像（2026-12-26〜）。media/cover/<slug>.webp があれば記事冒頭・og:image・一覧のサムネイルに使う。
+// 無い記事は今まで通りテーマ別の共通画像に戻る。画像は content-expansion/tools/article-art/md_covers.py で作る
+const COVER_DIR = path.join(MEDIA, 'cover');
+let COVERS = null;
+function coverOf(meta) {
+  if (!COVERS) COVERS = new Set(fs.existsSync(COVER_DIR) ? fs.readdirSync(COVER_DIR) : []);
+  return COVERS.has(meta.slug + '.webp') ? 'cover/' + meta.slug + '.webp' : '';
+}
 function thumbHtml(meta) {
+  const cover = coverOf(meta);
+  if (cover) return '<div class="th th--cover" aria-hidden="true"><img src="' + esc(cover)
+    + '" alt="" width="1200" height="630" loading="lazy" decoding="async"></div>';
   const ki = kindInfo(meta.kind);
   const kw = thumbKeyword(meta);
   return '<div class="th" style="--th:' + ki.color + '" aria-hidden="true">'
@@ -480,7 +493,11 @@ function ldJson(obj) {
 // ---------- 記事ページ ----------
 function renderArticle(meta, bodyHtml, faq, related, ctx) {
   const visual = articleVisuals.visuals(meta);
-  const visualUrl = SITE + '/media/images/' + visual.hero.id + '-1200.webp';
+  const cover = coverOf(meta);
+  const visualUrl = cover ? SITE + '/media/' + cover : SITE + '/media/images/' + visual.hero.id + '-1200.webp';
+  const heroHtml = cover
+    ? '<img class="post__cover" src="' + esc(cover) + '" alt="" width="1200" height="630" decoding="async" fetchpriority="high">\n'
+    : articleVisuals.figure(visual.hero, 'hero');
   bodyHtml = articleVisuals.withInlineVisual(meta, bodyHtml);
   const url = SITE + '/media/' + meta.slug + '.html';
   const ld = [{
@@ -553,7 +570,7 @@ function renderArticle(meta, bodyHtml, faq, related, ctx) {
     + '<meta property="og:url" content="' + url + '">\n'
     + '<meta property="og:locale" content="ja_JP">\n'
     + '<meta property="og:image" content="' + visualUrl + '">\n'
-    + '<meta property="og:image:alt" content="' + esc(visual.hero.alt) + '">\n'
+    + '<meta property="og:image:alt" content="' + esc(cover ? meta.title : visual.hero.alt) + '">\n'
     + '<meta name="twitter:card" content="summary_large_image">\n'
     + '<meta name="twitter:image" content="' + visualUrl + '">\n'
     + GA + '\n'
@@ -572,7 +589,7 @@ function renderArticle(meta, bodyHtml, faq, related, ctx) {
     + (dateLbl ? '<span class="post__date">' + esc(dateLbl) + 'の情報</span>' : '') + '</div>\n'
     + '<h1>' + esc(meta.title) + '</h1>\n'
     + '<p class="post__meta">' + asof + '</p>\n'
-    + articleVisuals.figure(visual.hero, 'hero')
+    + heroHtml
     + bodyHtml + '\n'
     + srcHtml + '\n'
     + '</article>\n'

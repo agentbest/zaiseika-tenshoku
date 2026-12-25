@@ -106,6 +106,7 @@ out/{slug}.md を書く（data/article_plan.tsv の行を引く）
   カテゴリのタブ／注目の記事／情報が新しい記事／カテゴリ別カード＋「すべて見る」（全記事リンクはここに残す）／右サイドバー（1024px以上）。
   サムネイルはテーマ別の生成画像を使用（2026-11-25、全記事の画像追加依頼）。`media/images/catalog.json` と `tools/article-visuals.js` で画像・利用条件を管理する。⚠ **アクセス数のデータが無いので「人気」「ランキング」と書かない**。
   日付は frontmatter の `asof`（情報の時点）だけで、公開日は持っていない
+- **記事ごとの画像（2026-12-26〜）**：`media/cover/<slug>.webp`（1200×630・タイトル入りイラスト）があれば記事冒頭・og:image・一覧のサムネイルに使い、無ければ上のテーマ別画像に戻る（`build-articles.js` の `coverOf()`）。⚠ **新しい記事は公開前に `py C:\Users\user\content-expansion\tools\article-art\md_covers.py --site zaiseika --src out --out media/cover --badge-field kind` で画像を作る**（同じ内容はスキップ。Actions では作れないので手元で作って commit）
 - 記事の一覧は `media/index.html`。ヘッダーnav（`template.html` / `apply-template.html` / `zukan.html`）と
   `zukan.html` のフッターから「記事」でつながっている。**navを消すと記事が孤立する**
 - 進捗は `PROGRESS.md` に1行ずつ足す
