@@ -727,12 +727,33 @@ function renderIndex(arts) {
 }
 
 // ---------- sitemap ----------
+/* 記事の更新日。data/article-lastmod.json に [日付, 中身の控え] を持ち、out/<slug>.md が前回と変わった記事だけ今日にする。
+   300本を超えて一度に変わったとき（一括の置換）は更新日を動かさない。 */
+function articleLastmod(slugs) {
+  const crypto = require('crypto');
+  const p = path.join(ROOT, 'data', 'article-lastmod.json');
+  const old = fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, 'utf8')) : {};
+  const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+  const next = {}, changed = [];
+  slugs.forEach(s => {
+    const f = path.join(OUT, s + '.md');
+    if (!fs.existsSync(f)) return;
+    const hash = crypto.createHash('sha1').update(fs.readFileSync(f, 'utf8').replace(/\r/g, '')).digest('hex').slice(0, 10);
+    const o = old[s];
+    if (!o) next[s] = [today, hash];
+    else { next[s] = [o[0], hash]; if (o[1] !== hash) changed.push(s); }
+  });
+  if (changed.length <= 300) changed.forEach(s => { next[s][0] = today; });
+  fs.writeFileSync(p, '{\n' + Object.keys(next).sort().map(s => JSON.stringify(s) + ':' + JSON.stringify(next[s])).join(',\n') + '\n}\n');
+  return next;
+}
 function updateSitemap(slugs) {
+  const lm = articleLastmod(slugs);
   const p = path.join(ROOT, 'sitemap.xml');
   let xml = fs.readFileSync(p, 'utf8');
   xml = xml.replace(/[ \t]*<url><loc>https:\/\/zaiseikatenshoku\.com\/media\/[^<]*<\/loc>[\s\S]*?<\/url>\r?\n?/g, '');
   const add = ['  <url><loc>' + SITE + '/media/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>']
-    .concat(slugs.map(s => '  <url><loc>' + SITE + '/media/' + s + '.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>'));
+    .concat(slugs.map(s => '  <url><loc>' + SITE + '/media/' + s + '.html</loc>' + (lm[s] ? '<lastmod>' + lm[s][0] + '</lastmod>' : '') + '<changefreq>monthly</changefreq><priority>0.6</priority></url>'));
   xml = xml.replace('</urlset>', add.join('\r\n') + '\r\n</urlset>');
   fs.writeFileSync(p, xml);
 }
