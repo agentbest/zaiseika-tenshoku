@@ -765,3 +765,10 @@ python -m http.server  # ブラウザで確認
   隣に `bes-crm/config.js` がある端末ならそこの `AIRTABLE_TOKEN` も拾う。
 - `admin/` と `スカウト管理画面.bat` は端末0だけの手元ツールでリポジトリには入っていない。
 - 作業前に `git pull`、終わったら push。別端末で同時に触ると衝突するので未コミットで放置しない。
+
+## 勤務地の「本社所在地：」の行（2026-12-26）
+
+Airtable「勤務地」には、実際の勤務地の下に「本社所在地：〒…」を書き添える（勤務地が分からない求人はこの行だけ）。
+本社は働く場所とは限らないので、`work-location.js` の `workLoc()` で除いてから都道府県・市区町村・JobPosting の jobLocation を判定する。
+残りの文に「本社」「最寄」があるときは、これまでどおり原文を使う。求人ページの「勤務地」欄は原文のまま。
+⚠ jobsite・skill・shinsotsu・zaiseika-tenshoku に同じ `work-location.js` があり、各 `template.html` にも写しがある。片方だけ直さないこと。

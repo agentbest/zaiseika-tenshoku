@@ -235,6 +235,7 @@ const AREA_HINT={};
 /* 東京23区のうち、他の政令市に同名の区が無いものだけ */
 const TOKYO_WARDS=["千代田区","新宿区","文京区","台東区","墨田区","江東区","品川区","目黒区","大田区",
   "世田谷区","渋谷区","中野区","杉並区","豊島区","荒川区","板橋区","練馬区","足立区","葛飾区","江戸川区"];
+const { workLoc } = require('./work-location');   /* 「本社所在地：」の行は勤務地の判定に使わない */
 function areasOf(loc){
   loc=String(loc||"");
   const hit=PREFS.filter(p=>loc.includes(p));
@@ -274,11 +275,12 @@ function lighten(full){
     /* 求人タイトル(表示)は「会社名＋ポジション」なので、ポジションがあれば持たない（検索は会社名・ポジションで引ける） */
     if(o.position) delete o.title;
     /* 勤務地はカードでは県＋市区町村に整形されるだけなので長い原文は切る（詳細では原文が出る） */
+    if(typeof o.location === 'string') o.location = workLoc(o.location);
     if(typeof o.location === 'string' && o.location.length > 70) o.location = o.location.slice(0, 70);
     if(typeof o.createdAt === 'string') o.createdAt = o.createdAt.slice(0, 10);
     o.t = (j.tags || []).map(n => tagIdx.get(n)).filter(i => i !== undefined);
     const loc = j.location || '';
-    o.areas = areasOf(loc);
+    o.areas = areasOf(workLoc(j.location));
     { const cs = jobCities(j); if(cs.length) o.cities = cs; }
     o.remote = /在宅|リモート|テレワーク|フルリモート/.test(loc + ' ' + (j.jobContent || '') + ' ' + (j.benefits || ''));
     const lead = plainLead(j.jobContent || j.must || j.companyInfo || '');
