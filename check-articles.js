@@ -15,10 +15,12 @@ const LEN = {
   '自治体別': [5000, 7000],
   '部署別': [5000, 7000],
   '業界研究': [5000, 7000],
-  '選考対策': [4000, 6000],
-  '制度とお金': [4000, 6000],
-  '資格・スキル': [4000, 6000]
+  '選考対策': [5000, 7000],
+  '制度とお金': [5000, 7000],
+  '資格・スキル': [5000, 7000]
 };
+// 2026-12-26 からの新しい基準（全種別5,000字以上・質問4問・表2つ）。まだ書き直していない記事は「注意」にとどめる
+const OLD_MIN = { '選考対策': 4000, '制度とお金': 4000, '資格・スキル': 4000 };
 
 const REQUIRED = ['no', 'kind', 'area', 'target', 'theme', 'title', 'slug', 'description', 'asof'];
 
@@ -57,7 +59,7 @@ function countChars(body) {
 
 function checkOne(file, P) {
   const raw = fs.readFileSync(path.join(OUT, file), 'utf8');
-  const warn = [];
+  const warn = [], note = [];
   let meta, body;
   try {
     const r = parseFront(raw);
@@ -84,7 +86,7 @@ function checkOne(file, P) {
   const n = countChars(body);
   const range = LEN[meta.kind];
   if (range) {
-    if (n < range[0]) warn.push('本文が短い: ' + n + '字（下限 ' + range[0] + '）');
+    if (n < range[0]) (n >= (OLD_MIN[meta.kind] || range[0]) ? note : warn).push('本文が短い: ' + n + '字（下限 ' + range[0] + '）');
     if (n > range[1]) warn.push('本文が長い: ' + n + '字（上限 ' + range[1] + '）');
   }
 
@@ -94,7 +96,10 @@ function checkOne(file, P) {
 
   // FAQ
   const faq = extractFaq(body);
-  if (faq.length < 3) warn.push('よくある質問が ' + faq.length + ' 件（3件必要）');
+  if (faq.length < 3) warn.push('よくある質問が ' + faq.length + ' 件（4件必要）');
+  else if (faq.length < 4) note.push('よくある質問が ' + faq.length + ' 件（4件必要）');
+  const tables = (body.match(/^\|[\s:|-]+\|\s*$/gm) || []).length;
+  if (tables < 2) note.push('表が ' + tables + ' つ（2つ必要）');
 
   // 出典
   if (!meta.sources || !meta.sources.length) warn.push('sources が空です');
@@ -134,7 +139,7 @@ function checkOne(file, P) {
     warn.push('description が ' + meta.description.length + '字（120字以内）');
   }
 
-  return { file, slug: meta.slug, chars: n, insight, faq: faq.length, warn };
+  return { file, slug: meta.slug, chars: n, insight, faq: faq.length, warn, note };
 }
 
 function main() {
@@ -147,7 +152,7 @@ function main() {
   const P = plan();
   if (!P) console.log('（article_plan.tsv が無いので計画表との突き合わせは省略します）\n');
 
-  let ok = 0, ng = 0;
+  let ok = 0, ng = 0, nt = 0;
   const seen = {};
   for (const f of files) {
     const r = checkOne(f, P);
@@ -155,6 +160,7 @@ function main() {
       if (seen[r.slug]) r.warn.push('slug が重複: ' + r.slug);
       seen[r.slug] = true;
     }
+    if (r.note && r.note.length) { nt++; if (only) r.note.forEach(w => console.log('注意 ' + f + '  ' + w)); }
     if (r.warn.length) {
       ng++;
       console.log('NG ' + f + '  ' + (r.chars ? r.chars + '字' : ''));
@@ -164,7 +170,7 @@ function main() {
       console.log('OK ' + f + '  ' + r.chars + '字 / 見解' + r.insight + ' / FAQ' + r.faq);
     }
   }
-  console.log('\nOK' + ok + ' / NG' + ng);
+  console.log('\nOK' + ok + ' / NG' + ng + ' / 注意（新しい基準に未対応）' + nt);
   if (ng) process.exitCode = 1;
 }
 

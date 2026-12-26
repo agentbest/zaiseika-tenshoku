@@ -338,6 +338,7 @@ const CSS = [
 '.related__more{margin:14px 0 0;text-align:right;font-size:13.5px;font-weight:700}',
 '.related__more a{text-decoration:none}',
 '.related__more a:hover{text-decoration:underline}',
+'.toc{margin:26px 0 30px;padding:14px 18px;background:var(--surface);border:1px solid var(--line);border-radius:12px}.toc summary{cursor:pointer;font-weight:700;font-size:15px}.toc ol{margin:8px 0 2px;padding-left:22px}.toc li{margin:0;padding:3px 0;font-size:14px;line-height:1.7}.toc a{text-decoration:none}.toc a:hover{text-decoration:underline}h2[id]{scroll-margin-top:76px}',
 '.article-visual{margin:24px 0 30px}.article-visual img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:12px;background:var(--surface-2)}',
 '.article-visual figcaption{font-size:11px;line-height:1.7;color:var(--ink-3);margin-top:8px}.article-visual figcaption a{color:inherit;text-underline-offset:2px}',
 '.article-visual--inline{margin:34px 0}.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.th::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,25,40,.08) 10%,rgba(10,25,40,.78) 100%)}',
@@ -393,8 +394,25 @@ function coverOf(meta) {
   if (!COVERS) COVERS = new Set(fs.existsSync(COVER_DIR) ? fs.readdirSync(COVER_DIR) : []);
   return COVERS.has(meta.slug + '.webp') ? 'cover/' + meta.slug + '.webp' : '';
 }
+// 一覧・関連記事に使う画像（アイキャッチ）。media/eye/<slug>.webp が無ければカバーを使う
+const EYE_DIR = path.join(MEDIA, 'eye');
+let EYES = null;
+function eyeOf(meta) {
+  if (!EYES) EYES = new Set(fs.existsSync(EYE_DIR) ? fs.readdirSync(EYE_DIR) : []);
+  return EYES.has(meta.slug + '.webp') ? 'eye/' + meta.slug + '.webp' : coverOf(meta);
+}
+// 目次：本文の h2 に番号つきの id を付け、最初の h2 の手前に置く
+function withToc(html) {
+  const items = [];
+  html = html.replace(/<h2>([\s\S]*?)<\/h2>/g, (m, t) => { items.push(t.replace(/<[^>]+>/g, '')); return '<h2 id="s' + items.length + '">' + t + '</h2>'; });
+  if (items.length < 3) return html;
+  const toc = '<nav class="toc" aria-label="目次"><details open><summary>この記事の内容</summary><ol>'
+    + items.map((t, i) => '<li><a href="#s' + (i + 1) + '">' + t + '</a></li>').join('') + '</ol></details></nav>\n';
+  const at = html.indexOf('<h2 id="s1">');
+  return html.slice(0, at) + toc + html.slice(at);
+}
 function thumbHtml(meta) {
-  const cover = coverOf(meta);
+  const cover = eyeOf(meta);
   if (cover) return '<div class="th th--cover" aria-hidden="true"><img src="' + esc(cover)
     + '" alt="" width="1200" height="630" loading="lazy" decoding="async"></div>';
   const ki = kindInfo(meta.kind);
@@ -498,7 +516,7 @@ function renderArticle(meta, bodyHtml, faq, related, ctx) {
   const heroHtml = cover
     ? '<img class="post__cover" src="' + esc(cover) + '" alt="" width="1200" height="630" decoding="async" fetchpriority="high">\n'
     : articleVisuals.figure(visual.hero, 'hero');
-  bodyHtml = articleVisuals.withInlineVisual(meta, bodyHtml);
+  bodyHtml = withToc(articleVisuals.withInlineVisual(meta, bodyHtml));
   const url = SITE + '/media/' + meta.slug + '.html';
   const ld = [{
     '@context': 'https://schema.org', '@type': 'Article', headline: meta.title,
@@ -704,7 +722,7 @@ function renderIndex(arts) {
     + '<meta property="og:image" content="' + SITE + '/assets/ogp.jpg">\n'
     + '<meta name="twitter:card" content="summary_large_image">\n'
     + GA + '\n'
-    + '<style>' + CSS + '</style>\n'
+    + '<style>' + CSS + articleJobs.CSS + '</style>\n'
     + '</head>\n<body>\n'
     + header() + '\n'
     + '<main class="wrap wrap--wide">\n'
@@ -714,6 +732,7 @@ function renderIndex(arts) {
     + tabsHtml(kinds, groups, '') + '\n'
     + '<div class="layout">\n<div>\n'
     + featHtml + '\n'
+    + articleJobs.indexBlock() + '\n'
     + freshHtml + '\n'
     + body + '\n'
     + CTA_END + '\n'
@@ -728,7 +747,8 @@ function renderIndex(arts) {
 
 // ---------- sitemap ----------
 /* 記事の更新日。data/article-lastmod.json に [日付, 中身の控え] を持ち、out/<slug>.md が前回と変わった記事だけ今日にする。
-   300本を超えて一度に変わったとき（一括の置換）は更新日を動かさない。 */
+   300本を超えて一度に変わったとき（一括の置換）は更新日を動かさない。
+   本文を書き直した記事をまとめて公開するときは --lastmod を付けて回す（変わった記事だけ今日になる）。 */
 function articleLastmod(slugs) {
   const crypto = require('crypto');
   const p = path.join(ROOT, 'data', 'article-lastmod.json');
@@ -743,7 +763,7 @@ function articleLastmod(slugs) {
     if (!o) next[s] = [today, hash];
     else { next[s] = [o[0], hash]; if (o[1] !== hash) changed.push(s); }
   });
-  if (changed.length <= 300) changed.forEach(s => { next[s][0] = today; });
+  if (changed.length <= 300 || process.argv.includes('--lastmod')) changed.forEach(s => { next[s][0] = today; });
   fs.writeFileSync(p, '{\n' + Object.keys(next).sort().map(s => JSON.stringify(s) + ':' + JSON.stringify(next[s])).join(',\n') + '\n}\n');
   return next;
 }
@@ -756,6 +776,33 @@ function updateSitemap(slugs) {
     .concat(slugs.map(s => '  <url><loc>' + SITE + '/media/' + s + '.html</loc>' + (lm[s] ? '<lastmod>' + lm[s][0] + '</lastmod>' : '') + '<changefreq>monthly</changefreq><priority>0.6</priority></url>'));
   xml = xml.replace('</urlset>', add.join('\r\n') + '\r\n</urlset>');
   fs.writeFileSync(p, xml);
+}
+
+// ---------- 関連する記事 ----------
+// 同じ種別の中から、題名・テーマの近さ（2文字ずつの重なり）＋同じ対象・同じ領域で6本を選ぶ。
+// 1本に集まらないよう、すでに何本から選ばれたかで点を下げる。どこからも選ばれない記事は、いちばん近い記事に入れる。
+function relate(arts) {
+  const g = s => { s = String(s || '').normalize('NFKC').replace(/[\s｜|「」、。・？?（）()]/g, ''); const o = new Set(); for (let i = 0; i < s.length - 1; i++) o.add(s.slice(i, i + 2)); return o; };
+  const dice = (a, b) => { let n = 0; for (const x of a) if (b.has(x)) n++; return 2 * n / (a.size + b.size || 1); };
+  const G = new Map(arts.map(a => [a, g(a.meta.title + ' ' + (a.meta.kind === '自治体別' ? '' : a.meta.theme))]));
+  const { groups } = kindsOf(arts), inN = new Map(arts.map(a => [a, 0])), top = new Map(), rel = new Map();
+  for (const a of arts.slice().sort((x, y) => (+x.meta.no) - (+y.meta.no))) {
+    const L = groups[a.meta.kind].filter(b => b !== a).map(b => [dice(G.get(a), G.get(b)) + (b.meta.target === a.meta.target ? 0.3 : 0) + (b.meta.area === a.meta.area ? 0.15 : 0), b])
+      .sort((x, y) => y[0] - x[0] || (+x[1].meta.no) - (+y[1].meta.no)).slice(0, 60);
+    top.set(a, L);
+    const p = L.map(([s, b]) => [s - inN.get(b) * 0.03, b]).sort((x, y) => y[0] - x[0]).slice(0, 6).map(x => x[1]);
+    p.forEach(b => inN.set(b, inN.get(b) + 1));
+    rel.set(a, p);
+  }
+  for (const a of arts) {
+    if (inN.get(a)) continue;
+    for (const [, b] of top.get(a)) {
+      const p = rel.get(b), i = p.map(x => inN.get(x)).lastIndexOf(Math.max(...p.map(x => inN.get(x))));
+      if (i < 0 || inN.get(p[i]) < 2) continue;
+      inN.set(p[i], inN.get(p[i]) - 1); p[i] = a; inN.set(a, 1); break;
+    }
+  }
+  for (const a of arts) a.related = rel.get(a).map(b => ({ slug: b.meta.slug, title: b.meta.title, meta: b.meta }));
 }
 
 // ---------- main ----------
@@ -773,12 +820,7 @@ function main() {
     arts.push({ meta: parsed.meta, body: parsed.body, faq: extractFaq(parsed.body) });
   }
 
-  // related: 同じ領域 → 同じ種別 の順に最大6本
-  for (const a of arts) {
-    const same = arts.filter(b => b !== a && b.meta.area === a.meta.area);
-    const kin = arts.filter(b => b !== a && b.meta.kind === a.meta.kind && same.indexOf(b) < 0);
-    a.related = same.concat(kin).slice(0, 6).map(b => ({ slug: b.meta.slug, title: b.meta.title, meta: b.meta }));
-  }
+  relate(arts);
 
   // サイドバー用：同じ種別の記事を No 順に並べ、自分の次から5本（関連記事と重ならないもの）
   const { groups, kinds } = kindsOf(arts);

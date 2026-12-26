@@ -79,7 +79,8 @@ function sheetRows(xml, ss) {
   const rows = [];
   for (const rm of xml.matchAll(/<row[^>]*>([\s\S]*?)<\/row>/g)) {
     const cells = [];
-    for (const cm of rm[1].matchAll(/<c\s([^>]*)>([\s\S]*?)<\/c>/g)) {
+    // 中身のないセル（<c .../>）を先に落とす。残すと次のセルを飲み込んで列がずれる
+    for (const cm of rm[1].replace(/<c\s[^>]*\/>/g, '').matchAll(/<c\s([^>]*)>([\s\S]*?)<\/c>/g)) {
       const attrs = cm[1];
       const body = cm[2];
       const refM = attrs.match(/r="([A-Z]+\d+)"/);

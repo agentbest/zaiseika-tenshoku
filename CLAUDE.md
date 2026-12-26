@@ -84,7 +84,7 @@ out/{slug}.md を書く（data/article_plan.tsv の行を引く）
 | `rules/common.md` `cta.md` `insight.md` | 文体・CTA・見解ブロックのルール（非エンジニアが編集可） |
 | `data/article_plan.tsv` | 1,000本の計画表。`node build-plan.js` で再生成できる |
 | `build-articles.js` | Markdown → HTML。**npm依存なし・Node標準のみ** |
-| `check-articles.js` | 文字数・見解2箇所・FAQ3件・出典URL・禁止表現・見出し重複を検査 |
+| `check-articles.js` | 文字数・見解2箇所・FAQ4件・表2つ・出典URL・禁止表現・見出し重複を検査 |
 | `tools/egov.js` | e-Gov法令APIから条文を引く |
 | `tools/pdftext.js` | 自治体の公表PDF（給与・定員管理等の状況）からテキストを取り出す |
 | `tools/xlsx.js` | xlsx をタブ区切りで読む（総務省の団体別データ用・npm依存なし） |
@@ -110,7 +110,7 @@ out/{slug}.md を書く（data/article_plan.tsv の行を引く）
 - 記事の一覧は `media/index.html`。ヘッダーnav（`template.html` / `apply-template.html` / `zukan.html`）と
   `zukan.html` のフッターから「記事」でつながっている。**navを消すと記事が孤立する**
 - 進捗は `PROGRESS.md` に1行ずつ足す
-- **記事の本文中に「この記事に合う求人」3件を自動で差し込む**（2026-11-25 ハチワレさん指示・`tools/article-jobs.js`）。部署別・業界研究は `TERMS`（部署名/業界名→照合語）、自治体別は勤務地の都道府県で選ぶ。出し方を直すときは `TERMS` を直す。⚠ 求人は毎朝入れ替わるので、`update-jobs.yml` で `rebuild.js` の後に `build-articles.js` も回している（外すと掲載終了の求人＝404へのリンクが記事に残る）
+- **記事の本文中に「求人データ」と「この記事に合う求人」4件を自動で差し込む**（2026-12-26に3件→4件・求人データを追加。記事一覧にも6件。2026-11-25 ハチワレさん指示・`tools/article-jobs.js`）。部署別・業界研究は `TERMS`（部署名/業界名→照合語）、自治体別は勤務地の都道府県で選ぶ。出し方を直すときは `TERMS` を直す。⚠ 求人は毎朝入れ替わるので、`update-jobs.yml` で `rebuild.js` の後に `build-articles.js` も回している（外すと掲載終了の求人＝404へのリンクが記事に残る）
 
 ### 4-3. 記事の自動運転（2026-09-10 に松岡さんが承認）
 

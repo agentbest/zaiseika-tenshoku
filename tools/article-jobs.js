@@ -1,6 +1,6 @@
 // 記事の本文中に「この記事に合う求人」を差し込む（2026-11-25 ハチワレさん指示）。
 //
-// 掲載中の求人（job/<求人ID>/ がある＝rebuild.js が公開した求人）から、記事ごとに3件を選ぶ。
+// 掲載中の求人（job/<求人ID>/ がある＝rebuild.js が公開した求人）から、記事ごとに4件を選ぶ。
 //   部署別・業界研究 … 部署名・業界名から作った語（下の TERMS）で職種名・本文を照合
 //   自治体別       … 記事の自治体（target。市は municipalities.json の ranked で県を引く／特別区は東京都）の県と勤務地を照合。
 //                     県が決まらなければ県で絞らない。県内に求人が無ければ同じ地方ブロック→全国の順に広げ、見出しも実態に合わせる
@@ -121,6 +121,7 @@ function termsFor(meta) {
 }
 
 let JOBS = null;
+const USED = {}; // 求人ごとの、これまでに出した回数（ビルド1回の中で数える）
 function loadJobs() {
   if (JOBS) return JOBS;
   JOBS = [];
@@ -176,7 +177,7 @@ function matchOf(j, terms) {
 
 // 返り値 { heading, lead, jobs[], more:{href,label} } または null
 function pick(meta, body, n) {
-  n = n || 3;
+  n = n || 4;
   const jobs = loadJobs();
   if (!jobs.length) return null;
   const terms = termsFor(meta);
@@ -185,7 +186,8 @@ function pick(meta, body, n) {
   const salt = hash(meta.slug || meta.title || '');
   const finArticle = /財政|会計|出納|税|監査|経理/.test((meta.area || '') + (meta.title || ''));
 
-  const scored = jobs.map(j => {
+  const pool = meta.slug === 'index' ? jobs.filter(j => j.govFront || j.finFit) : jobs; // 一覧は行政・財政に近いと分かる求人だけ
+  const scored = (pool.length >= n ? pool : jobs).map(j => {
     const mt = matchOf(j, terms);
     const topic = mt.head * 3 + mt.content;
     let s = topic * 2;
@@ -202,6 +204,8 @@ function pick(meta, body, n) {
     // 同点のときの並びを記事ごとに散らす
     // 話題で選べない記事（制度とお金・選考対策の多く）は、公共度の高い求人の中で大きく散らす
     s += ((hash(j.id) ^ salt) % 1000) / 1000 * (terms.length || pref ? 1 : 12);
+    // 同じ求人に集まりすぎないように、もう出した回数だけ点を下げる（内容が合う求人は下げ方を小さく）
+    s -= Math.min(USED[j.id] || 0, 200) / (mt.hit ? 12 : 5);
     return { j, s, topic, tier, hit: mt.hit };
   }).sort((a, b) => (pref ? b.tier - a.tier : 0) || b.s - a.s);
 
@@ -212,6 +216,7 @@ function pick(meta, body, n) {
     seen.add(x.j.company); out.push(x);
   }
   if (!out.length) return null;
+  for (const x of out) USED[x.j.id] = (USED[x.j.id] || 0) + 1;
 
   // 職種名か仕事内容に語がある求人が2件以上あるときだけ「経験が活きる／近い」と見せる
   const strong = out.filter(x => x.hit).length >= 2;
@@ -251,7 +256,28 @@ function pick(meta, body, n) {
   return { heading, lead, more, jobs: out.map(x => x.j) };
 }
 
+// 「求人データ」：この記事に関わる掲載求人を数える。記事に書かず、ビルドのたびに計算する。
+//   自治体別 … 勤務地にその県を含む求人／そのほか … 職種名・仕事内容が合う求人。5件に満たなければサイト全体
+// 年収は、下限・上限のある求人が5件以上のときだけ、それぞれの中央値を出す。
+const median = a => { const s = a.slice().sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+function dataHtml(meta) {
+  const jobs = loadJobs();
+  if (!jobs.length) return '';
+  const pref = prefOf(meta), terms = termsFor(meta);
+  let set = pref ? jobs.filter(j => (j.prefs || []).includes(pref)) : (terms.length ? jobs.filter(j => matchOf(j, terms).hit) : []);
+  let name = pref ? '勤務地に' + pref + 'を含む求人' : 'この記事の内容に近い求人';
+  if (set.length < 5) { set = jobs; name = '公務員の経験が活きる求人（サイト全体）'; }
+  const sal = set.filter(j => j.salaryMin && j.salaryMax);
+  const rows = [['掲載中の求人', set.length + '件'], ['募集している企業', new Set(set.map(j => j.company)).size + '社']];
+  if (sal.length >= 5) rows.push(['年収の中央値（下限〜上限）', Math.round(median(sal.map(j => +j.salaryMin))) + '〜' + Math.round(median(sal.map(j => +j.salaryMax))) + '万円']);
+  rows.push(['リモート可と読み取れる求人', set.filter(j => j._remote).length + '件']);
+  return '<div class="adata"><p class="adata__h">求人データ：' + esc(name) + '</p><dl>'
+    + rows.map(r => '<div><dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd></div>').join('')
+    + '</dl><p class="adata__n">当サイトに掲載中の求人を自動で集計しています。求人は毎週入れ替わります。</p></div>';
+}
+
 function salaryLabel(j) {
+  if (j.salaryMin && j.salaryMax && +j.salaryMin === +j.salaryMax) return j.salaryMin + '万円';
   if (j.salaryMin && j.salaryMax) return j.salaryMin + '〜' + j.salaryMax + '万円';
   if (j.salaryMin) return j.salaryMin + '万円〜';
   return '';
@@ -286,7 +312,7 @@ function blockHtml(p) {
 function insert(bodyHtml, meta, mdBody) {
   const p = pick(meta, mdBody || '');
   if (!p) return bodyHtml;
-  const block = blockHtml(p);
+  const block = dataHtml(meta) + blockHtml(p);
   const hs = [];
   const re = /<h2[\s>][\s\S]*?<\/h2>/g;
   let m;
@@ -302,6 +328,11 @@ function insert(bodyHtml, meta, mdBody) {
 }
 
 const CSS = [
+  '.adata{margin:36px 0 0;padding:16px 20px 12px;background:var(--surface);border:1px solid var(--line);border-radius:12px}',
+  '.adata__h{margin:0 0 10px;font-size:15px;font-weight:700;line-height:1.5}',
+  '.adata dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0}',
+  '.adata dl>div{background:var(--surface-2);border-radius:8px;padding:8px 12px}.adata dt{font-size:11.5px;color:var(--ink-3);line-height:1.5}.adata dd{margin:2px 0 0;font-size:16px;font-weight:800}',
+  '.adata__n{margin:8px 0 0;font-size:11.5px;color:var(--ink-3)}.adata+.ajobs{margin-top:14px}',
   '.ajobs{margin:36px 0;padding:20px 20px 14px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px}',
   '.ajobs__h{margin:0;font-size:17px;font-weight:700;color:var(--ink);line-height:1.5}',
   '.ajobs__lead{margin:4px 0 14px;font-size:13px;color:var(--ink-3);line-height:1.7}',
@@ -317,4 +348,10 @@ const CSS = [
   '.ajobs__more{margin:12px 0 0;text-align:right;font-size:13px}.ajobs__more a{font-weight:700}',
 ].join('');
 
-module.exports = { insert, pick, CSS, _terms: termsFor };
+// 記事一覧に出す求人
+function indexBlock() {
+  const p = pick({ slug: 'index', kind: '', area: '', title: '' }, '', 6);
+  return p ? blockHtml(p) : '';
+}
+
+module.exports = { indexBlock, insert, pick, CSS, _terms: termsFor };
