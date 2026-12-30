@@ -9,11 +9,11 @@
 <link rel="icon" type="image/png" href="../assets/icon-192.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="canonical" href="https://zaiseikatenshoku.com/media/skill3-boundary-tests.html">
-<meta name="description" content="境界を含むかと数える単位を固定し、上限・下限とその前後を試験ケースへ落とします。独立した架空のCSV取込で行数と期待結果を記入し、試験設計と実施を分ける練習です。">
+<meta name="description" content="要綱の以上・未満を画面の動きと照らすために、2値と3値の境界値分析、取込件数・期限・補助額のケース表を、自治体の受入テストを想定した記入例で示します。">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="エージェントベストジョブ財政課転職">
 <meta property="og:title" content="上限・下限の前後を試す｜境界値テストの考え方">
-<meta property="og:description" content="境界を含むかと数える単位を固定し、上限・下限とその前後を試験ケースへ落とします。独立した架空のCSV取込で行数と期待結果を記入し、試験設計と実施を分ける練習です。">
+<meta property="og:description" content="要綱の以上・未満を画面の動きと照らすために、2値と3値の境界値分析、取込件数・期限・補助額のケース表を、自治体の受入テストを想定した記入例で示します。">
 <meta property="og:url" content="https://zaiseikatenshoku.com/media/skill3-boundary-tests.html">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:image" content="https://zaiseikatenshoku.com/media/cover/skill3-boundary-tests.webp">
@@ -186,7 +186,7 @@ blockquote p:last-child{margin-bottom:0}
 .th.th--cover{padding:0;aspect-ratio:1200/630;background:var(--surface-2)}.th.th--cover::after{display:none}
 .post__cover{display:block;width:100%;height:auto;aspect-ratio:1200/630;border-radius:12px;margin:24px 0 30px;background:var(--surface-2)}
 @media(max-width:640px){.topbar__inner{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px}.brand{min-width:0}.brand__mark{flex-shrink:0}.brand__name,.brand__sub{white-space:nowrap}.btn-head{grid-column:2;grid-row:1;font-size:12px;padding:8px 12px}.gnav{grid-column:1/-1;grid-row:2;margin:0;gap:5px 14px}.gnav a{font-size:12px}}.adata{margin:36px 0 0;padding:16px 20px 12px;background:var(--surface);border:1px solid var(--line);border-radius:12px}.adata__h{margin:0 0 10px;font-size:15px;font-weight:700;line-height:1.5}.adata dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0}.adata dl>div{background:var(--surface-2);border-radius:8px;padding:8px 12px}.adata dt{font-size:11.5px;color:var(--ink-3);line-height:1.5}.adata dd{margin:2px 0 0;font-size:16px;font-weight:800}.adata__n{margin:8px 0 0;font-size:11.5px;color:var(--ink-3)}.adata+.ajobs{margin-top:14px}.ajobs{margin:36px 0;padding:20px 20px 14px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px}.ajobs__h{margin:0;font-size:17px;font-weight:700;color:var(--ink);line-height:1.5}.ajobs__lead{margin:4px 0 14px;font-size:13px;color:var(--ink-3);line-height:1.7}.ajobs__list{display:grid;gap:10px}.ajob{display:block;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);transition:border-color .15s}.ajob:hover,.ajob:focus-visible{border-color:var(--accent)}.ajob>span{display:block}.ajob__co{font-size:12px;color:var(--ink-3);line-height:1.5}.ajob__t{font-size:15px;font-weight:700;line-height:1.55;margin:2px 0 4px}.ajob__m{font-size:12.5px;color:var(--ink-2);line-height:1.6}.ajob__m i{font-style:normal;margin:0 4px;opacity:.5}.ajob__tags{margin-top:6px}.ajob__tags b{display:inline-block;font-weight:600;font-size:11px;padding:1px 8px;margin:0 6px 4px 0;border-radius:99px;background:var(--accent-soft);color:var(--accent-ink)}.ajob__go{margin-top:4px;font-size:12.5px;font-weight:700;color:var(--accent-ink)}.ajobs__more{margin:12px 0 0;text-align:right;font-size:13px}.ajobs__more a{font-weight:700}</style>
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"上限・下限の前後を試す｜境界値テストの考え方","description":"境界を含むかと数える単位を固定し、上限・下限とその前後を試験ケースへ落とします。独立した架空のCSV取込で行数と期待結果を記入し、試験設計と実施を分ける練習です。","mainEntityOfPage":"https://zaiseikatenshoku.com/media/skill3-boundary-tests.html","image":["https://zaiseikatenshoku.com/media/cover/skill3-boundary-tests.webp"],"author":{"@type":"Organization","name":"株式会社エージェントベスト"},"publisher":{"@type":"Organization","name":"エージェントベストジョブ財政課転職"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"財政課の転職求人","item":"https://zaiseikatenshoku.com/"},{"@type":"ListItem","position":2,"name":"記事","item":"https://zaiseikatenshoku.com/media/"},{"@type":"ListItem","position":3,"name":"上限・下限の前後を試す｜境界値テストの考え方","item":"https://zaiseikatenshoku.com/media/skill3-boundary-tests.html"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"真ん中の値だけでは足りませんか？","acceptedAnswer":{"@type":"Answer","text":"範囲内の代表値だけでは、端の値を含むかや範囲外を拒否するかは区別できません。確認目的に合わせて境界とその付近の値を選びます。"}},{"@type":"Question","name":"境界では必ず1を足し引きしますか？","acceptedAnswer":{"@type":"Answer","text":"今回の行数は整数で一行差だからです。小数や時刻などでは、入力可能な精度と隣接する値の定義を先に確認します。"}},{"@type":"Question","name":"六ケースが合格すれば品質を保証できますか？","acceptedAnswer":{"@type":"Answer","text":"この六ケースは行数の境界に焦点を当てています。形式、権限、処理途中の障害などは別の観点であり、全機能の品質や正式な受入を保証しません。"}}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"上限・下限の前後を試す｜境界値テストの考え方","description":"要綱の以上・未満を画面の動きと照らすために、2値と3値の境界値分析、取込件数・期限・補助額のケース表を、自治体の受入テストを想定した記入例で示します。","mainEntityOfPage":"https://zaiseikatenshoku.com/media/skill3-boundary-tests.html","image":["https://zaiseikatenshoku.com/media/cover/skill3-boundary-tests.webp"],"author":{"@type":"Organization","name":"株式会社エージェントベスト"},"publisher":{"@type":"Organization","name":"エージェントベストジョブ財政課転職"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"財政課の転職求人","item":"https://zaiseikatenshoku.com/"},{"@type":"ListItem","position":2,"name":"記事","item":"https://zaiseikatenshoku.com/media/"},{"@type":"ListItem","position":3,"name":"上限・下限の前後を試す｜境界値テストの考え方","item":"https://zaiseikatenshoku.com/media/skill3-boundary-tests.html"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"境界値テストを知らないと、受入テストは担当できませんか","acceptedAnswer":{"@type":"Answer","text":"担当できます。要綱の数字の前後を試す作業は、制度を知る職員が気づきやすい部分です。技法の名前を知っていると、事業者に追加のケースを頼むときに意図が伝わりやすくなります。"}},{"@type":"Question","name":"JSTQBの資格は転職で必要ですか","acceptedAnswer":{"@type":"Answer","text":"必須かどうかは求人ごとに違います。応募要件の欄で、テストの実務経験と資格のどちらを求めているかを分けて読んでください。試験の区分や受験の条件は、JSTQBの公式サイトで今の内容を確かめます。"}},{"@type":"Question","name":"上限も下限もない項目は、何を試せばよいですか","acceptedAnswer":{"@type":"Answer","text":"仕様に上限がなくても、入力欄の桁数や取込ファイルの大きさに制限があることがあります。事業者に実装上の制限を聞き、業務で起こり得る最大の量が収まるかを確かめます。数字を推測して合否を決めないでください。"}},{"@type":"Question","name":"6件がすべて期待どおりなら、取込機能は問題ないと言えますか","acceptedAnswer":{"@type":"Answer","text":"言えるのは、行数の条件を試した範囲の結果だけです。文字の種類、重複した番号、途中で通信が切れた場合などは、別のケースが必要です。報告には、確かめた条件と確かめていない条件を並べて書きます。"}}]}]</script>
 </head>
 <body>
 <header class="topbar"><div class="topbar__inner">
@@ -207,93 +207,142 @@ blockquote p:last-child{margin-bottom:0}
 <article class="post">
 <div class="post__tags"><p class="post__eyebrow">資格・スキル / 品質と受入</p><span class="post__date">2026年12月時点の情報</span></div>
 <h1>上限・下限の前後を試す｜境界値テストの考え方</h1>
-<p class="post__meta">2026-12時点の公開情報にもとづきます。制度や募集要項は変わることがあるため、手続きの前に各機関の公式情報をご確認ください。</p>
+<p class="post__meta">2026年12月時点の公開情報にもとづきます。制度や募集要項は変わることがあるため、手続きの前に各機関の公式情報をご確認ください。</p>
 <img class="post__cover" src="cover/skill3-boundary-tests.webp" alt="" width="1200" height="630" decoding="async" fetchpriority="high">
-<p>「100行まで取り込める」という仕様を確認するとき、50行が処理できただけでは、100行を含むか、101行を拒否するかは分かりません。上限や下限の付近へ入力を置き、仕様どおりに扱われるかを確かめるのが境界値テストの考え方です。まず単位と境界の含み方を決め、その後でケースにします。</p>
-<p>公務で件数制限や受付条件を点検した経験は、民間のシステム品質確認へ工程ごとに説明できます。ただし、入力条件を整理したこと、試験を実施したこと、不具合を修正したことは別です。</p>
-<p>本記事は2026年12月時点の公開情報にもとづきます。確認日は2026年12月5日です。以下のCSV仕様、入力件数、期待結果、ケース表は独立した架空例です。実際の内部データやシステムの試験結果を使用していません。</p>
-<nav class="toc" aria-label="目次"><details open><summary>この記事の内容</summary><ol><li><a href="#s1">最初に境界と数える対象を固定する</a></li><li><a href="#s2">下限と上限の両側に値を置く</a></li><li><a href="#s3">境界以外の不備を混ぜずに入力を作る</a></li><li><a href="#s4">実際の結果は期待結果と別に記録する</a></li><li><a href="#s5">制限の変更時は古い期待結果を点検する</a></li><li><a href="#s6">まとめとよくある質問</a></li></ol></details></nav>
-<h2 id="s1">最初に境界と数える対象を固定する</h2>
-<p>架空の備品データ取込サービスで、一つのCSVに含められるデータ行数を10行以上100行以下とします。この範囲は説明のための設定であり、特定製品の制限ではありません。制限の根拠が不明な実務では、確認者が使いやすい数字を決めず、担当者へ仕様を確認します。</p>
+<p>上限や下限があるシステムは、真ん中の値が通っただけでは、端の値の扱いが分かりません。境界値テストは、許可と拒否が切り替わる値と、その隣の値を選んで確かめる方法です。自治体の職員が、条例や要綱の「以上」「未満」を画面の動きと照らす受入テストを想定して説明します（2026年12月時点）。条件の根拠と数える単位を先に固定することが出発点で、値を選ぶのはその後です。</p>
+<nav class="toc" aria-label="目次"><details open><summary>この記事の内容</summary><ol><li><a href="#s1">以上・超える・未満を、許可する値に直す</a></li><li><a href="#s2">2値と3値で、選ぶ値が変わる</a></li><li><a href="#s3">取込件数のケース表を作る</a></li><li><a href="#s4">日付と時刻は、隣の値の刻みを決める</a></li><li><a href="#s5">金額と小数は、丸める場所を聞く</a></li><li><a href="#s6">受入テストの計画に、境界の条件を入れる</a></li><li><a href="#s7">応募書類では、条件と試した値を対にする</a></li><li><a href="#s8">まとめ</a></li><li><a href="#s9">よくある質問</a></li></ol></details></nav>
+<h2 id="s1">以上・超える・未満を、許可する値に直す</h2>
+<p>法令や要綱を読み慣れていても、仕様書に移すときに端の値がずれることがあります。試験の前に、言葉ごとに「ちょうどの値」をどちらに入れるかを表にします。説明のための例として、基準の数を10とします。</p>
 <div class="tw"><table>
-<thead><tr><th>仕様の欄</th><th>記入済みの架空例</th></tr></thead><tbody>
-<tr><td>対象</td><td>一ファイル内のデータ行数n</td></tr>
-<tr><td>単位</td><td>行。整数で数える</td></tr>
-<tr><td>下限</td><td>10行。10を含む</td></tr>
-<tr><td>上限</td><td>100行。100を含む</td></tr>
-<tr><td>見出し</td><td>先頭1行はデータ行数に含めない</td></tr>
-<tr><td>空の行</td><td>今回の境界用データには入れない。混在時の扱いは別途確認</td></tr>
-<tr><td>範囲外</td><td>ファイル全体を受け付けず、件数条件を案内し、登録しない</td></tr>
-<tr><td>範囲内</td><td>ほかの条件も適合する前提で、データ行をすべて登録対象にする</td></tr>
+<thead><tr><th>要綱の言葉</th><th>式</th><th>10の扱い</th><th>切り替わる2つの整数</th></tr></thead><tbody>
+<tr><td>10以上</td><td>n≧10</td><td>含む</td><td>9は対象外、10は対象</td></tr>
+<tr><td>10を超える</td><td>n＞10</td><td>含まない</td><td>10は対象外、11は対象</td></tr>
+<tr><td>10以下</td><td>n≦10</td><td>含む</td><td>10は対象、11は対象外</td></tr>
+<tr><td>10未満</td><td>n＜10</td><td>含まない</td><td>9は対象、10は対象外</td></tr>
 </tbody></table></div>
-<p>許可する範囲は10≦n≦100です。「100未満」とすると100が除かれるため、言葉と不等号の対応を確認します。「ファイルの行数」とだけ書くと見出しを含む可能性があります。100データ行のファイルは、この作例では見出しを合わせて101行です。</p>
-<p>行数を数える方法も、単純に改行文字の個数を数えるとは限りません。引用符の中に改行があるCSVなどの扱いが関わるため、今回の入力には改行を含む項目を使いません。実務へ広げる際は、解析後のレコード数なのかなど、製品の仕様を確認します。</p>
-<p><a href="../apply.html">本人が担当した仕様点検を整理する</a>際は、条件の確認、試験設計、実施、修正を分けられます。ご利用は無料です（紹介手数料は採用企業の負担）。</p>
-<h2 id="s2">下限と上限の両側に値を置く</h2>
-<p>ISTQBのCTFLシラバス4.0.1の4.2.2では、順序のある区分の境界を扱う境界値分析を説明し、境界と隣接する値の選び方を区別しています。ここでは境界そのものと両隣を置く考え方を参考に、独立したケース表を作ります。分類名を覚えるだけでなく、どの条件の違いを確かめたいかを記録します。</p>
-<p>今回の行数は整数なので、一つ前と一つ後は1行差です。下限10の前後は9、10、11、上限100の前後は99、100、101です。小数や時刻なら隣の値を決める精度が別途必要であり、いつでも1を足し引きすればよいわけではありません。</p>
+<p>画面の案内文に「10人まで」と書かれ、要綱が「10人未満」なら、どちらかが誤っています。この食い違いは試験を動かす前に見つかります。仕様書、要綱、画面の文言の3つを並べ、違いがあれば制度の担当に確かめます。試験の担当が使いやすい方を選んで進めると、後で期待結果の根拠を示せません。</p>
+<p>数える単位も書きます。「件」は申請の数か、明細の行か。「日」は暦の日か、開庁日か。単位が決まらないと、隣の値が決まりません。</p>
+<h2 id="s2">2値と3値で、選ぶ値が変わる</h2>
+<p>JSTQBのFoundation Levelシラバス（V4.0）の4.2.2は、境界値分析を2つの型に分けています。2値BVAは、境界の値と、隣の区分でいちばん近い値の2つを選びます。3値BVAは、境界の値とその両隣の3つを選びます。BVAは境界値分析の英語の略です。</p>
+<p>説明のための例として、1つのCSVで取り込める明細を10行以上100行以下とします。</p>
 <div class="tw"><table>
-<thead><tr><th>ケースID</th><th>データ行数</th><th>見出し込みの行数</th><th>境界との関係</th><th>期待結果</th></tr></thead><tbody>
-<tr><td>B01</td><td>9</td><td>10</td><td>下限の直前</td><td>全体を拒否。登録0行</td></tr>
-<tr><td>B02</td><td>10</td><td>11</td><td>下限そのもの</td><td>10行を登録対象にする</td></tr>
-<tr><td>B03</td><td>11</td><td>12</td><td>下限の直後</td><td>11行を登録対象にする</td></tr>
-<tr><td>B04</td><td>99</td><td>100</td><td>上限の直前</td><td>99行を登録対象にする</td></tr>
-<tr><td>B05</td><td>100</td><td>101</td><td>上限そのもの</td><td>100行を登録対象にする</td></tr>
-<tr><td>B06</td><td>101</td><td>102</td><td>上限の直後</td><td>全体を拒否。登録0行</td></tr>
+<thead><tr><th>型</th><th>下限10で選ぶ行数</th><th>上限100で選ぶ行数</th><th>ケースの数</th></tr></thead><tbody>
+<tr><td>2値BVA</td><td>9、10</td><td>100、101</td><td>4</td></tr>
+<tr><td>3値BVA</td><td>9、10、11</td><td>99、100、101</td><td>6</td></tr>
 </tbody></table></div>
-<p>表の見出し込みの行数は、データ行数に1を加えた値です。B05でファイルが101行だから上限超過と判断するのは、この仕様では誤りです。一方、B06はデータ101行なので範囲外です。期待結果は試験前の設計であり、実際にその件数が登録されたという結果ではありません。</p>
-<p>範囲内の代表として50行を試すことにも意味はありますが、50だけでは境界の含み方を区別できません。逆に、上の六ケースだけで、すべてのデータや機能を確認したことにもなりません。境界に焦点を当てた範囲と、別の観点を明示します。</p>
-<aside class="blk blk--insight"><p class="blk__lbl">エージェントベストの見解</p><p>境界値テストで最初に確認したいのは、上限の数字より、その数字が何を数えているかです。B05のファイルは見出し込みで百一行ですが、対象は百データ行なので許容範囲です。本人がこの違いを仕様とケース表で対応させたなら、数え方を具体化した工程を示す方法を勧めます。一方、六つの期待結果を書いたことから、取込機能を実装した、試験に合格したと広げません。整数の一行差が使える理由、ほかの入力を適合させる前提、範囲外では登録しない条件を分けると、どの境界を確かめる設計かが伝わります。未実施の結果は明確に残しましょう。</p></aside>
-<h2 id="s3">境界以外の不備を混ぜずに入力を作る</h2>
-<p>行数の境界を確かめたいのに、同時に必須項目が欠けていると、どの理由で拒否されたかが分かりにくくなります。今回の境界用ファイルは、列名、値の形式、文字コードなど、行数以外の条件を満たす前提で設計します。その条件が未確定なら、実施前の確認事項にします。</p>
+<p>シラバスは、3値の方が厳密だと説明し、判定を誤って「以下」ではなく「等しい」と作った場合を例に挙げています。今の取込の例に当てはめると、上限を「nが100と等しければ受け付ける」と誤って作った場合、100は通り、101は断られます。上限側の2値である100と101は、どちらも期待どおりになります。3値で加わる99を試すと、断られるので誤りが分かります。</p>
+<p>値を選ぶ前に、入力を「同じ扱いになる区分」に分けておくと漏れが減ります。これを同値分割と呼び、境界値分析はその区分の端を調べる方法です。取込の例では次の3区分になります。</p>
 <div class="tw"><table>
-<thead><tr><th>入力準備の欄</th><th>記入済みの架空例</th></tr></thead><tbody>
-<tr><td>列</td><td>学習用ID、備品名、数量</td></tr>
-<tr><td>行の作り方</td><td>学習用IDをP001から順に置き、備品名は教材、数量は1とする</td></tr>
-<tr><td>B02の範囲</td><td>P001からP010までの10行</td></tr>
-<tr><td>B05の範囲</td><td>P001からP100までの100行</td></tr>
-<tr><td>B06の範囲</td><td>P001からP101までの101行</td></tr>
-<tr><td>実施の前提</td><td>各ケースで登録先を同じ初期状態に戻し、重複IDの影響を避ける</td></tr>
-<tr><td>現在の状態</td><td>準備方法と期待値の設計まで。ファイル生成、取込試験は未実施</td></tr>
+<thead><tr><th>区分</th><th>範囲</th><th>扱い</th><th>端の値</th></tr></thead><tbody>
+<tr><td>少なすぎる</td><td>0〜9行</td><td>断る</td><td>9</td></tr>
+<tr><td>受け付ける</td><td>10〜100行</td><td>登録する</td><td>10と100</td></tr>
+<tr><td>多すぎる</td><td>101行以上</td><td>断る</td><td>101</td></tr>
 </tbody></table></div>
-<p>数量を1にそろえるのは、今回の行数以外の違いを抑えるためです。数量の上限まで確認したという意味ではありません。また、B02の後に同じ登録先へB03を投入すると、IDが重複して別の理由で失敗する可能性があります。ケースごとの初期状態と後片付けも準備条件に含めます。</p>
-<p>空のファイル、見出しだけのファイル、空行混在、列不足、文字を数値欄へ入れた場合などは、追加の観点です。「空欄」は10の直前ではないので、数値境界の六ケースに紛れ込ませず、別の仕様と期待結果を置きます。複数不備の組合せを試す場合も、単独の条件を確認した後で、目的を付けて設計します。</p>
-<div class="adata"><p class="adata__h">求人データ：公務員の経験が活きる求人（サイト全体）</p><dl><div><dt>掲載中の求人</dt><dd>280件</dd></div><div><dt>募集している企業</dt><dd>94社</dd></div><div><dt>年収の中央値（下限〜上限）</dt><dd>500〜900万円</dd></div><div><dt>リモート可と読み取れる求人</dt><dd>48件</dd></div></dl><p class="adata__n">当サイトに掲載中の求人を自動で集計しています。求人は毎週入れ替わります。</p></div><aside class="ajobs" aria-label="公務員の経験が活きる求人"><p class="ajobs__h">公務員の経験が活きる求人</p><p class="ajobs__lead">行政・公共の仕事に近い求人から選んでいます。</p><div class="ajobs__list"><a class="ajob" href="../job/recZ0cWtUYYSY0IUU/"><span class="ajob__co">ReGACY Innovation Group株式会社</span><span class="ajob__t">【パブリック&amp;ガバメント】マネージャー 自治体向けコンサルティング</span><span class="ajob__m">事業企画・事業統括（事業企画）<i aria-hidden="true">／</i>東京都<i aria-hidden="true">／</i>800〜1120万円</span><span class="ajob__tags"><b>行政が相手</b></span><span class="ajob__go">求人を見る &rarr;</span></a><a class="ajob" href="../job/rec8J8biEYDh3olNQ/"><span class="ajob__co">トーテックアメニティ株式会社</span><span class="ajob__t">【自治体向け/自社内開発】システムエンジニア/福利厚生手当充実/安定企業/研修充実</span><span class="ajob__m">SE（Web・オープン系）（エンジニア）<i aria-hidden="true">／</i>大阪府<i aria-hidden="true">／</i>400〜600万円</span><span class="ajob__tags"><b>行政が相手</b></span><span class="ajob__go">求人を見る &rarr;</span></a><a class="ajob" href="../job/rec6XoeA9RMuufwMP/"><span class="ajob__co">株式会社オリエンタルコンサルタンツ</span><span class="ajob__t">外勤営業~建設コンサルタント</span><span class="ajob__m">法人営業（営業）<i aria-hidden="true">／</i>大阪府・福岡県</span><span class="ajob__go">求人を見る &rarr;</span></a><a class="ajob" href="../job/recOT1Rxaj8wFs8Bp/"><span class="ajob__co">NiX JAPAN株式会社</span><span class="ajob__t">【富山】IT Infra Engineer（グループ会社NiX RiSE採用）</span><span class="ajob__m">インフラエンジニア（エンジニア）<i aria-hidden="true">／</i>東京都・富山県<i aria-hidden="true">／</i>400〜650万円</span><span class="ajob__go">求人を見る &rarr;</span></a></div><p class="ajobs__more"><a href="../?gov=1">求人をもっと見る &rarr;</a></p></aside>
+<p>0行、つまり見出しだけのファイルは、少なすぎる区分の中でも別の動きをすることがあります。仕様に扱いが書かれていなければ、事業者に聞いてからケースに足します。境界値分析を使えるのは、値に順番がある区分だけです。担当課の名前のような大小のない項目は、区分に分けられても端がありません。</p>
+<p>どちらを使うかは、誤ったときの影響と試験の時間で決めます。給付額や受付の可否が変わる条件は3値、表示の文字数のように直しやすい条件は2値、という分け方を、試験の計画に書いて合意しておくと説明できます。</p>
+<h2 id="s3">取込件数のケース表を作る</h2>
+<p>3値の6件を、ケース表にします。見出しの1行がある前提なので、ファイルの行数とデータの行数は1つずれます。</p>
+<div class="tw"><table>
+<thead><tr><th>番号</th><th>データの行数</th><th>ファイルの行数</th><th>期待する結果</th></tr></thead><tbody>
+<tr><td>B01</td><td>9</td><td>10</td><td>全体を断り、登録は0行</td></tr>
+<tr><td>B02</td><td>10</td><td>11</td><td>10行を登録</td></tr>
+<tr><td>B03</td><td>11</td><td>12</td><td>11行を登録</td></tr>
+<tr><td>B04</td><td>99</td><td>100</td><td>99行を登録</td></tr>
+<tr><td>B05</td><td>100</td><td>101</td><td>100行を登録</td></tr>
+<tr><td>B06</td><td>101</td><td>102</td><td>全体を断り、登録は0行</td></tr>
+</tbody></table></div>
+<p>B05のファイルは101行ですが、数える対象は100行なので、受け付けるのが正しい動きです。B01では、ファイルが10行あっても断ります。見出しを数えているかどうかは、この2件で分かります。</p>
+<p>入力するデータは、番号を順に振った架空の明細で作ります。B02とB03を同じ場所へ続けて取り込むと、番号の重複という別の理由で失敗するかもしれません。1件ごとに登録先を元の状態へ戻すか、番号の範囲を分けます。どちらにしたかは、ケース表の前提の欄に書きます。</p>
+<p>「断る」の中身も決めます。全体を戻すのか、100行目まで登録して残りを捨てるのかで、直し方が違います。B06はエラーの表示だけで終えず、登録の前後で件数が変わっていないことを確かめます。</p>
+<p>項目の中に改行があるCSVは、見た目の行数と明細の数がずれます。この6件には改行を含めず、改行の扱いは別のケースにします。取込の確かめ方全体は<a href="skill3-test-data.html">架空データの条件と作り方</a>も参考になります。</p>
+<aside class="blk blk--insight"><p class="blk__lbl">エージェントベストの見解</p><p>ケースを作る前に、制度の担当へ「ちょうどの値の人は対象ですか」と、具体的な数字で聞くことをおすすめします。「上限の扱いはどうしますか」と聞くより、答えがはっきりします。</p>
+<p>答えは、誰がいつ回答したかと一緒にケース表の欄外へ残してください。結果が食い違ったときに、プログラムの誤りか、条件の認識違いかを分ける材料になります。</p></aside>
 <figure class="article-visual article-visual--inline"><img src="images/photo-study-800.webp" srcset="images/photo-study-480.webp 480w, images/photo-study-800.webp 800w, images/photo-study-1200.webp 1200w" sizes="(max-width:760px) calc(100vw - 28px), 720px" width="1200" height="800" alt="開いた本とノートを並べた学習用の机" loading="lazy" decoding="async"><figcaption>写真：<a href="https://www.pexels.com/photo/notebook-and-books-on-wooden-desk-6550408/" target="_blank" rel="noopener noreferrer">Tima Miroshnichenko / Pexels</a>（<a href="https://www.pexels.com/license/" target="_blank" rel="noopener noreferrer">利用条件</a>）。記事で扱う自治体・企業・人物の実写ではありません。</figcaption></figure>
-<h2 id="s4">実際の結果は期待結果と別に記録する</h2>
-<p>実施するときは、許可された試験環境と独立した架空データを使います。業務の本番環境へ無断で投入したり、住民や取引先の情報を持ち出して再現したりしません。私用AIへの内部仕様やデータの入力も避け、所属の情報管理ルールへ従います。</p>
+<h2 id="s4">日付と時刻は、隣の値の刻みを決める</h2>
+<p>整数は1を足し引きすれば隣になりますが、日付や時刻は刻みを決めないと選べません。説明のための例として、施設の予約を「利用日の14日前まで受け付ける」とします。利用日が3月15日なら、14日前を何日と数えるかを先に決めます。この例では、3月1日が14日前で、当日の終わりまで受け付けると定めます。</p>
 <div class="tw"><table>
-<thead><tr><th>B05確認票の欄</th><th>記入済みの架空例</th></tr></thead><tbody>
-<tr><td>参照仕様</td><td>学習用取込仕様第1版、10〜100データ行</td></tr>
-<tr><td>入力</td><td>データ100行、見出し1行、ほかの条件は適合する前提</td></tr>
-<tr><td>期待結果</td><td>100行すべてを登録対象とし、行数超過として拒否しない</td></tr>
-<tr><td>実際の結果</td><td>未実施</td></tr>
-<tr><td>判定</td><td>未判定</td></tr>
-<tr><td>実施時に残すもの</td><td>環境と版、入力の識別、実行記録、登録前後の件数、案内表示</td></tr>
+<thead><tr><th>申込の日時</th><th>期待する結果</th><th>見つけたい誤り</th></tr></thead><tbody>
+<tr><td>2月28日 23時59分</td><td>受け付ける</td><td>期限より前を断る</td></tr>
+<tr><td>3月1日 00時00分</td><td>受け付ける</td><td>期限の日を丸ごと外す</td></tr>
+<tr><td>3月1日 23時59分</td><td>受け付ける</td><td>正午などで締めている</td></tr>
+<tr><td>3月2日 00時00分</td><td>断る</td><td>1日遅れても通る</td></tr>
 </tbody></table></div>
-<p>仮に処理完了の表示が出ても、登録前後の件数が想定と合うかは別の確認です。B06でエラー表示が出た場合も、全体を拒否して登録0行という条件を確認します。表示だけから、途中まで登録されていないと推測しません。</p>
-<p>結果が異なったら、入力の作り方、初期状態、仕様の版、観測した現象を記録します。原因を調べる前に「開発者が不等号を間違えた」と断定しないようにします。仕様の認識違いや入力準備の問題なども、確認対象に残します。</p>
-<p><a href="../apply.html">試験設計と実施経験を照らし合わせる</a>際は、ケースを作った範囲と、実際に観測した結果を分けて整理できます。</p>
-<h2 id="s5">制限の変更時は古い期待結果を点検する</h2>
-<p>作例上、将来の変更案として上限を120行へ広げる場合を考えます。承認された変更ではありません。変更が確定するなら、下限の9、10、11は維持し、新しい上限付近の119、120、121を設計対象にします。旧上限直後の101は、新しい仕様では範囲内になるため、古い「拒否」という期待結果を残したままにしません。</p>
-<p>変更前後の仕様版とケースの対応を記録すれば、同じ入力の合否が変わる理由を説明できます。旧ケースを黙って削除せず、置換、継続、追加を区別します。仕様変更の決定、ケース修正、システム修正、再試験の承認も担当者別に確認します。</p>
-<p>成果物は、数える単位を固定した仕様表、境界ケース、入力準備表、未実施の確認票、変更時の点検案です。学習の説明なら「独立した架空仕様で、データ行数の両端と隣接値を六ケースへ落とした。見出しとデータの数え方を区別し、入力準備と期待結果を記入したが、実装と試験は行っていない」と書けます。これは本人の経歴ではありません。作例は本人の事実へ置き換え、未実施の試験や不具合修正の実績を削除してください。</p>
-<aside class="blk blk--insight"><p class="blk__lbl">エージェントベストの見解</p><p>仕様変更後の境界確認では、ケースの入力値を増やすだけでなく、既存ケースの期待結果が変わるかを点検することが判断点です。上限が百から百二十へ変われば、百一行は拒否の例から範囲内の例へ移ります。本人が仕様の版と期待結果の対応を整理したなら、その工程を具体化する方法を勧めます。現職で件数条件の点検を深める選択にも理があります。ケース表の整備を修正実装や再試験の完了へ広げず、誰が条件を決め、どの環境で確認するかを分けましょう。資格や学習を採用保証にせず、境界の変更が確認作業へ及ぼす影響を示す材料として使えます。</p></aside>
-<p>担当した確認を確かめ、<a href="../apply.html">経験の整理を相談する</a>ことができます。</p>
-<h2 id="s6">まとめとよくある質問</h2>
-<p>境界値のケースは、単位、数え方、境界を含むかを決めてから作ります。期待結果、実際の結果、仕様変更後の扱いを別に記録します。</p>
-<h3>真ん中の値だけでは足りませんか？</h3>
-<p>範囲内の代表値だけでは、端の値を含むかや範囲外を拒否するかは区別できません。確認目的に合わせて境界とその付近の値を選びます。</p>
-<h3>境界では必ず1を足し引きしますか？</h3>
-<p>今回の行数は整数で一行差だからです。小数や時刻などでは、入力可能な精度と隣接する値の定義を先に確認します。</p>
-<h3>六ケースが合格すれば品質を保証できますか？</h3>
-<p>この六ケースは行数の境界に焦点を当てています。形式、権限、処理途中の障害などは別の観点であり、全機能の品質や正式な受入を保証しません。</p>
-<section class="sources"><h2>出典</h2><ol><li><a href="https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf" target="_blank" rel="noopener noreferrer">ISTQB Certified Tester Foundation Level Syllabus v4.0.1 section 4.2.2</a></li></ol></section>
+<p>年度の切り替わりも境目になります。3月31日と4月1日で手数料の額や様式が変わる場合は、申込の日と利用の日のどちらで判定するかを先に聞きます。3月中に申し込んで4月に利用する例を入れると、判定に使う日付の取り違えが見つかります。</p>
+<p>期限の数え方は、条例や要綱、法律の期間の定めによって変わります。上の表は画面の動きを確かめる例で、実際の期限の計算方法を示すものではありません。閉庁日に当たる場合の扱いがあるなら、平日の例とは別の行にします。</p>
+<p>時刻を扱う試験は、サーバーの時計に左右されます。試験用の環境で日時を指定できるかを事業者に聞き、できない場合は「この条件は確かめていない」と記録に残します。実際の期限の日まで待って本番で確かめるやり方は、失敗したときに住民の申込に影響します。</p>
+<div class="adata"><p class="adata__h">求人データ：公務員の経験が活きる求人（サイト全体）</p><dl><div><dt>掲載中の求人</dt><dd>280件</dd></div><div><dt>募集している企業</dt><dd>94社</dd></div><div><dt>年収の中央値（下限〜上限）</dt><dd>500〜900万円</dd></div><div><dt>リモート可と読み取れる求人</dt><dd>48件</dd></div></dl><p class="adata__n">当サイトに掲載中の求人を自動で集計しています。求人は毎週入れ替わります。</p></div><aside class="ajobs" aria-label="公務員の経験が活きる求人"><p class="ajobs__h">公務員の経験が活きる求人</p><p class="ajobs__lead">行政・公共の仕事に近い求人から選んでいます。</p><div class="ajobs__list"><a class="ajob" href="../job/rec8J8biEYDh3olNQ/"><span class="ajob__co">トーテックアメニティ株式会社</span><span class="ajob__t">【自治体向け/自社内開発】システムエンジニア/福利厚生手当充実/安定企業/研修充実</span><span class="ajob__m">SE（Web・オープン系）（エンジニア）<i aria-hidden="true">／</i>大阪府<i aria-hidden="true">／</i>400〜600万円</span><span class="ajob__tags"><b>行政が相手</b></span><span class="ajob__go">求人を見る &rarr;</span></a><a class="ajob" href="../job/rec6XoeA9RMuufwMP/"><span class="ajob__co">株式会社オリエンタルコンサルタンツ</span><span class="ajob__t">外勤営業~建設コンサルタント</span><span class="ajob__m">法人営業（営業）<i aria-hidden="true">／</i>大阪府・福岡県</span><span class="ajob__go">求人を見る &rarr;</span></a><a class="ajob" href="../job/recZ0cWtUYYSY0IUU/"><span class="ajob__co">ReGACY Innovation Group株式会社</span><span class="ajob__t">【パブリック&amp;ガバメント】マネージャー 自治体向けコンサルティング</span><span class="ajob__m">事業企画・事業統括（事業企画）<i aria-hidden="true">／</i>東京都<i aria-hidden="true">／</i>800〜1120万円</span><span class="ajob__tags"><b>行政が相手</b></span><span class="ajob__go">求人を見る &rarr;</span></a><a class="ajob" href="../job/recOT1Rxaj8wFs8Bp/"><span class="ajob__co">NiX JAPAN株式会社</span><span class="ajob__t">【富山】IT Infra Engineer（グループ会社NiX RiSE採用）</span><span class="ajob__m">インフラエンジニア（エンジニア）<i aria-hidden="true">／</i>東京都・富山県<i aria-hidden="true">／</i>400〜650万円</span><span class="ajob__go">求人を見る &rarr;</span></a></div><p class="ajobs__more"><a href="../?gov=1">求人をもっと見る &rarr;</a></p></aside>
+<h2 id="s5">金額と小数は、丸める場所を聞く</h2>
+<p>手数料の減額や補助の上限額では、計算の途中で1円未満が出ます。境界の値を選ぶ前に、次の点を確かめます。</p>
+<ul>
+<li>1円未満は切り捨てか、四捨五入か、切り上げか</li>
+<li>丸めるのは明細ごとか、合計した後か</li>
+<li>上限と比べるのは、丸める前の額か、丸めた後の額か</li>
+</ul>
+<p>説明のための例として、対象経費の2分の1を補助し、1,000円未満を切り捨て、上限を100,000円とします。上限に届く手前、ちょうど、超えた場合の3つを並べます。</p>
+<div class="tw"><table>
+<thead><tr><th>対象経費</th><th>半額</th><th>期待する補助額</th></tr></thead><tbody>
+<tr><td>199,999円</td><td>99,999.5円</td><td>99,000円</td></tr>
+<tr><td>200,000円</td><td>100,000円</td><td>100,000円</td></tr>
+<tr><td>202,000円</td><td>101,000円</td><td>100,000円</td></tr>
+</tbody></table></div>
+<p>199,999円の結果が100,000円になったら、切り捨てより先に四捨五入している可能性があります。原因を決めつけず、途中の計算値が画面や帳票のどこに出るかを事業者に聞きます。</p>
+<h2 id="s6">受入テストの計画に、境界の条件を入れる</h2>
+<p>デジタル庁の実践ガイドブックは、受入テストを職員が主体となって行う最終段階のテストと位置づけています。正常な処理だけでなく、エラーになる異常系もしっかり行うよう勧め、事業者が受入テストの案作りを支援した場合も、内容をうのみにせず業務の目線で確かめるよう求めています。これは政府の情報システムを対象にした手引ですが、自治体の受入テストを組むときの参考になります。</p>
+<p>事業者の案を受け取ったら、次の順で見ます。</p>
+<ol>
+<li>要綱や条例で数字が決まっている条件を抜き出す</li>
+<li>案の中に、ちょうどの値と外側の値があるかを探す</li>
+<li>断る側のケースに、登録されないことの確認があるかを見る</li>
+<li>足りない値を、根拠の条文や要綱の番号を付けて追加で依頼する</li>
+</ol>
+<p>1つのケースに不備を2つ入れないことも確かめます。101行で、しかも必須の列が空のファイルは、どちらの理由で断られたのかが分かりません。行数を試すときは、他の条件をすべて満たすデータを使います。条件の組合せを確かめたいときは、<a href="skill3-decision-table.html">判定表からテストを作る方法</a>を使います。</p>
+<p>結果の欄は、実行するまで空けておきます。期待する結果と実際の結果を同じ欄に書くと、未実施のケースが合格に見えます。</p>
+<p>条件の数字が年度の途中で変わる場合も、計画に入れておきます。上限を100行から120行に広げると決まったら、下限の3件はそのまま残し、上限側は119、120、121に差し替えます。101行は「断る」から「登録する」へ期待が変わるので、古いケース表を使い回さないでください。いつの版の要綱で作ったケースかを表の先頭に書いておくと、差し替えの対象を探せます。</p>
+<p>結果が期待と違ったときは、次の項目を残すと事業者が再現できます。下はB05で断られた場合の記入例です。</p>
+<div class="tw"><table>
+<thead><tr><th>欄</th><th>記入例</th></tr></thead><tbody>
+<tr><td>入力</td><td>データ100行と見出し1行。番号はP001からP100</td></tr>
+<tr><td>根拠</td><td>要綱の上限の条と、仕様書の版</td></tr>
+<tr><td>期待した結果</td><td>100行を登録する</td></tr>
+<tr><td>起きた結果</td><td>行数の超過のエラーが出て、登録は0行</td></tr>
+<tr><td>確かめたいこと</td><td>見出しの行を数に入れていないか</td></tr>
+</tbody></table></div>
+<p>最後の欄は推測なので、原因として断定しない書き方にします。直った版を受け取ったら、B05だけでなく101行を断るB06も流し直します。上限をずらして直した結果、101行が通ってしまうことがあるためです。</p>
+<h2 id="s7">応募書類では、条件と試した値を対にする</h2>
+<p>この経験は、システムの品質確認、導入支援、業務システムの運用の仕事内容に近いものです。書くのは、技法の名前より、何の条件をどう確かめたかです。</p>
+<div class="tw"><table>
+<thead><tr><th>直す前</th><th>直した後の例</th></tr></thead><tbody>
+<tr><td>システムのテストを担当</td><td>補助金の申請システムの受入テストで、要綱の上限額と期限の前後を試すケースを追加</td></tr>
+<tr><td>境界値テストができる</td><td>「以上」「未満」の条件を表にし、2値と3値のどちらで試すかを事業者と合意</td></tr>
+</tbody></table></div>
+<p>面接で30秒で話すなら、『上限ちょうどの申請が受け付けられ、1つ超えたら断られるかを、要綱の番号と一緒に表にして確かめました』の形が分かりやすいです。事業者が試験した分を、自分の実績に足さないようにします。</p>
+<p>値を判定する規則そのものの作り方は<a href="skill3-range-validation.html">範囲外の値を見つける入力規則</a>で扱っています。</p>
+<p><a href="../?q=テスト">システムの品質確認に関わる求人を見る</a></p>
+<aside class="blk blk--insight"><p class="blk__lbl">エージェントベストの見解</p><p>経験として伝わりやすいのは、試した値の数より、食い違いを見つけて誰に確認したかです。要綱と画面の文言が違っていた、期限の日の扱いが決まっていなかった、といった場面を1つ選び、自分の動きと決めた人を分けて話してください。</p>
+<p>食い違いがなかった場合も、書ける内容はあります。どの条件を選び、なぜその値を試したのかを話せば、要件を読んで確認の観点を作る力として伝わります。</p></aside>
+<h2 id="s8">まとめ</h2>
+<ul>
+<li>「以上」「超える」「未満」を、ちょうどの値の扱いに直します</li>
+<li>2値は境界と隣の区分の値、3値は境界と両隣を選びます</li>
+<li>日付は刻み、金額は丸める場所を先に決めます</li>
+<li>断る側は、登録されないことまで確かめます</li>
+<li>期待する結果と実際の結果は、別の欄にします</li>
+</ul>
+<h2 id="s9">よくある質問</h2>
+<h3>境界値テストを知らないと、受入テストは担当できませんか</h3>
+<p>担当できます。要綱の数字の前後を試す作業は、制度を知る職員が気づきやすい部分です。技法の名前を知っていると、事業者に追加のケースを頼むときに意図が伝わりやすくなります。</p>
+<h3>JSTQBの資格は転職で必要ですか</h3>
+<p>必須かどうかは求人ごとに違います。応募要件の欄で、テストの実務経験と資格のどちらを求めているかを分けて読んでください。試験の区分や受験の条件は、JSTQBの公式サイトで今の内容を確かめます。</p>
+<h3>上限も下限もない項目は、何を試せばよいですか</h3>
+<p>仕様に上限がなくても、入力欄の桁数や取込ファイルの大きさに制限があることがあります。事業者に実装上の制限を聞き、業務で起こり得る最大の量が収まるかを確かめます。数字を推測して合否を決めないでください。</p>
+<h3>6件がすべて期待どおりなら、取込機能は問題ないと言えますか</h3>
+<p>言えるのは、行数の条件を試した範囲の結果だけです。文字の種類、重複した番号、途中で通信が切れた場合などは、別のケースが必要です。報告には、確かめた条件と確かめていない条件を並べて書きます。</p>
+<section class="sources"><h2>出典</h2><ol><li><a href="https://www.jstqb.jp/wordpress/wp-content/uploads/2026/02/CORE-FOUNDATION-FL%E3%82%B7%E3%83%A9%E3%83%90%E3%82%B9CTFL.pdf" target="_blank" rel="noopener noreferrer">テスト技術者資格制度 Foundation Levelシラバス V4.0 日本語版（JSTQB）</a></li><li><a href="https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf" target="_blank" rel="noopener noreferrer">デジタル・ガバメント推進標準ガイドライン実践ガイドブック（デジタル庁）</a></li></ol></section>
 </article>
 <div class="author"><p class="author__lbl">監修</p>
 <p class="author__name"><a href="https://www.agent-best.net/profile" target="_blank" rel="noopener">松岡 良次</a></p>
 <p class="author__bio">株式会社エージェントベスト代表。大手人材会社およびスタートアップ人材企業にて、IT・スタートアップ・メガベンチャー企業の採用支援に従事。独立後はIT・スタートアップ・コンサル領域に特化し、20〜30代のキャリア支援を行う。（厚生労働大臣許可 13-ユ-316964）</p></div>
-<section class="related"><h2>関連する記事</h2><div class="cards"><a class="card" href="skill3-traceability.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-traceability.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">要件がどの試験で確認されたか｜仕様と証跡の対応表</p></div></a><a class="card" href="skill3-decision-table.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-decision-table.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">条件の組合せを漏らさない｜判定表からテストを作る</p></div></a><a class="card" href="skill3-release-checklist.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-release-checklist.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">公開前の確認漏れを防ぐ｜実施者・承認者・中止条件の表</p></div></a><a class="card" href="skill3-severity-priority.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-severity-priority.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">重大な不具合と先に直す不具合は同じか｜影響と優先度の整理</p></div></a><a class="card" href="skill3-migration-rehearsal.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-migration-rehearsal.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">データ移行を本番前に試す｜件数・差分・戻し条件の確認</p></div></a><a class="card" href="skill3-acceptance-criteria.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-acceptance-criteria.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">完成したと言える条件を決める｜検収前にそろえる受入基準</p></div></a></div><p class="related__more"><a href="./#cat-skill">資格・スキルの記事をもっと見る &rarr;</a></p></section>
+<section class="related"><h2>関連する記事</h2><div class="cards"><a class="card" href="skill3-traceability.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-traceability.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">要件がどの試験で確認されたか｜仕様と証跡の対応表</p></div></a><a class="card" href="skill3-decision-table.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-decision-table.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">条件の組合せを漏らさない｜判定表からテストを作る</p></div></a><a class="card" href="skill3-release-checklist.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-release-checklist.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">公開前の確認漏れを防ぐ｜実施者・承認者・中止条件の表</p></div></a><a class="card" href="skill3-severity-priority.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-severity-priority.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">重大な不具合と先に直す不具合は同じか｜影響と優先度の整理</p></div></a><a class="card" href="skill3-migration-rehearsal.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-migration-rehearsal.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">データ移行を本番前に試す｜件数・差分・戻し条件の確認</p></div></a><a class="card" href="skill3-acceptance-criteria.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-acceptance-criteria.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">完成したと言える条件を決める｜検収前にそろえる受入基準</p></div></a></div><p class="related__more"><a href="./#cat-skill">資格・スキルの記事をもっと見る &rarr;</a></p></section>
 <section class="cta"><h2>「自分の経験に、どこで値段が付くのか」から相談できます</h2>
 <p>在職中でも、情報収集だけでも構いません。応募する求人が決まっていない段階のほうが、むしろ整理する意味があります。ご利用はすべて無料です。</p>
 <div class="cta__btns"><a class="cta__pri" href="../apply.html">無料で相談する</a>
@@ -301,7 +350,7 @@ blockquote p:last-child{margin-bottom:0}
 <a class="cta__sec" href="https://line.me/R/ti/p/@697nxhbt" target="_blank" rel="noopener noreferrer" data-line-cta="media-cta">LINEで相談する</a></div></section>
 </div>
 <aside class="side" aria-label="サイドバー">
-<section class="side__box"><h2 class="side__h">資格・スキルの記事</h2><div class="side__mini"><a class="mini" href="skill3-defect-report.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-defect-report.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">不具合が再現できる報告を書く｜操作・環境・期待結果の残し方</p></div></a><a class="mini" href="skill3-regression-check.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-regression-check.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">一か所直した後にどこを確かめるか｜影響範囲と再試験</p></div></a><a class="mini" href="skill3-accessibility-review.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-accessibility-review.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">キーボードだけで操作できるか｜Web画面の確認記録</p></div></a><a class="mini" href="skill3-exception-flow.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-exception-flow.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">標準手順で処理できない仕事を整理する｜例外経路と相談先</p></div></a><a class="mini" href="skill3-handoff-contract.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-handoff-contract.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">部署間で差し戻しが起きる理由｜受渡条件を明文化する</p></div></a></div><p class="related__more"><a href="./#cat-skill">もっと見る &rarr;</a></p></section>
+<section class="side__box"><h2 class="side__h">資格・スキルの記事</h2><div class="side__mini"><a class="mini" href="skill3-defect-report.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-defect-report.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">不具合が再現できる報告を書く｜操作・環境・期待結果の残し方</p></div></a><a class="mini" href="skill3-regression-check.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-regression-check.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">一か所直した後にどこを確かめるか｜影響範囲と再試験</p></div></a><a class="mini" href="skill3-accessibility-review.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-accessibility-review.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">キーボードだけで操作できるか｜Web画面の確認記録</p></div></a><a class="mini" href="skill3-exception-flow.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-exception-flow.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">標準手順で処理できない仕事を整理する｜例外経路と相談先</p></div></a><a class="mini" href="skill3-handoff-contract.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-handoff-contract.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">部署間で差し戻しが起きる理由｜受渡条件を明文化する</p></div></a></div><p class="related__more"><a href="./#cat-skill">もっと見る &rarr;</a></p></section>
 <section class="side__box"><h2 class="side__h">カテゴリ</h2><ul class="side__cats"><li><a href="./#cat-city">自治体別</a><span>350本</span></li><li><a href="./#cat-dept">部署別</a><span>351本</span></li><li><a href="./#cat-senkou">選考対策</a><span>496本</span></li><li><a href="./#cat-industry">業界研究</a><span>381本</span></li><li><a href="./#cat-seido">制度とお金</a><span>632本</span></li><li><a href="./#cat-skill">資格・スキル</a><span>300本</span></li></ul></section>
 <div class="side__sticky"><section class="side__box side__cta"><h2 class="side__h">転職の相談</h2><p>在職中でも、情報収集だけでも構いません。ご利用はすべて無料です。</p><a class="cta__pri" href="../apply.html">無料で相談する</a><a class="cta__sec" href="../">求人を見る</a><a class="cta__sec" href="https://line.me/R/ti/p/@697nxhbt" target="_blank" rel="noopener noreferrer" data-line-cta="media-side">LINEで相談する</a></section></div>
 </aside>

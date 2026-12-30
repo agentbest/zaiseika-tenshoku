@@ -9,11 +9,11 @@
 <link rel="icon" type="image/png" href="../assets/icon-192.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="canonical" href="https://zaiseikatenshoku.com/media/skill3-automation-log.html">
-<meta name="description" content="独立した四件のPython教材で、成功、失敗、対象外を記録します。実行IDと対象IDを付けたログ、処理結果、件数の合計を照合し、ログがあることと実務の完了・監査証跡を分けます。">
+<meta name="description" content="自動処理の後で「何件がどうなったか」を説明するには、実行IDと対象ID、状態と理由、件数の集計行を残します。Pythonのloggingを使い、実行結果で確かめます。">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="エージェントベストジョブ財政課転職">
 <meta property="og:title" content="自動化が何を処理したかを残す｜成功・失敗・対象外のログ">
-<meta property="og:description" content="独立した四件のPython教材で、成功、失敗、対象外を記録します。実行IDと対象IDを付けたログ、処理結果、件数の合計を照合し、ログがあることと実務の完了・監査証跡を分けます。">
+<meta property="og:description" content="自動処理の後で「何件がどうなったか」を説明するには、実行IDと対象ID、状態と理由、件数の集計行を残します。Pythonのloggingを使い、実行結果で確かめます。">
 <meta property="og:url" content="https://zaiseikatenshoku.com/media/skill3-automation-log.html">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:image" content="https://zaiseikatenshoku.com/media/cover/skill3-automation-log.webp">
@@ -186,7 +186,7 @@ blockquote p:last-child{margin-bottom:0}
 .th.th--cover{padding:0;aspect-ratio:1200/630;background:var(--surface-2)}.th.th--cover::after{display:none}
 .post__cover{display:block;width:100%;height:auto;aspect-ratio:1200/630;border-radius:12px;margin:24px 0 30px;background:var(--surface-2)}
 @media(max-width:640px){.topbar__inner{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px}.brand{min-width:0}.brand__mark{flex-shrink:0}.brand__name,.brand__sub{white-space:nowrap}.btn-head{grid-column:2;grid-row:1;font-size:12px;padding:8px 12px}.gnav{grid-column:1/-1;grid-row:2;margin:0;gap:5px 14px}.gnav a{font-size:12px}}.adata{margin:36px 0 0;padding:16px 20px 12px;background:var(--surface);border:1px solid var(--line);border-radius:12px}.adata__h{margin:0 0 10px;font-size:15px;font-weight:700;line-height:1.5}.adata dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0}.adata dl>div{background:var(--surface-2);border-radius:8px;padding:8px 12px}.adata dt{font-size:11.5px;color:var(--ink-3);line-height:1.5}.adata dd{margin:2px 0 0;font-size:16px;font-weight:800}.adata__n{margin:8px 0 0;font-size:11.5px;color:var(--ink-3)}.adata+.ajobs{margin-top:14px}.ajobs{margin:36px 0;padding:20px 20px 14px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px}.ajobs__h{margin:0;font-size:17px;font-weight:700;color:var(--ink);line-height:1.5}.ajobs__lead{margin:4px 0 14px;font-size:13px;color:var(--ink-3);line-height:1.7}.ajobs__list{display:grid;gap:10px}.ajob{display:block;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);transition:border-color .15s}.ajob:hover,.ajob:focus-visible{border-color:var(--accent)}.ajob>span{display:block}.ajob__co{font-size:12px;color:var(--ink-3);line-height:1.5}.ajob__t{font-size:15px;font-weight:700;line-height:1.55;margin:2px 0 4px}.ajob__m{font-size:12.5px;color:var(--ink-2);line-height:1.6}.ajob__m i{font-style:normal;margin:0 4px;opacity:.5}.ajob__tags{margin-top:6px}.ajob__tags b{display:inline-block;font-weight:600;font-size:11px;padding:1px 8px;margin:0 6px 4px 0;border-radius:99px;background:var(--accent-soft);color:var(--accent-ink)}.ajob__go{margin-top:4px;font-size:12.5px;font-weight:700;color:var(--accent-ink)}.ajobs__more{margin:12px 0 0;text-align:right;font-size:13px}.ajobs__more a{font-weight:700}</style>
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"自動化が何を処理したかを残す｜成功・失敗・対象外のログ","description":"独立した四件のPython教材で、成功、失敗、対象外を記録します。実行IDと対象IDを付けたログ、処理結果、件数の合計を照合し、ログがあることと実務の完了・監査証跡を分けます。","mainEntityOfPage":"https://zaiseikatenshoku.com/media/skill3-automation-log.html","image":["https://zaiseikatenshoku.com/media/cover/skill3-automation-log.webp"],"author":{"@type":"Organization","name":"株式会社エージェントベスト"},"publisher":{"@type":"Organization","name":"エージェントベストジョブ財政課転職"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"財政課の転職求人","item":"https://zaiseikatenshoku.com/"},{"@type":"ListItem","position":2,"name":"記事","item":"https://zaiseikatenshoku.com/media/"},{"@type":"ListItem","position":3,"name":"自動化が何を処理したかを残す｜成功・失敗・対象外のログ","item":"https://zaiseikatenshoku.com/media/skill3-automation-log.html"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"終了ログがあれば全件成功ですか？","acceptedAnswer":{"@type":"Answer","text":"状態の定義と件数を確認します。処理が終わっても、失敗や対象外が含まれる場合があります。"}},{"@type":"Question","name":"対象外は失敗ですか？","acceptedAnswer":{"@type":"Answer","text":"今回の仕様では別です。入力条件と対象範囲を示し、意図した除外か未処理かを区別します。"}},{"@type":"Question","name":"loggingを使えば監査証跡ですか？","acceptedAnswer":{"@type":"Answer","text":"保存、権限、改変防止、対象の網羅は別に確認します。この教材はメモリ内の記録です。"}}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"自動化が何を処理したかを残す｜成功・失敗・対象外のログ","description":"自動処理の後で「何件がどうなったか」を説明するには、実行IDと対象ID、状態と理由、件数の集計行を残します。Pythonのloggingを使い、実行結果で確かめます。","mainEntityOfPage":"https://zaiseikatenshoku.com/media/skill3-automation-log.html","image":["https://zaiseikatenshoku.com/media/cover/skill3-automation-log.webp"],"author":{"@type":"Organization","name":"株式会社エージェントベスト"},"publisher":{"@type":"Organization","name":"エージェントベストジョブ財政課転職"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"財政課の転職求人","item":"https://zaiseikatenshoku.com/"},{"@type":"ListItem","position":2,"name":"記事","item":"https://zaiseikatenshoku.com/media/"},{"@type":"ListItem","position":3,"name":"自動化が何を処理したかを残す｜成功・失敗・対象外のログ","item":"https://zaiseikatenshoku.com/media/skill3-automation-log.html"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"表計算のマクロでも、同じ考え方は使えますか","acceptedAnswer":{"@type":"Answer","text":"使えます。記録用のシートに、実行日時、対象の番号、状態、理由の列を作り、1対象を1行で追記します。最後に件数の行を足し、元の一覧の件数と並べてください。"}},{"@type":"Question","name":"失敗が1件でもあれば、全体を止めるべきですか","acceptedAnswer":{"@type":"Answer","text":"処理の性質で決めます。対象どうしが独立していれば、失敗を記録して続ける方法があります。前の結果を次が使う処理や、合計が合って初めて意味を持つ処理では、止めて直してから流し直すほうが安全です。"}},{"@type":"Question","name":"ログが残っていれば、監査の証拠になりますか","acceptedAnswer":{"@type":"Answer","text":"残っているだけでは言えません。誰が書き換えられるか、抜けがないか、いつまで保管するかを別に決める必要があります。監査で使う記録の条件は、所属の規程と担当に確かめてください。"}},{"@type":"Question","name":"対象の件数が多いと、1件ずつ記録するのは無理ではありませんか","acceptedAnswer":{"@type":"Answer","text":"失敗と対象外は1件ずつ残し、成功は件数とIDの一覧ファイルにまとめる方法があります。どの形でも、個々の対象がどの状態だったかを後から引ける状態にしておくのが目安です。"}}]}]</script>
 </head>
 <body>
 <header class="topbar"><div class="topbar__inner">
@@ -207,102 +207,141 @@ blockquote p:last-child{margin-bottom:0}
 <article class="post">
 <div class="post__tags"><p class="post__eyebrow">資格・スキル / 自作と再現の技術</p><span class="post__date">2026年12月時点の情報</span></div>
 <h1>自動化が何を処理したかを残す｜成功・失敗・対象外のログ</h1>
-<p class="post__meta">2026-12時点の公開情報にもとづきます。制度や募集要項は変わることがあるため、手続きの前に各機関の公式情報をご確認ください。</p>
+<p class="post__meta">2026年12月時点の公開情報にもとづきます。制度や募集要項は変わることがあるため、手続きの前に各機関の公式情報をご確認ください。</p>
 <img class="post__cover" src="cover/skill3-automation-log.webp" alt="" width="1200" height="630" decoding="async" fetchpriority="high">
-<p>自動処理が終了しても、何を扱い、どこで失敗し、何を対象外にしたかが分からなければ結果を確認できません。最後に「完了」と出すだけでなく、実行のまとまりと対象を識別し、状態と理由を残します。成功した分の結果だけを見て全件成功とはしません。</p>
-<p>公務で処理件数や異常の連絡を整理した経験は、民間の業務運用や自動化支援へ接続できます。ただし、ログ項目の整理、コードの作成、実行、実務の結果確認は別です。委託先の報告を読んだ経験を、自分でログを実装した経験へ広げません。</p>
-<p>本記事は2026年12月時点の公開情報にもとづきます。確認日は2026年12月5日です。以下の入力と実行ID、出力は独立した架空教材です。Python 3.13.15のメモリ内でloggingとStringIOを使い、状態と結果を確認しました。実ファイル、外部送信、本番の自動処理は扱っていません。</p>
-<nav class="toc" aria-label="目次"><details open><summary>この記事の内容</summary><ol><li><a href="#s1">処理の状態とログのレベルを分ける</a></li><li><a href="#s2">四件の入力と必要な記録を定める</a></li><li><a href="#s3">メモリ内へログを出す構成にする</a></li><li><a href="#s4">実行したログと結果を照合する</a></li><li><a href="#s5">件数の不一致と未記録を見落とさない</a></li><li><a href="#s6">実務のログへ広げる前に確認する</a></li><li><a href="#s7">本人が確認した範囲を成果物へ残す</a></li><li><a href="#s8">まとめとよくある質問</a></li></ol></details></nav>
-<h2 id="s1">処理の状態とログのレベルを分ける</h2>
-<p>Python公式のLogging HOWTOは、実行中に起きたイベントを記録し、メッセージや変数、レベルを付ける方法を説明しています。ここでは小さな処理の経過確認に使います。loggingを使っただけで、改変できない監査証跡や完全な監視ができるとはしません。</p>
-<p>教材の状態はsuccess、failed、excludedの三つです。ログのINFOやERRORは記録のレベルで、業務上の状態とは別に定義します。INFOが出たことだけで、承認や送信などの実務工程が完了したと解釈しません。</p>
+<p>自動処理の後で説明できるようにするには、「完了」の1行では足りません。対象ごとに実行IDと対象ID、状態、理由を記録し、最後に入力件数と状態ごとの件数を1行で残します。成功、失敗、対象外、未処理を分けておけば、どれを確かめ直すかがその場で決まります。</p>
+<p>自治体の業務で、表計算のマクロや小さなスクリプトを作る、または引き継いだ職員に向けた説明です。例は架空の4件で、Python 3.13.15で実行して結果を確かめました（2026年12月時点）。</p>
+<nav class="toc" aria-label="目次"><details open><summary>この記事の内容</summary><ol><li><a href="#s1">終了の表示だけでは分からないこと</a></li><li><a href="#s2">成功・失敗・対象外と、ログのレベルは別に決める</a></li><li><a href="#s3">4件の教材でログを作り、出力を読む</a></li><li><a href="#s4">途中で止まったときは、入力と処理済みの差を見る</a></li><li><a href="#s5">実行の時刻とIDを付けて、ファイルに残す</a></li><li><a href="#s6">例外の全文には、入力の値が混ざる</a></li><li><a href="#s7">実行の後に、担当が読む報告へまとめる</a></li><li><a href="#s8">応募書類には、照合した事実を書く</a></li><li><a href="#s9">まとめ</a></li><li><a href="#s10">よくある質問</a></li></ol></details></nav>
+<h2 id="s1">終了の表示だけでは分からないこと</h2>
+<p>同じ処理でも、何を残すかで後から答えられる質問が変わります。</p>
 <div class="tw"><table>
-<thead><tr><th>状態</th><th>今回の定義</th><th>ログのレベル</th></tr></thead><tbody>
-<tr><td>success</td><td>対象内の数量を整数化し、十倍の結果を辞書へ記録</td><td>INFO</td></tr>
-<tr><td>failed</td><td>整数化でValueErrorが出た</td><td>ERROR</td></tr>
-<tr><td>excluded</td><td>activeがFalseで、今回の処理対象外</td><td>INFO</td></tr>
+<thead><tr><th>残し方</th><th>答えられる質問</th><th>答えられない質問</th></tr></thead><tbody>
+<tr><td>最後に「完了しました」と表示</td><td>最後の行まで動いたか</td><td>何件を読み、どれが失敗したか</td></tr>
+<tr><td>失敗した行だけを記録</td><td>どの対象でエラーが出たか</td><td>ほかの対象は成功か、読まれていないのか</td></tr>
+<tr><td>対象ごとに状態と理由を記録</td><td>各対象がどう扱われたか</td><td>全件を読み終えたか</td></tr>
+<tr><td>対象ごとの記録と、最後の集計行</td><td>入力と結果の件数が合うか</td><td>外部の相手が受け付けたか</td></tr>
 </tbody></table></div>
-<p>今回は失敗した一件があっても、他の独立した行を続ける仕様です。処理全体を止める仕様とは違います。実務で続行してよいかは、依存関係や副作用を確認して決めることで、エラーを無視してよいという一般論ではありません。</p>
-<p>本人の工程を整理し、<a href="../apply.html">自動処理の確認経験を相談する</a>ことができます。ご利用は無料です（紹介手数料は採用企業の負担）。</p>
-<h2 id="s2">四件の入力と必要な記録を定める</h2>
-<p>実行IDをdemo-01とし、各対象にAからDの識別子を付けます。実行IDは一連の処理、対象IDは各行を表します。実際の人や口座を識別する情報ではありません。rawは数量を表す文字列です。</p>
+<p>4行目まで残しても、分かるのはプログラムの中で起きたことまでです。メール送信や別システムへの登録がある処理では、相手側の受付番号や登録後の画面で別に確かめます。</p>
+<p>例として、施設の利用料の一覧を読み、通知文の下書きを作る処理を考えます。担当者が知りたいのは、下書きができた人、できなかった人、そもそも作らない人の3つです。できなかった人を作らない人に混ぜると、通知が届かない人が残ります。ログの設計は、この問い合わせに何で答えるかから始めます。</p>
+<h2 id="s2">成功・失敗・対象外と、ログのレベルは別に決める</h2>
+<p>Pythonの公式文書は、loggingを、実行中に起きた出来事を追う手段として説明しています。記録にはDEBUG、INFO、WARNING、ERROR、CRITICALのレベルを付けます。レベルは記録の重さで、業務上の状態とは別のものです。</p>
 <div class="tw"><table>
-<thead><tr><th>対象ID</th><th>active</th><th>raw</th><th>期待する扱い</th></tr></thead><tbody>
-<tr><td>A</td><td>True</td><td>文字列1</td><td>成功、結果10</td></tr>
-<tr><td>B</td><td>True</td><td>文字列bad</td><td>失敗、ValueError</td></tr>
-<tr><td>C</td><td>False</td><td>文字列99</td><td>対象外、数量の処理をしない</td></tr>
-<tr><td>D</td><td>True</td><td>文字列2</td><td>成功、結果20</td></tr>
+<thead><tr><th>状態</th><th>この教材での定義</th><th>付けるレベル</th><th>担当者の次の作業</th></tr></thead><tbody>
+<tr><td>success</td><td>数量を整数に直し、10倍した結果を作った</td><td>INFO</td><td>件数と合計の照合</td></tr>
+<tr><td>failed</td><td>整数に直せず、ValueErrorが出た</td><td>ERROR</td><td>元の値を確かめて訂正を依頼</td></tr>
+<tr><td>excluded</td><td>無効の印があり、今回は扱わない</td><td>INFO</td><td>除外の理由が正しいかの確認</td></tr>
 </tbody></table></div>
-<p>成功二件、失敗一件、対象外一件で、合計四件になるはずです。対象外のCを成功へ含めず、Bの失敗とも分けます。入力をすべて読んだこと、計算したこと、結果を残したことを同じ意味で数えません。</p>
-<p>記録するのは、実行ID、対象ID、状態、理由です。入力全文や秘密を残す必要はありません。実務の例外や入力には秘密が含まれ得るので、必要な記録を正式な担当と確認します。</p>
-<h2 id="s3">メモリ内へログを出す構成にする</h2>
-<p>実行では、`buf=io.StringIO()`を保存先にし、`log=logging.Logger('training',level=logging.INFO)`を用意しました。`logging.StreamHandler(buf)`を付け、フォーマットを`'%(levelname)s %(message)s'`としています。ファイルへ保存する設定ではありません。</p>
-<p>初期状態は `counts={'success':0,'failed':0,'excluded':0}` と `result={}` です。入力は `rows=[('A',True,'1'),('B',True,'bad'),('C',False,'99'),('D',True,'2')]` として、新しいメモリ内の値だけを使います。</p>
-<p>処理の本体は次の行構成です。先頭空白の列に合わせて並べます。空白数の表示はコードへ含めません。loggingとioのimport、上記のロガーと初期値を用意した後に実行します。</p>
+<p>注意したいのは既定のレベルです。公式文書では、何も指定しない場合のレベルはWARNINGです。同じ4件の処理をレベルWARNINGで動かすと、残ったのはfailedの1行だけでした。成功の行も集計行も出ません。「エラーが1行しかないから、残りは成功した」と読むと、止まったのか省かれたのかを区別できなくなります。</p>
+<p>対象外は、エラーではないので軽く扱われがちです。けれども「なぜ今年は対象から外れたのか」と聞かれるのは、この行です。理由の欄には、無効の印、年度の違い、金額が0、といった条件の名前を書きます。`out_of_scope`のような1語だけにする場合は、語の意味を手順書に残します。</p>
+<h2 id="s3">4件の教材でログを作り、出力を読む</h2>
+<p>入力は、対象ID、有効かどうか、数量の文字列の3つです。</p>
 <div class="tw"><table>
-<thead><tr><th>先頭空白</th><th>Pythonの行</th></tr></thead><tbody>
-<tr><td>0</td><td>`for key,active,raw in rows:`</td></tr>
-<tr><td>4</td><td>`if not active:`</td></tr>
-<tr><td>8</td><td>`status='excluded'; reason='out_of_scope'`</td></tr>
-<tr><td>4</td><td>`else:`</td></tr>
-<tr><td>8</td><td>`try:`</td></tr>
-<tr><td>12</td><td>`result[key]=int(raw)*10; status='success'; reason='calculated'`</td></tr>
-<tr><td>8</td><td>`except ValueError:`</td></tr>
-<tr><td>12</td><td>`status='failed'; reason='ValueError'`</td></tr>
-<tr><td>4</td><td>`counts[status]+=1`</td></tr>
-<tr><td>4</td><td>`emit=log.error if status=='failed' else log.info`</td></tr>
-<tr><td>4</td><td>`emit('run=%s item=%s status=%s reason=%s','demo-01',key,status,reason)`</td></tr>
-<tr><td>0</td><td>`log.info('run=%s summary=%s input=%s','demo-01',counts,len(rows))`</td></tr>
+<thead><tr><th>対象ID</th><th>有効</th><th>数量の文字列</th><th>予想する状態</th></tr></thead><tbody>
+<tr><td>A</td><td>はい</td><td>1</td><td>success</td></tr>
+<tr><td>B</td><td>はい</td><td>bad</td><td>failed</td></tr>
+<tr><td>C</td><td>いいえ</td><td>99</td><td>excluded</td></tr>
+<tr><td>D</td><td>はい</td><td>2</td><td>success</td></tr>
 </tbody></table></div>
-<p>この教材は対象IDが一意で、activeの型も与えた値のとおりという条件です。重複IDやすべての入力形式を検証するコードではありません。想定外の例外まで捕まえて成功扱いにする処理も入れていません。</p>
+<p>コードの組み立ては次の順です。実データは使わず、出力先はメモリ内の文字列にしました。</p>
+<ol>
+<li>`buf = io.StringIO()` で出力先を作り、`logging.StreamHandler(buf)` を付ける</li>
+<li>書式は `'%(levelname)s %(message)s'`、レベルは `logging.INFO` にする</li>
+<li>繰り返しの中で、状態と理由を決めてから件数を1つ足す</li>
+<li>failedは `log.error`、ほかは `log.info` で1対象1行を出す</li>
+<li>繰り返しを `try` で囲み、`finally` で集計行を出す</li>
+</ol>
+<p>実行して残った5行は次のとおりです。</p>
+<blockquote><p>INFO run=run-01 item=A status=success reason=calculated<br>ERROR run=run-01 item=B status=failed reason=ValueError<br>INFO run=run-01 item=C status=excluded reason=inactive<br>INFO run=run-01 item=D status=success reason=calculated<br>INFO run=run-01 input=4 done=4 success=2 failed=1 excluded=1</p></blockquote>
+<p>読むのは最後の行からです。inputとdoneが4で同じなので、全件が何かの状態になりました。2と1と1を足すと4です。結果の辞書にはAの10とDの20だけがあり、合計は30でした。件数が合っても中身が入れ替わることはあるため、どのIDに結果があるかも照らします。</p>
+<p>`項目=値` の形でそろえたのは、後で探しやすくするためです。`status=failed` で絞れば、直す対象の一覧になります。文章で「Bは変換できませんでした」と書くと、書き方が揺れたときに拾い漏れます。小さな処理の確かめ方は<a href="skill3-function-tests.html">入力と期待値から書くテスト</a>も参考になります。</p>
+<aside class="blk blk--insight"><p class="blk__lbl">エージェントベストの見解</p><p>ログの項目を決める前に、翌朝に上司や他の係から聞かれる質問を3つ書き出すことをおすすめします。「何件送ったか」「この人はなぜ外れたか」「失敗した分はいつ直すか」のような形です。</p>
+<p>それぞれの質問に、ログのどの行のどの項目で答えるかを対応させます。答える場所がない質問があれば、項目が足りません。どの質問にも使わない項目は、残す理由を見直してください。</p></aside>
+<div class="adata"><p class="adata__h">求人データ：公務員の経験が活きる求人（サイト全体）</p><dl><div><dt>掲載中の求人</dt><dd>280件</dd></div><div><dt>募集している企業</dt><dd>94社</dd></div><div><dt>年収の中央値（下限〜上限）</dt><dd>500〜900万円</dd></div><div><dt>リモート可と読み取れる求人</dt><dd>48件</dd></div></dl><p class="adata__n">当サイトに掲載中の求人を自動で集計しています。求人は毎週入れ替わります。</p></div><aside class="ajobs" aria-label="公務員の経験が活きる求人"><p class="ajobs__h">公務員の経験が活きる求人</p><p class="ajobs__lead">行政・公共の仕事に近い求人から選んでいます。</p><div class="ajobs__list"><a class="ajob" href="../job/recp66bx57o9o8G4u/"><span class="ajob__co">株式会社WiseVine</span><span class="ajob__t">Sales Manager</span><span class="ajob__m">法人営業（営業）<i aria-hidden="true">／</i>800〜1200万円</span><span class="ajob__tags"><b>財政・会計が効く</b><b>リモート可</b></span><span class="ajob__go">求人を見る &rarr;</span></a><a class="ajob" href="../job/recUpSi59FwWaSBWT/"><span class="ajob__co">株式会社Highlanders</span><span class="ajob__t">Partnerships — Government &amp; Research（官公庁・研究機関との連携）</span><span class="ajob__m">新規事業企画・事業開発（事業企画）<i aria-hidden="true">／</i>埼玉県</span><span class="ajob__tags"><b>行政が相手</b></span><span class="ajob__go">求人を見る &rarr;</span></a><a class="ajob" href="../job/recD5vjZm5MCOaIFW/"><span class="ajob__co">オリジナル設計株式会社</span><span class="ajob__t">【東京】建築設備設計職（機械／電気）</span><span class="ajob__m">電気設備設計（建築・土木）<i aria-hidden="true">／</i>東京都<i aria-hidden="true">／</i>450〜1000万円</span><span class="ajob__go">求人を見る &rarr;</span></a><a class="ajob" href="../job/rec3Xo5iKQMSlshZm/"><span class="ajob__co">株式会社日立産業制御ソリューションズ</span><span class="ajob__t">官公庁向けのインフラエンジニア</span><span class="ajob__m">インフラエンジニア（エンジニア）<i aria-hidden="true">／</i>神奈川県<i aria-hidden="true">／</i>430〜800万円</span><span class="ajob__tags"><b>行政が相手</b></span><span class="ajob__go">求人を見る &rarr;</span></a></div><p class="ajobs__more"><a href="../?gov=1">求人をもっと見る &rarr;</a></p></aside>
 <figure class="article-visual article-visual--inline"><img src="images/photo-study-800.webp" srcset="images/photo-study-480.webp 480w, images/photo-study-800.webp 800w, images/photo-study-1200.webp 1200w" sizes="(max-width:760px) calc(100vw - 28px), 720px" width="1200" height="800" alt="開いた本とノートを並べた学習用の机" loading="lazy" decoding="async"><figcaption>写真：<a href="https://www.pexels.com/photo/notebook-and-books-on-wooden-desk-6550408/" target="_blank" rel="noopener noreferrer">Tima Miroshnichenko / Pexels</a>（<a href="https://www.pexels.com/license/" target="_blank" rel="noopener noreferrer">利用条件</a>）。記事で扱う自治体・企業・人物の実写ではありません。</figcaption></figure>
-<h2 id="s4">実行したログと結果を照合する</h2>
-<p>`buf.getvalue()`で、実際にメモリ内へ出たログを確認しました。対象ごとに一行、最後に集計一行です。次の表は確認した各行の内容を整理したもので、時刻や受付成功など、実行していない情報は付け足していません。</p>
+<h2 id="s4">途中で止まったときは、入力と処理済みの差を見る</h2>
+<p>想定していない種類のエラーが出ると、処理はそこで止まります。3件目のCを有効に変え、数量を空の値（None）にして実行すると、TypeErrorが発生しました。ValueErrorだけを受け止めていたため、繰り返しを抜けたのです。それでも `finally` の中の集計行は出ました。</p>
+<blockquote><p>INFO run=run-01 input=4 done=2 success=1 failed=1 excluded=0</p></blockquote>
+<p>inputが4でdoneが2なので、2件が未処理です。未処理には、止まる原因になった3件目と、順番が回らなかった4件目が含まれます。どちらもfailedには数えていません。</p>
 <div class="tw"><table>
-<thead><tr><th>行</th><th>レベル</th><th>run</th><th>item</th><th>status</th><th>reason</th></tr></thead><tbody>
-<tr><td>1</td><td>INFO</td><td>demo-01</td><td>A</td><td>success</td><td>calculated</td></tr>
-<tr><td>2</td><td>ERROR</td><td>demo-01</td><td>B</td><td>failed</td><td>ValueError</td></tr>
-<tr><td>3</td><td>INFO</td><td>demo-01</td><td>C</td><td>excluded</td><td>out_of_scope</td></tr>
-<tr><td>4</td><td>INFO</td><td>demo-01</td><td>D</td><td>success</td><td>calculated</td></tr>
+<thead><tr><th>集計行の状態</th><th>考えられる状況</th><th>確かめること</th></tr></thead><tbody>
+<tr><td>inputとdoneが同じ</td><td>全件に状態が付いた</td><td>failedの対象と理由</td></tr>
+<tr><td>doneがinputより少ない</td><td>途中で例外が出て止まった</td><td>最後に記録された対象の次の行</td></tr>
+<tr><td>集計行がない</td><td>強制終了や電源断、出力の失敗</td><td>出力先の末尾と実際の処理結果</td></tr>
+<tr><td>inputが想定より少ない</td><td>読み込んだ範囲が違う</td><td>元の一覧の件数と抽出の条件</td></tr>
 </tbody></table></div>
-<p>集計行はsuccessが二、failedが一、excludedが一、inputが四でした。結果辞書はAが十、Dが二十で、合計三十です。BとCの結果は入っていません。ログの件数と辞書の中身を別に確認しました。</p>
-<aside class="blk blk--insight"><p class="blk__lbl">エージェントベストの見解</p><p>自動処理の記録では、終了メッセージより、入力と状態の数が対応することが重要です。この教材は成功二、失敗一、対象外一で四件となり、結果の辞書は成功した二件だけです。本人が実行ID、対象ID、理由、結果を照合したなら、その確認工程を具体的に示す方法を勧めます。一方、対象外を成功へ含めたり、エラーの後に処理を続けた事実を失敗なしと説明したりしません。ログのレベルと業務状態も分け、何がどこまで完了したかを限定します。入力全文を残す必要性と情報の保護も確認します。成功した対象と結果の対応も、合計とは別に残します。</p></aside>
-<div class="adata"><p class="adata__h">求人データ：公務員の経験が活きる求人（サイト全体）</p><dl><div><dt>掲載中の求人</dt><dd>280件</dd></div><div><dt>募集している企業</dt><dd>94社</dd></div><div><dt>年収の中央値（下限〜上限）</dt><dd>500〜900万円</dd></div><div><dt>リモート可と読み取れる求人</dt><dd>48件</dd></div></dl><p class="adata__n">当サイトに掲載中の求人を自動で集計しています。求人は毎週入れ替わります。</p></div><aside class="ajobs" aria-label="公務員の経験が活きる求人"><p class="ajobs__h">公務員の経験が活きる求人</p><p class="ajobs__lead">行政・公共の仕事に近い求人から選んでいます。</p><div class="ajobs__list"><a class="ajob" href="../job/recD5vjZm5MCOaIFW/"><span class="ajob__co">オリジナル設計株式会社</span><span class="ajob__t">【東京】建築設備設計職（機械／電気）</span><span class="ajob__m">電気設備設計（建築・土木）<i aria-hidden="true">／</i>東京都<i aria-hidden="true">／</i>450〜1000万円</span><span class="ajob__go">求人を見る &rarr;</span></a><a class="ajob" href="../job/recp66bx57o9o8G4u/"><span class="ajob__co">株式会社WiseVine</span><span class="ajob__t">Sales Manager</span><span class="ajob__m">法人営業（営業）<i aria-hidden="true">／</i>800〜1200万円</span><span class="ajob__tags"><b>財政・会計が効く</b><b>リモート可</b></span><span class="ajob__go">求人を見る &rarr;</span></a><a class="ajob" href="../job/recUpSi59FwWaSBWT/"><span class="ajob__co">株式会社Highlanders</span><span class="ajob__t">Partnerships — Government &amp; Research（官公庁・研究機関との連携）</span><span class="ajob__m">新規事業企画・事業開発（事業企画）<i aria-hidden="true">／</i>埼玉県</span><span class="ajob__tags"><b>行政が相手</b></span><span class="ajob__go">求人を見る &rarr;</span></a><a class="ajob" href="../job/rec3Xo5iKQMSlshZm/"><span class="ajob__co">株式会社日立産業制御ソリューションズ</span><span class="ajob__t">官公庁向けのインフラエンジニア</span><span class="ajob__m">インフラエンジニア（エンジニア）<i aria-hidden="true">／</i>神奈川県<i aria-hidden="true">／</i>430〜800万円</span><span class="ajob__tags"><b>行政が相手</b></span><span class="ajob__go">求人を見る &rarr;</span></a></div><p class="ajobs__more"><a href="../?gov=1">求人をもっと見る &rarr;</a></p></aside>
-<h2 id="s5">件数の不一致と未記録を見落とさない</h2>
-<p>今回の四件はすべて状態が記録されています。しかし、処理の途中でプログラム自体が止まれば、最後の集計行が出ないこともあり得ます。集計行がないときに、残った成功行だけを足して全体が完了したと判断しません。</p>
+<p>4行目は、ログの中だけを見ても気づけません。元の一覧が120件なのにinput=100なら、表の範囲指定や絞り込みが残っている可能性があります。実行前に元の件数を控える手順を、ログの外に置きます。</p>
+<p>止まった処理を最初から流し直してよいかは、別の判断です。済んだ分を重ねない方法は<a href="skill3-script-errors.html">途中で止まった処理の再実行</a>で扱っています。</p>
+<h2 id="s5">実行の時刻とIDを付けて、ファイルに残す</h2>
+<p>画面に出すだけの記録は、窓を閉じると消えます。ファイルに残す場合、公式文書の例では `logging.basicConfig` に `filename` を指定します。`filemode`を指定しなければ、次の実行の記録は同じファイルの末尾に追記されます。`filemode='w'` にすると、前の実行の記録は失われます。</p>
+<p>時刻は、書式に `%(asctime)s` を入れると付きます。追記していくファイルでは、時刻に加えて実行IDがないと、午前の試行と午後の本番が混ざります。実行IDは、日付と回数のように重ならない決め方にします。</p>
 <div class="tw"><table>
-<thead><tr><th>確認点</th><th>この教材で確かめたこと</th><th>対象外の限界</th></tr></thead><tbody>
-<tr><td>入力件数</td><td>4件</td><td>外部ファイルを読み終えた実績ではない</td></tr>
-<tr><td>状態件数</td><td>2＋1＋1＝4</td><td>想定外停止の復旧は未実装</td></tr>
-<tr><td>成功結果</td><td>A10、D20</td><td>外部保存や送信の完了ではない</td></tr>
-<tr><td>ログ保存</td><td>StringIOで読めた</td><td>永続化や改変防止はない</td></tr>
-<tr><td>時刻</td><td>今回の形式には含めていない</td><td>処理時間や遅延は測定していない</td></tr>
+<thead><tr><th>決めること</th><th>記入例</th><th>決めていない場合に困ること</th></tr></thead><tbody>
+<tr><td>実行IDの作り方</td><td>実行日＋その日の連番</td><td>やり直した回の区別がつかない</td></tr>
+<tr><td>保存する場所</td><td>担当の係が読める共有の場所</td><td>担当者の端末にしか残らない</td></tr>
+<tr><td>保管する期間</td><td>文書の保存の決まりに合わせる</td><td>問い合わせの時点で消えている</td></tr>
+<tr><td>出力に失敗した場合</td><td>処理を止めて担当に知らせる</td><td>記録のないまま処理が進む</td></tr>
 </tbody></table></div>
-<p>対象IDが抜けている場合、単純に「対象外」と補いません。まだ読んでいない、記録で失敗した、抽出範囲が違うなどの可能性を分け、入力と処理の範囲を確認します。ログがないことを処理していない証明にするのも、処理済みの証明にするのも避けます。</p>
-<p>本人の分担を明確にして、<a href="../apply.html">経験の説明を相談する</a>ことができます。</p>
-<h2 id="s6">実務のログへ広げる前に確認する</h2>
-<p>実務で残す時刻は、処理した時刻、記録した時刻、外部から受け取った時刻などを分けます。実行IDの一意性、再実行との関係、同じ対象の履歴も仕様として確認します。今回の固定IDは一回の教材用で、複数の本番実行を識別する設計ではありません。</p>
-<p>ログの出力先、保管期間、見られる人、容量や失敗時の対応も別に必要です。INFOを出すコードがあっても、ロガーやハンドラーの設定で記録されない場合があります。実際の保存先で対象のログを確認し、コードの存在だけで監視ができたとはしません。</p>
-<p>対象に外部送信や更新があるなら、ログにsuccessと書いた時点が、何の完了かを定義します。依頼を送った、相手が受け付けた、処理結果を確認したという状態を分けます。この教材は計算結果を辞書へ入れるだけなので、送信や支払の完了を示しません。</p>
-<h2 id="s7">本人が確認した範囲を成果物へ残す</h2>
-<p>仕上げでは、AとDの成功二行と辞書二件が一致し、Bの失敗とCの対象外に理由があるかを確認します。最後の集計と入力四件も照合します。合計三十だけで終えると、どの対象を処理したか追えないためです。</p>
-<p>成果物は、状態の定義、四件の入力、処理コード、ログ、集計と辞書の照合、対象外です。学習の説明なら「独立教材をPythonで実行し、実行IDと対象IDを付け、成功・失敗・対象外の件数と結果を照合した。永続保存や本番監視はしていない」と書けます。本人の経歴ではありません。作例は本人の事実へ置き換え、未実施の工程と成果を削除してください。内部ログ、実データ、秘密、個人情報や認証情報を持ち出したり私用AIへ入力したりしません。</p>
-<aside class="blk blk--insight"><p class="blk__lbl">エージェントベストの見解</p><p>説明の材料にするときは、ログを出したことと、業務結果を保証できたことを分けるのが大切です。この教材はメモリ内の四件を照合しただけで、永続化や外部処理の完了は確認していません。本人が状態と結果、件数の関係を整理したなら、その検証工程を示す方法を勧めます。現職で処理報告や失敗対象の引継ぎを深める選択にも理があります。小さな記録を全監視、監査証跡、本番の成功率の実績へ広げず、項目設計、実装、確認の本人分担を区別しましょう。資格や作例で採用は保証されず、技術要件は別に確かめます。記録した状態と未確認の範囲も明示します。</p></aside>
-<p>本人の事実と学習を分けて、<a href="../apply.html">転職準備の相談をする</a>ことができます。</p>
-<h2 id="s8">まとめとよくある質問</h2>
-<p>実行IDと対象IDに状態と理由を付けます。成功、失敗、対象外を分け、件数と結果、保存先の限界を確認します。</p>
-<h3>終了ログがあれば全件成功ですか？</h3>
-<p>状態の定義と件数を確認します。処理が終わっても、失敗や対象外が含まれる場合があります。</p>
-<h3>対象外は失敗ですか？</h3>
-<p>今回の仕様では別です。入力条件と対象範囲を示し、意図した除外か未処理かを区別します。</p>
-<h3>loggingを使えば監査証跡ですか？</h3>
-<p>保存、権限、改変防止、対象の網羅は別に確認します。この教材はメモリ内の記録です。</p>
-<section class="sources"><h2>出典</h2><ol><li><a href="https://docs.python.org/ja/3.13/howto/logging.html" target="_blank" rel="noopener noreferrer">Python 3.13 Logging HOWTO</a></li></ol></section>
+<p>保存場所と期間は、個人の判断で決めず、所属の文書管理や情報システムの担当の決まりを確かめます。</p>
+<h2 id="s6">例外の全文には、入力の値が混ざる</h2>
+<p>`logger.exception()` は例外の処理の中で呼ぶと、ERRORの記録に例外の情報を添えます。原因を調べるには便利ですが、何が出るかを一度確かめてください。教材で試すと、出力の最後の行は次のとおりでした。</p>
+<blockquote><p>ValueError: invalid literal for int() with base 10: 'bad'</p></blockquote>
+<p>変換に失敗した値が、そのまま書かれています。数量の欄に氏名や口座番号を誤って入れていれば、それがログに残ります。例外の全文には、ファイルの置き場所を含む経路も出ます。</p>
+<div class="tw"><table>
+<thead><tr><th>残す内容</th><th>扱い</th></tr></thead><tbody>
+<tr><td>対象ID、状態、理由の区分</td><td>通常の記録に残す</td></tr>
+<tr><td>入力の値そのもの</td><td>残さず、対象IDから元の表を見る</td></tr>
+<tr><td>例外の全文</td><td>出力先と見られる人を決めた調査用に限る</td></tr>
+<tr><td>パスワードや認証の情報</td><td>記録しない</td></tr>
+</tbody></table></div>
+<p>対象IDに、住民の番号や氏名を使う必要があるかも考えます。処理用の連番を振り、元の表で対応させれば、ログだけが外に出ても人を特定しにくくなります。</p>
+<h2 id="s7">実行の後に、担当が読む報告へまとめる</h2>
+<p>ログの行をそのまま上司に渡しても、次の判断はできません。集計行と失敗の一覧から、短い報告を作ります。教材の4件なら、次の形になります。</p>
+<div class="tw"><table>
+<thead><tr><th>報告の項目</th><th>記入例</th><th>ログのどこから取るか</th></tr></thead><tbody>
+<tr><td>対象の実行</td><td>run-01</td><td>各行の実行ID</td></tr>
+<tr><td>入力と処理済み</td><td>4件中4件</td><td>集計行のinputとdone</td></tr>
+<tr><td>結果</td><td>成功2、失敗1、対象外1</td><td>集計行の3つの件数</td></tr>
+<tr><td>直す対象</td><td>B（数量を整数に直せない）</td><td>status=failedの行</td></tr>
+<tr><td>対象外の確認</td><td>C（無効の印）</td><td>status=excludedの行</td></tr>
+<tr><td>まだ確かめていないこと</td><td>外部の受付、保存の権限</td><td>ログにはないので別に書く</td></tr>
+</tbody></table></div>
+<p>最後の欄を空にしないことが大事です。「エラーは1件でした」とだけ伝えると、残りは相手に届いたと受け取られます。下書きを作っただけの処理なら「送信はしていません」と書きます。</p>
+<p>失敗した対象を直して流し直した場合は、1回目の報告を消さずに、2回目の実行IDで追記します。「run-01でBが失敗し、数量を訂正してrun-02で成功」と2行で残せば、後から問い合わせを受けた人が経緯をたどれます。訂正した値が正しいという根拠も、誰に確かめたかと一緒に控えてください。</p>
+<p>件数を集計するときに、空欄の扱いで数が合わないことがあります。データベースで状態を数える場合は、<a href="skill3-sql-null.html">NULLを含む集計の確かめ方</a>も読んでください。</p>
+<h2 id="s8">応募書類には、照合した事実を書く</h2>
+<p>民間の業務運用や情報システムの支援の仕事では、処理の結果を確かめて異常を知らせる作業があります。公務で件数の突合や不一致の報告をしてきた人は、その手順を具体的に書けます。</p>
+<div class="tw"><table>
+<thead><tr><th>直す前の例</th><th>直した後の例</th></tr></thead><tbody>
+<tr><td>業務を自動化した</td><td>通知の下書き作成をマクロにし、対象、除外、失敗の件数を毎回照合した</td></tr>
+<tr><td>ログ管理を担当</td><td>委託先の処理報告で件数の不一致を確認し、原因の調査を依頼した</td></tr>
+<tr><td>Pythonが使える</td><td>架空の4件で、状態と理由を残すログと集計行を作った（自主学習）</td></tr>
+</tbody></table></div>
+<p>2行目は、自分でログを実装した経験ではありません。分けて書くと、面接で「どこまで自分で作りましたか」と聞かれても答えがずれません。求人票に「運用監視」や「ジョブ管理」とあれば、求められるのが画面の確認なのか、仕組みの設計なのかを聞きます。<a href="../?gov=1">行政が相手の求人</a>を読むときも、担当する工程を確かめてください。</p>
+<aside class="blk blk--insight"><p class="blk__lbl">エージェントベストの見解</p><p>自主学習の成果を面接で話すなら、うまく動いた話より、件数が合わなくなる場面を1つ用意することをおすすめします。例外で止まった回の集計行を示し、「doneが2なので、残りの2件を確かめます」と説明できれば、確認の順番が伝わります。</p>
+<p>あわせて、扱っていない範囲も一言添えてください。定時の実行、監視の通知、改ざんを防ぐ保存は、この教材では試していません。</p></aside>
+<h2 id="s9">まとめ</h2>
+<ul>
+<li>対象ごとに実行ID、対象ID、状態、理由を残します</li>
+<li>レベルの既定はWARNINGで、INFOの記録は指定しないと出ません</li>
+<li>集計行は`finally`で出し、inputとdoneの差で未処理を見つけます</li>
+<li>例外の全文には入力の値が出るため、出力先を分けます</li>
+<li>ログは外部の相手の受付までは示しません</li>
+</ul>
+<h2 id="s10">よくある質問</h2>
+<h3>表計算のマクロでも、同じ考え方は使えますか</h3>
+<p>使えます。記録用のシートに、実行日時、対象の番号、状態、理由の列を作り、1対象を1行で追記します。最後に件数の行を足し、元の一覧の件数と並べてください。</p>
+<h3>失敗が1件でもあれば、全体を止めるべきですか</h3>
+<p>処理の性質で決めます。対象どうしが独立していれば、失敗を記録して続ける方法があります。前の結果を次が使う処理や、合計が合って初めて意味を持つ処理では、止めて直してから流し直すほうが安全です。</p>
+<h3>ログが残っていれば、監査の証拠になりますか</h3>
+<p>残っているだけでは言えません。誰が書き換えられるか、抜けがないか、いつまで保管するかを別に決める必要があります。監査で使う記録の条件は、所属の規程と担当に確かめてください。</p>
+<h3>対象の件数が多いと、1件ずつ記録するのは無理ではありませんか</h3>
+<p>失敗と対象外は1件ずつ残し、成功は件数とIDの一覧ファイルにまとめる方法があります。どの形でも、個々の対象がどの状態だったかを後から引ける状態にしておくのが目安です。</p>
+<section class="sources"><h2>出典</h2><ol><li><a href="https://docs.python.org/ja/3.13/howto/logging.html" target="_blank" rel="noopener noreferrer">Logging HOWTO｜Python 3.13 ドキュメント</a></li><li><a href="https://docs.python.org/ja/3.13/library/logging.html" target="_blank" rel="noopener noreferrer">logging --- Python 用ロギング機能｜Python 3.13 ドキュメント</a></li></ol></section>
 </article>
 <div class="author"><p class="author__lbl">監修</p>
 <p class="author__name"><a href="https://www.agent-best.net/profile" target="_blank" rel="noopener">松岡 良次</a></p>
 <p class="author__bio">株式会社エージェントベスト代表。大手人材会社およびスタートアップ人材企業にて、IT・スタートアップ・メガベンチャー企業の採用支援に従事。独立後はIT・スタートアップ・コンサル領域に特化し、20〜30代のキャリア支援を行う。（厚生労働大臣許可 13-ユ-316964）</p></div>
-<section class="related"><h2>関連する記事</h2><div class="cards"><a class="card" href="skill3-config-code.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-config-code.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">設定値を処理から分ける｜年度・パス・条件を安全に変更する</p></div></a><a class="card" href="skill3-script-errors.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-script-errors.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">処理が途中で止まったときの記録｜例外・再実行・二重処理の対策</p></div></a><a class="card" href="skill3-sql-null.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-sql-null.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">NULLを含む集計で結果が変わる｜件数・平均・条件式の確認</p></div></a><a class="card" href="skill3-sql-join-count.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-sql-join-count.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">結合したら件数が増えた｜SQLの一対多と集計重複を検証する</p></div></a><a class="card" href="skill3-function-tests.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-function-tests.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">自分で作った計算を確かめる｜入力と期待値から小さなテストを書く</p></div></a><a class="card" href="skill3-read-only-query.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-read-only-query.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">元データを書き換えずに集計を試す｜読取専用環境の学習手順</p></div></a></div><p class="related__more"><a href="./#cat-skill">資格・スキルの記事をもっと見る &rarr;</a></p></section>
+<section class="related"><h2>関連する記事</h2><div class="cards"><a class="card" href="skill3-config-code.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-config-code.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">設定値を処理から分ける｜年度・パス・条件を安全に変更する</p></div></a><a class="card" href="skill3-script-errors.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-script-errors.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">処理が途中で止まったときの記録｜例外・再実行・二重処理の対策</p></div></a><a class="card" href="skill3-sql-null.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-sql-null.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">NULLを含む集計で結果が変わる｜件数・平均・条件式の確認</p></div></a><a class="card" href="skill3-sql-join-count.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-sql-join-count.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">結合したら件数が増えた｜SQLの一対多と集計重複を検証する</p></div></a><a class="card" href="skill3-function-tests.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-function-tests.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">自分で作った計算を確かめる｜入力と期待値から小さなテストを書く</p></div></a><a class="card" href="skill3-read-only-query.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-read-only-query.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">元データを書き換えずに集計を試す｜読取専用環境の学習手順</p></div></a></div><p class="related__more"><a href="./#cat-skill">資格・スキルの記事をもっと見る &rarr;</a></p></section>
 <section class="cta"><h2>「自分の経験に、どこで値段が付くのか」から相談できます</h2>
 <p>在職中でも、情報収集だけでも構いません。応募する求人が決まっていない段階のほうが、むしろ整理する意味があります。ご利用はすべて無料です。</p>
 <div class="cta__btns"><a class="cta__pri" href="../apply.html">無料で相談する</a>
@@ -310,7 +349,7 @@ blockquote p:last-child{margin-bottom:0}
 <a class="cta__sec" href="https://line.me/R/ti/p/@697nxhbt" target="_blank" rel="noopener noreferrer" data-line-cta="media-cta">LINEで相談する</a></div></section>
 </div>
 <aside class="side" aria-label="サイドバー">
-<section class="side__box"><h2 class="side__h">資格・スキルの記事</h2><div class="side__mini"><a class="mini" href="skill3-git-review.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-git-review.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">変更をまとめて説明する｜差分とレビュー依頼を作る練習</p></div></a><a class="mini" href="skill3-html-structure.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-html-structure.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">見出しを太字で代用しない｜HTMLの構造を作って確かめる</p></div></a><a class="mini" href="skill3-repro-environment.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-repro-environment.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">同じ手順でも動かない理由を減らす｜実行環境と依存関係の記録</p></div></a><a class="mini" href="skill3-inspection-photo.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-inspection-photo.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">点検写真を後で探せるようにする｜場所・対象・撮影条件の記録</p></div></a><a class="mini" href="skill3-maintenance-priority.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-maintenance-priority.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">設備の修繕候補を並べる｜劣化・影響・緊急度の整理</p></div></a></div><p class="related__more"><a href="./#cat-skill">もっと見る &rarr;</a></p></section>
+<section class="side__box"><h2 class="side__h">資格・スキルの記事</h2><div class="side__mini"><a class="mini" href="skill3-git-review.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-git-review.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">変更をまとめて説明する｜差分とレビュー依頼を作る練習</p></div></a><a class="mini" href="skill3-html-structure.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-html-structure.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">見出しを太字で代用しない｜HTMLの構造を作って確かめる</p></div></a><a class="mini" href="skill3-repro-environment.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-repro-environment.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">同じ手順でも動かない理由を減らす｜実行環境と依存関係の記録</p></div></a><a class="mini" href="skill3-inspection-photo.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-inspection-photo.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">点検写真を後で探せるようにする｜場所・対象・撮影条件の記録</p></div></a><a class="mini" href="skill3-maintenance-priority.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-maintenance-priority.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">設備の修繕候補を並べる｜劣化・影響・緊急度の整理</p></div></a></div><p class="related__more"><a href="./#cat-skill">もっと見る &rarr;</a></p></section>
 <section class="side__box"><h2 class="side__h">カテゴリ</h2><ul class="side__cats"><li><a href="./#cat-city">自治体別</a><span>350本</span></li><li><a href="./#cat-dept">部署別</a><span>351本</span></li><li><a href="./#cat-senkou">選考対策</a><span>496本</span></li><li><a href="./#cat-industry">業界研究</a><span>381本</span></li><li><a href="./#cat-seido">制度とお金</a><span>632本</span></li><li><a href="./#cat-skill">資格・スキル</a><span>300本</span></li></ul></section>
 <div class="side__sticky"><section class="side__box side__cta"><h2 class="side__h">転職の相談</h2><p>在職中でも、情報収集だけでも構いません。ご利用はすべて無料です。</p><a class="cta__pri" href="../apply.html">無料で相談する</a><a class="cta__sec" href="../">求人を見る</a><a class="cta__sec" href="https://line.me/R/ti/p/@697nxhbt" target="_blank" rel="noopener noreferrer" data-line-cta="media-side">LINEで相談する</a></section></div>
 </aside>

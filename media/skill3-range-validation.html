@@ -9,11 +9,11 @@
 <link rel="icon" type="image/png" href="../assets/icon-192.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="canonical" href="https://zaiseikatenshoku.com/media/skill3-range-validation.html">
-<meta name="description" content="範囲外の値を一律に消さず、必須・型・整数・下限・警告条件を分けて検証します。架空の入力と記入済み判定表から、処理保留と人の例外承認を区別する方法を解説します。">
+<meta name="description" content="自治体の申請や集計で範囲外の値が出たら、形式の誤りと確認が要る警告を分けます。規則表と八件の判定例、Excelの入力規則の限界、例外を認めた記録の残し方を整理します。">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="エージェントベストジョブ財政課転職">
 <meta property="og:title" content="範囲外の値を見つける｜入力規則と例外承認の分け方">
-<meta property="og:description" content="範囲外の値を一律に消さず、必須・型・整数・下限・警告条件を分けて検証します。架空の入力と記入済み判定表から、処理保留と人の例外承認を区別する方法を解説します。">
+<meta property="og:description" content="自治体の申請や集計で範囲外の値が出たら、形式の誤りと確認が要る警告を分けます。規則表と八件の判定例、Excelの入力規則の限界、例外を認めた記録の残し方を整理します。">
 <meta property="og:url" content="https://zaiseikatenshoku.com/media/skill3-range-validation.html">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:image" content="https://zaiseikatenshoku.com/media/cover/skill3-range-validation.webp">
@@ -186,7 +186,7 @@ blockquote p:last-child{margin-bottom:0}
 .th.th--cover{padding:0;aspect-ratio:1200/630;background:var(--surface-2)}.th.th--cover::after{display:none}
 .post__cover{display:block;width:100%;height:auto;aspect-ratio:1200/630;border-radius:12px;margin:24px 0 30px;background:var(--surface-2)}
 @media(max-width:640px){.topbar__inner{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px}.brand{min-width:0}.brand__mark{flex-shrink:0}.brand__name,.brand__sub{white-space:nowrap}.btn-head{grid-column:2;grid-row:1;font-size:12px;padding:8px 12px}.gnav{grid-column:1/-1;grid-row:2;margin:0;gap:5px 14px}.gnav a{font-size:12px}}.adata{margin:36px 0 0;padding:16px 20px 12px;background:var(--surface);border:1px solid var(--line);border-radius:12px}.adata__h{margin:0 0 10px;font-size:15px;font-weight:700;line-height:1.5}.adata dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0}.adata dl>div{background:var(--surface-2);border-radius:8px;padding:8px 12px}.adata dt{font-size:11.5px;color:var(--ink-3);line-height:1.5}.adata dd{margin:2px 0 0;font-size:16px;font-weight:800}.adata__n{margin:8px 0 0;font-size:11.5px;color:var(--ink-3)}.adata+.ajobs{margin-top:14px}.ajobs{margin:36px 0;padding:20px 20px 14px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px}.ajobs__h{margin:0;font-size:17px;font-weight:700;color:var(--ink);line-height:1.5}.ajobs__lead{margin:4px 0 14px;font-size:13px;color:var(--ink-3);line-height:1.7}.ajobs__list{display:grid;gap:10px}.ajob{display:block;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);transition:border-color .15s}.ajob:hover,.ajob:focus-visible{border-color:var(--accent)}.ajob>span{display:block}.ajob__co{font-size:12px;color:var(--ink-3);line-height:1.5}.ajob__t{font-size:15px;font-weight:700;line-height:1.55;margin:2px 0 4px}.ajob__m{font-size:12.5px;color:var(--ink-2);line-height:1.6}.ajob__m i{font-style:normal;margin:0 4px;opacity:.5}.ajob__tags{margin-top:6px}.ajob__tags b{display:inline-block;font-weight:600;font-size:11px;padding:1px 8px;margin:0 6px 4px 0;border-radius:99px;background:var(--accent-soft);color:var(--accent-ink)}.ajob__go{margin-top:4px;font-size:12.5px;font-weight:700;color:var(--accent-ink)}.ajobs__more{margin:12px 0 0;text-align:right;font-size:13px}.ajobs__more a{font-weight:700}</style>
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"範囲外の値を見つける｜入力規則と例外承認の分け方","description":"範囲外の値を一律に消さず、必須・型・整数・下限・警告条件を分けて検証します。架空の入力と記入済み判定表から、処理保留と人の例外承認を区別する方法を解説します。","mainEntityOfPage":"https://zaiseikatenshoku.com/media/skill3-range-validation.html","image":["https://zaiseikatenshoku.com/media/cover/skill3-range-validation.webp"],"author":{"@type":"Organization","name":"株式会社エージェントベスト"},"publisher":{"@type":"Organization","name":"エージェントベストジョブ財政課転職"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"財政課の転職求人","item":"https://zaiseikatenshoku.com/"},{"@type":"ListItem","position":2,"name":"記事","item":"https://zaiseikatenshoku.com/media/"},{"@type":"ListItem","position":3,"name":"範囲外の値を見つける｜入力規則と例外承認の分け方","item":"https://zaiseikatenshoku.com/media/skill3-range-validation.html"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"範囲外の値は自動で上限へ直してよいですか","acceptedAnswer":{"@type":"Answer","text":"原値を変える根拠が必要です。入力ミスか正しい例外かを確認し、修正や採否は権限に従います。警告を消すためだけに書き換えません。"}},{"@type":"Question","name":"数値の型なら妥当なデータですか","acceptedAnswer":{"@type":"Answer","text":"型の確認だけでは、必須、整数、範囲などの業務規則まで判断できません。何を検査したかを区別し、未検査の条件を残します。"}},{"@type":"Question","name":"検査表を作った経験を開発経験として書けますか","acceptedAnswer":{"@type":"Answer","text":"本人が作った規則案や点検表として説明します。入力画面や承認機能を実装していないなら加えず、自主学習で動かした処理とも分けて整理してください。"}}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"範囲外の値を見つける｜入力規則と例外承認の分け方","description":"自治体の申請や集計で範囲外の値が出たら、形式の誤りと確認が要る警告を分けます。規則表と八件の判定例、Excelの入力規則の限界、例外を認めた記録の残し方を整理します。","mainEntityOfPage":"https://zaiseikatenshoku.com/media/skill3-range-validation.html","image":["https://zaiseikatenshoku.com/media/cover/skill3-range-validation.webp"],"author":{"@type":"Organization","name":"株式会社エージェントベスト"},"publisher":{"@type":"Organization","name":"エージェントベストジョブ財政課転職"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"財政課の転職求人","item":"https://zaiseikatenshoku.com/"},{"@type":"ListItem","position":2,"name":"記事","item":"https://zaiseikatenshoku.com/media/"},{"@type":"ListItem","position":3,"name":"範囲外の値を見つける｜入力規則と例外承認の分け方","item":"https://zaiseikatenshoku.com/media/skill3-range-validation.html"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"全角の数字が混じった金額欄は、範囲外として扱いますか","acceptedAnswer":{"@type":"Answer","text":"値の大小の問題ではなく、型の問題です。半角に直せば読める場合でも、元の表記を残してから直し、直した規則を記録してください。表記をそろえる手順は表記ゆれ修正の記事で扱っています。"}},{"@type":"Question","name":"通常の幅は、過去の実績の何倍にすればよいですか","acceptedAnswer":{"@type":"Answer","text":"決まった倍率はありません。過去の分布を確認し、担当の上司と合意して決めます。目安にすぎないことを規則表に書き、要綱の上限と区別してください。制度の改正や対象拡大があった年は、過去の幅をそのまま使わないようにします。"}},{"@type":"Question","name":"差し戻すと期限に間に合わないときは、点検者が直してよいですか","acceptedAnswer":{"@type":"Answer","text":"補正の扱いは、要綱と所属の運用で決まります。申請者の意思が必要な値を、担当者が推測で直すのは避けてください。直せる軽微な誤りの範囲が定められているなら、その根拠と直した内容を記録します。"}},{"@type":"Question","name":"点検表を作っただけで、品質管理の経験と書けますか","acceptedAnswer":{"@type":"Answer","text":"作った範囲をそのまま書けば使えます。規則の案を作ったのか、運用して照会までしたのか、システムに組み込んだのは誰かを分けてください。組み込みを委託先が担当したなら、要件を伝えた経験として書きます。"}}]}]</script>
 </head>
 <body>
 <header class="topbar"><div class="topbar__inner">
@@ -207,85 +207,141 @@ blockquote p:last-child{margin-bottom:0}
 <article class="post">
 <div class="post__tags"><p class="post__eyebrow">資格・スキル / データ品質</p><span class="post__date">2026年12月時点の情報</span></div>
 <h1>範囲外の値を見つける｜入力規則と例外承認の分け方</h1>
-<p class="post__meta">2026-12時点の公開情報にもとづきます。制度や募集要項は変わることがあるため、手続きの前に各機関の公式情報をご確認ください。</p>
+<p class="post__meta">2026年12月時点の公開情報にもとづきます。制度や募集要項は変わることがあるため、手続きの前に各機関の公式情報をご確認ください。</p>
 <img class="post__cover" src="cover/skill3-range-validation.webp" alt="" width="1200" height="630" decoding="async" fetchpriority="high">
-<p>数量が通常の範囲を超えているとき、入力ミスなのか、正しい例外なのかは数字だけでは決まりません。一方、必須の値がない、文字が混ざる、整数であるはずの列に小数が入る場合は、それぞれ別の確認が必要です。範囲外という一つの印でまとめず、どの規則に触れたかを残します。</p>
-<p>公務で申請や報告の入力値を点検した経験は、民間のデータ受入や業務システムの品質確認へ分けて説明できます。この記事は業務改善全般ではなく、入力規則、確認の警告、例外を認める権限を別々に設計する練習です。</p>
-<p>本記事は2026年12月時点の公開情報にもとづきます。確認日は2026年12月5日です。以下の数量、ID、閾値、判定はすべて独立した架空の学習例です。実在の制度の申請要件や、企業の正式な承認基準ではありません。</p>
-<nav class="toc" aria-label="目次"><details open><summary>この記事の内容</summary><ol><li><a href="#s1">通常範囲を超えた値と、形式が違う値を分ける</a></li><li><a href="#s2">検証規則と処理方針を記入する</a></li><li><a href="#s3">八行の架空入力で結果を確認する</a></li><li><a href="#s4">条件の順番と、最後に残る行を確かめる</a></li><li><a href="#s5">入力時の防止と、受入後の点検を区別する</a></li><li><a href="#s6">例外の確認と承認を別欄へ残す</a></li><li><a href="#s7">件数は判定の段階ごとに検算する</a></li><li><a href="#s8">ツールの有効表示と業務上の妥当性は違う</a></li><li><a href="#s9">内部データを使わず、規則の検証を練習する</a></li><li><a href="#s10">まとめとよくある質問</a></li></ol></details></nav>
-<h2 id="s1">通常範囲を超えた値と、形式が違う値を分ける</h2>
-<p>まず、その列で何を許すかを定義します。数値か文字か、整数か小数か、未設定が許されるか、負数を使うかを確認します。値が大きいという警告と、データ型が合わず計算できない状態は同じではありません。</p>
-<p>今回の架空例は、備品補充の「希望数量」です。入力は必須で、ゼロ以上の整数という規則にします。通常の確認範囲は0から100までとし、100を超えた整数は自動採用せず、管理担当へ確認する設計です。</p>
-<p>100という値は、この例だけの任意の学習用閾値です。一般的な業界基準や法令の上限ではありません。また、100を超えた申請が自動的に承認される設定でもありません。形式の規則と、通常範囲の警告を分けて点検するために置いています。</p>
-<h2 id="s2">検証規則と処理方針を記入する</h2>
+<p>自治体の申請書や集計表で範囲外の値を見つけたら、すぐに直したり消したりせず、まず「形式の誤り」と「確認が要る値」に分けます。文字が混ざる、必須欄が空いているといった形式の誤りは差し戻しの対象です。上限を超えた整数のように、正しい可能性が残る値は、原値を保ったまま権限のある人の判断に回します。ここでは地方公務員が担当する入力点検を例にし、国の機関でも考え方は使えます。</p>
+<nav class="toc" aria-label="目次"><details open><summary>この記事の内容</summary><ol><li><a href="#s1">形式の誤りと、確認が要る値を分ける</a></li><li><a href="#s2">条件と扱いを1枚の規則表にする</a></li><li><a href="#s3">8件の試し入力で、規則の抜けを探す</a></li><li><a href="#s4">保留がある表は、合計を2つに分けて出す</a></li><li><a href="#s5">Excelの入力規則で止められる範囲</a></li><li><a href="#s6">上限を超えた値を認めたときの記録</a></li><li><a href="#s7">民間の求人票では、どの業務に近いか</a></li><li><a href="#s8">まとめ</a></li><li><a href="#s9">よくある質問</a></li></ol></details></nav>
+<h2 id="s1">形式の誤りと、確認が要る値を分ける</h2>
+<p>デジタル庁のデータ品質管理ガイドブックは、品質の評価項目に正確性や完全性を挙げています。日付や数字を書く欄に「不明」と入っている例、必須項目に空欄がある例が、問題となる例として示されています。これらは、値の大小を比べる前に見つける誤りです。</p>
+<p>点検の種類を先に決めると、差し戻す理由を相手に説明しやすくなります。</p>
 <div class="tw"><table>
-<thead><tr><th>規則ID</th><th>調べる条件</th><th>この例での判定</th><th>次の扱い</th></tr></thead><tbody>
-<tr><td>V0</td><td>必須値がない</td><td>必須未入力</td><td>取込を保留し入力元へ確認</td></tr>
-<tr><td>V1</td><td>数値として扱えない</td><td>型の不一致</td><td>原値を残して確認</td></tr>
-<tr><td>V2</td><td>整数ではない</td><td>単位と値の不一致</td><td>勝手に丸めず確認</td></tr>
-<tr><td>V3</td><td>数量が負数</td><td>下限外</td><td>原資料と規則を確認</td></tr>
-<tr><td>V4</td><td>数量が100を超える整数</td><td>通常範囲外の警告</td><td>管理担当の判断待ち</td></tr>
-<tr><td>V5</td><td>上記に当たらず0以上100以下</td><td>規則上の範囲内</td><td>この検査は通過</td></tr>
+<thead><tr><th>点検の種類</th><th>調べること</th><th>例</th><th>扱い</th></tr></thead><tbody>
+<tr><td>必須</td><td>値が入っているか</td><td>申請数量が空欄</td><td>入力元へ返す</td></tr>
+<tr><td>型</td><td>数値や日付として読めるか</td><td>数量欄の「多数」</td><td>原値を残して照会</td></tr>
+<tr><td>刻み</td><td>整数など決めた単位か</td><td>1.5台</td><td>丸めずに照会</td></tr>
+<tr><td>下限・上限</td><td>あり得ない値か</td><td>－1台</td><td>原資料と照合</td></tr>
+<tr><td>通常の幅</td><td>いつもと大きく違うか</td><td>101台</td><td>担当の上司へ確認</td></tr>
+<tr><td>項目間</td><td>他の欄とつじつまが合うか</td><td>申請額が経費を超える</td><td>両方の欄を照会</td></tr>
 </tbody></table></div>
-<p>この検査を通ったことと、業務上の承認が済んだことも別です。範囲内の数量50でも、対象品目や依頼元の権限など、ほかの条件はこの例では検査していません。判定欄を「全面的に正しい」という意味にしないようにします。</p>
-<p>取込保留は、データ処理を止めて確認する状態です。利用者の権利や実際の制度上の申請を拒否する判断を代行する意味ではありません。業務手続の採否は正式な規程と権限に従います。</p>
-<h2 id="s3">八行の架空入力で結果を確認する</h2>
+<p>下の3行は混同しやすい区分です。負の台数は数の性質から成り立ちません。101台は多いだけで、災害対応などの事情で正しいことがあり得ます。項目間の点検は、1つの欄だけを見ても見つかりません。</p>
+<h2 id="s2">条件と扱いを1枚の規則表にする</h2>
+<p>次は、補助金の交付申請を受ける場面を想定した、説明のための例です。補助率は2分の1、1件の上限は20万円、千円未満は切り捨てるという架空の要綱を置きます。実際の上限や端数の扱いは、所管する要綱と交付決定の運用に従います。</p>
 <div class="tw"><table>
-<thead><tr><th>元行ID</th><th>数量の原値</th><th>当たる規則</th><th>記入済みの判定</th><th>確認する内容</th></tr></thead><tbody>
-<tr><td>Q01</td><td>0</td><td>V5</td><td>検査通過</td><td>ゼロを認める仕様と一致</td></tr>
-<tr><td>Q02</td><td>100</td><td>V5</td><td>検査通過</td><td>上端の100を含む</td></tr>
-<tr><td>Q03</td><td>-1</td><td>V3</td><td>取込保留</td><td>負数の理由と原資料</td></tr>
-<tr><td>Q04</td><td>101</td><td>V4</td><td>判断待ち</td><td>臨時数量か誤入力か</td></tr>
-<tr><td>Q05</td><td>未設定</td><td>V0</td><td>取込保留</td><td>必須入力の再確認</td></tr>
-<tr><td>Q06</td><td>多</td><td>V1</td><td>取込保留</td><td>数値としての回答を確認</td></tr>
-<tr><td>Q07</td><td>1.5</td><td>V2</td><td>取込保留</td><td>単位と数量の確認</td></tr>
-<tr><td>Q08</td><td>50</td><td>V5</td><td>検査通過</td><td>通常範囲内</td></tr>
+<thead><tr><th>規則ID</th><th>条件</th><th>判定名</th><th>次の動き</th></tr></thead><tbody>
+<tr><td>R1</td><td>経費か申請額が空欄</td><td>未入力</td><td>申請者へ補正を依頼</td></tr>
+<tr><td>R2</td><td>金額として読めない</td><td>型の不一致</td><td>原本の記載を確認</td></tr>
+<tr><td>R3</td><td>経費または申請額が0未満</td><td>下限外</td><td>原本と入力を照合</td></tr>
+<tr><td>R4</td><td>申請額が、経費の2分の1（千円未満切捨て）を超える</td><td>項目間の不一致</td><td>計算の根拠を照会</td></tr>
+<tr><td>R5</td><td>申請額が20万円を超える</td><td>上限超過</td><td>要綱の例外の有無を確認</td></tr>
+<tr><td>R6</td><td>経費が100万円を超える</td><td>通常の幅を超える警告</td><td>見積書を確認し、上司へ共有</td></tr>
 </tbody></table></div>
-<p>この表は、架空規則に照らして手作業で作った期待値です。特定の製品へ取り込んで試験を実施した記録ではありません。自分で操作する場合は、実際の出力、環境、合否を追加して照合します。</p>
-<p>Q04の101を100へ直せば、警告は消えるかもしれません。しかし原値を変える根拠は得られていません。Q07を四捨五入して整数へ変えることも同じです。確認のための検査と、元の値の訂正を分けてください。</p>
-<p><a href="../apply.html">担当した点検と判断範囲を整理する</a>ときは、規則案の作成、検査の実行、照会、承認を別に示せます。ご利用は無料です（紹介手数料は採用企業の負担）。</p>
+<p>R6の100万円は、点検の注意を向けるための線で、不支給の基準ではありません。要綱にある上限（R5）と、点検者が置いた目安（R6）を同じ欄に書くと、目安が審査基準のように扱われるおそれがあります。規則表には、根拠が要綱なのか、内部の点検の目安なのかも書き添えます。</p>
+<p>判定の順番にも意味があります。空欄を0に置き換えてから比べると、未入力の申請が「下限内」として通ります。R1、R2を先に置き、数値として読める行だけをR3以降にかけます。</p>
+<h2 id="s3">8件の試し入力で、規則の抜けを探す</h2>
+<p>規則を書いたら、境目の値を入れて期待どおりに分かれるかを確かめます。下の表は上の架空要綱から手で求めた期待値です。</p>
+<div class="tw"><table>
+<thead><tr><th>番号</th><th>経費</th><th>申請額</th><th>当たる規則</th><th>期待する判定</th></tr></thead><tbody>
+<tr><td>1</td><td>300,000円</td><td>150,000円</td><td>なし</td><td>通過</td></tr>
+<tr><td>2</td><td>400,000円</td><td>200,000円</td><td>なし</td><td>通過（上限ちょうど）</td></tr>
+<tr><td>3</td><td>401,000円</td><td>200,500円</td><td>R4、R5</td><td>照会</td></tr>
+<tr><td>4</td><td>250,500円</td><td>126,000円</td><td>R4</td><td>照会</td></tr>
+<tr><td>5</td><td>1,200,000円</td><td>200,000円</td><td>R6</td><td>通過、警告付き</td></tr>
+<tr><td>6</td><td>空欄</td><td>100,000円</td><td>R1</td><td>補正依頼</td></tr>
+<tr><td>7</td><td>未定</td><td>50,000円</td><td>R2</td><td>確認</td></tr>
+<tr><td>8</td><td>－80,000円</td><td>40,000円</td><td>R3、R4</td><td>確認</td></tr>
+</tbody></table></div>
+<p>4番は、経費の2分の1が125,250円で、千円未満を切り捨てた125,000円が限度です。126,000円は超えています。8番のように複数の規則に当たる行は、最初の1つだけでなく全部の番号を記録すると、直したあとに別の誤りが出る往復を減らせます。</p>
+<p>件数は、通過2件、警告付き通過1件、照会・確認・補正が5件で、合計8件です。どの区分にも入らない行が残ったら、規則に抜けがあります。</p>
+<p><a href="skill3-reconcile-totals.html">明細と合計の差を追う手順</a>と組み合わせると、行ごとの点検と合計の点検を分けて記録できます。</p>
+<aside class="blk blk--insight"><p class="blk__lbl">エージェントベストの見解</p><p>点検の結果を「エラー何件」だけで残すのはおすすめしません。規則の番号ごとの件数にすると、様式の書き方が分かりにくいのか、要綱の計算が伝わっていないのかを切り分けられます。</p>
+<p>R4の照会が何件も重なる場合は、申請様式に「経費の2分の1」を書く欄を足す提案につなげられます。提案までした人は、点検の仕事を入口の改善まで広げた経験として話せます。提案が採用されていない段階なら、案を出したところまでを書いてください。</p></aside>
+<h3>照会の文面は、規則の番号と原値を並べる</h3>
+<p>差し戻しや照会の連絡は、「入力に誤りがあります」だけだと、相手がどこを直すのか分かりません。当たった規則、書かれていた値、確かめたいことの3点をそろえます。4番の申請なら、次のような文面です。</p>
+<blockquote><p>受付番号4の交付申請額126,000円について確認します。対象経費250,500円の2分の1（千円未満切捨て）は125,000円です。申請額の計算の根拠を、○月○日までにご回答ください。</p></blockquote>
+<p>回答が来たら、訂正された値を別の欄に入れ、回答を受けた日と相手を書きます。電話で聞いた内容は、聞き取りの記録であることが分かるようにします。期限を過ぎても回答がない行は、0円にも上限額にも置き換えず、未回答の状態で残してください。</p>
 <figure class="article-visual article-visual--inline"><img src="images/photo-technology-800.webp" srcset="images/photo-technology-480.webp 480w, images/photo-technology-800.webp 800w, images/photo-technology-1200.webp 1200w" sizes="(max-width:760px) calc(100vw - 28px), 720px" width="1200" height="800" alt="コードを表示したノートパソコンと作業机" loading="lazy" decoding="async"><figcaption>写真：<a href="https://www.pexels.com/photo/modern-workspace-with-laptop-and-code-display-34804003/" target="_blank" rel="noopener noreferrer">Daniil Komov / Pexels</a>（<a href="https://www.pexels.com/license/" target="_blank" rel="noopener noreferrer">利用条件</a>）。記事で扱う自治体・企業・人物の実写ではありません。</figcaption></figure>
-<h2 id="s4">条件の順番と、最後に残る行を確かめる</h2>
-<p>Microsoftの条件付き列の資料は、複数の条件句を上から順に試す仕組みを説明しています。値がない行に対して先に大小比較をするなど、条件の順番が合わないと、意図した分類にならない場合があります。必須、型、整数、範囲をどう判定するかを決めます。</p>
-<p>この例のQ06は「多」という文字です。100より大きいかを先に調べるのではなく、数値として扱える値かを確認する設計にします。Q05の未設定をゼロへ置き換えてから検査すれば、必須未入力が通過してしまう可能性があります。</p>
-<p>また、上限側の警告を「100以上」とすると、境界の100まで判断待ちになります。仕様は100を含むので、Q02とQ04を分けられるかを検査します。最後の条件に該当しない行を無条件に通過とせず、未分類が残らないかを確かめます。</p>
-<h2 id="s5">入力時の防止と、受入後の点検を区別する</h2>
-<p>入力画面で範囲を制限する方法と、受け取ったデータへ検査列を追加する方法は異なります。別経路のCSVや連携データが入力画面を通らないなら、画面の規則だけではすべての受入を確認できません。</p>
-<p>MicrosoftのTable.SelectRowsは、条件に合う行を取り出す関数として説明されています。検査で該当した行を別の確認一覧へ出す設計に使えますが、それだけで入力を防ぐ機能や例外の承認機能を実装したことにはなりません。</p>
-<p>学習でも、判定列を作った、保留行を抽出した、入力制約を設定した、承認経路を設計したという工程を分けます。どこまで実際に操作し、何がまだ仕様案なのかを記録すると、経験を過大に広げずに説明できます。</p>
-<aside class="blk blk--insight"><p class="blk__lbl">エージェントベストの見解</p><p>範囲外を見つけた経験は、エラー件数だけでなく、何を形式の問題とし、何を人の判断へ回したかから説明する方法を勧めます。本人が入力元へ確認したなら、その工程を示し、例外を認めた管理者の判断を自分の権限へ広げなくてよい方法です。民間の受入検査や業務システムの品質確認と接点があっても、入力画面や承認機能の開発まで担当したとは補いません。自主学習では、規則、期待値、保留一覧を成果物として置けます。実機で検査した範囲と、設計だけの範囲を分ければ、経験とこれから学ぶ工程が見えます。資格や肩書だけで実務を補う必要もありません。</p></aside>
-<div class="adata"><p class="adata__h">求人データ：公務員の経験が活きる求人（サイト全体）</p><dl><div><dt>掲載中の求人</dt><dd>280件</dd></div><div><dt>募集している企業</dt><dd>94社</dd></div><div><dt>年収の中央値（下限〜上限）</dt><dd>500〜900万円</dd></div><div><dt>リモート可と読み取れる求人</dt><dd>48件</dd></div></dl><p class="adata__n">当サイトに掲載中の求人を自動で集計しています。求人は毎週入れ替わります。</p></div><aside class="ajobs" aria-label="公務員の経験が活きる求人"><p class="ajobs__h">公務員の経験が活きる求人</p><p class="ajobs__lead">行政・公共の仕事に近い求人から選んでいます。</p><div class="ajobs__list"><a class="ajob" href="../job/rec72GrnIRi6jZn3l/"><span class="ajob__co">株式会社INDUSTRIAL-X</span><span class="ajob__t">【事業開発リーダー】宇宙事業への挑戦も加速！企業変革を担う次世代のビジネスコンサルタント　◆リモートあり／転勤なし</span><span class="ajob__m">戦略コンサルタント（コンサルタント）<i aria-hidden="true">／</i>東京都<i aria-hidden="true">／</i>480〜700万円</span><span class="ajob__go">求人を見る &rarr;</span></a><a class="ajob" href="../job/recVCYJYbSOCnpqGo/"><span class="ajob__co">日本エンジニアリング株式会社</span><span class="ajob__t">【神奈川】農業土木設計（農業土木部門の技術管理者として登録し、部門の拡大を目指していただける方を募集）　※転勤なし</span><span class="ajob__m">土木設計（建築・土木）<i aria-hidden="true">／</i>神奈川県<i aria-hidden="true">／</i>700〜1500万円</span><span class="ajob__go">求人を見る &rarr;</span></a><a class="ajob" href="../job/recEfQDuclz7oOeNJ/"><span class="ajob__co">ティー・アンド・ティー株式会社</span><span class="ajob__t">【東京／未経験歓迎】プラント電気設備設計（公共インフラ設備）◆官公庁案件9割以上◆年休125日</span><span class="ajob__m">建築設計（建築・土木）<i aria-hidden="true">／</i>東京都<i aria-hidden="true">／</i>400〜670万円</span><span class="ajob__tags"><b>行政が相手</b></span><span class="ajob__go">求人を見る &rarr;</span></a><a class="ajob" href="../job/recQ64815b0cec0Cc/"><span class="ajob__co">株式会社Solafune</span><span class="ajob__t">ソフトウェアエンジニア｜公共プロジェクト</span><span class="ajob__m">バックエンドエンジニア（エンジニア）<i aria-hidden="true">／</i>東京都<i aria-hidden="true">／</i>600〜900万円</span><span class="ajob__tags"><b>行政が相手</b></span><span class="ajob__go">求人を見る &rarr;</span></a></div><p class="ajobs__more"><a href="../?gov=1">求人をもっと見る &rarr;</a></p></aside>
-<h2 id="s6">例外の確認と承認を別欄へ残す</h2>
-<p>Q04について、入力元から「101が正しい数量」と回答が来たとしても、業務上認められるかは別です。原値の正確さが確認できた状態と、例外として採用する判断を分けます。管理担当が決める規則なら、点検担当者は回答と影響をまとめて渡します。</p>
-<p>例外記録には、元行ID、規則の版、警告理由、原値、回答根拠、承認者の役割、採否、適用範囲を置けます。原値101を100へ書き換えて通常範囲内に見せる必要はありません。例外が認められた場合も、元の規則に当たったことと承認の記録を残します。</p>
-<p>一回の例外が認められたことを、すべての101以上の値に適用しません。規則自体を変更するなら、適用日と対象を決め、新しい版として検査します。組織の規程や権限が不明なら、勝手に承認済みとはせず保留します。</p>
-<h2 id="s7">件数は判定の段階ごとに検算する</h2>
-<p>最初の八行のうち、この検査を通るのはQ01・Q02・Q08の三行です。形式等の確認で取込保留となるのはQ03・Q05・Q06・Q07の四行、通常範囲外の判断待ちはQ04の一行です。八行＝通過三行＋取込保留四行＋判断待ち一行と一致します。</p>
-<p>通過分の数量は0＋100＋50＝150です。この150を、未確認を含む全希望数量と同じ意味で報告しません。Q04には101という値がありますが、今回の出力では採否を決めていません。Q05・Q06は数値が分からず、全体の合計を確定できない状態です。</p>
-<p>確認が進んだ場合は、判定前と判定後の件数を別に残します。保留が減った理由が、回答、訂正、例外承認、対象外のどれだったかを追います。元行を削除して件数だけ合わせる方法は避けます。</p>
-<h2 id="s8">ツールの有効表示と業務上の妥当性は違う</h2>
-<p>Power Queryのデータプロファイリングは、列の値を有効、エラー、空などに分類して確認する機能を説明しています。しかし数値101が型として有効であっても、この架空の通常範囲を満たしたと判断するわけではありません。</p>
-<p>反対に、空という表示だけでは、その列が必須かどうかは分かりません。列の定義と業務規則が必要です。機能上のエラーがゼロだったことを、業務データがすべて正しい証拠として扱わないようにします。</p>
-<p>全体を点検したか、表示範囲だけかも確認します。検査記録には、対象ファイルの版、行数、規則の版、実行範囲、結果を残せます。<a href="../">掲載中の求人の担当工程を読む</a>ときも、値の確認とルールの決定、開発と運用を区別します。</p>
-<h2 id="s9">内部データを使わず、規則の検証を練習する</h2>
-<p>自主学習には、本文の八行、規則表、期待値、保留一覧、件数検算を使えます。自分で処理を組む場合は、下限、上端、上端を一つ超えた値、未設定、文字、小数を個別に試します。今回の規則は希望数量の架空設定なので、実務へそのまま適用しません。</p>
-<p>職場の申請情報や内部の審査基準を持ち出さず、私用AIやクラウドへ入力しないでください。本人の説明に作例を使う際は、独立した架空学習と明記し、実務の記述は証明できる事実へ置き換えます。未実施の入力制約、開発、承認は削除し、委託先の実装とも分けてください。</p>
-<p>資格や作例の完成は採用を保証しません。<a href="../apply.html">現職を続けながら経験を相談する</a>こともできます。いまの職場で点検や確認を深める選択を、転職先を調べる選択と同等に扱えます。</p>
-<aside class="blk blk--insight"><p class="blk__lbl">エージェントベストの見解</p><p>通常範囲を超えた数字を見つけても、正しい例外か誤入力かをその場で決める必要はありません。原値を残し、何を確認し、誰の判断を待つかを示す方法を勧めます。現職でその工程を担えるなら、転職を急がず経験を深める判断にも理があります。応募先では閾値や承認経路が異なるため、公務の規則や架空の100という上限をそのまま使えるとは限りません。本人が行った点検、他者の例外判断、委託先の機能実装、学習で試した処理を分けることで、接点と未経験の範囲を示せます。警告を消した件数より、確認できた根拠と保留の状態を説明できます。</p></aside>
-<h2 id="s10">まとめとよくある質問</h2>
-<p>必須、型、整数、下限、通常範囲を分けて検証します。判定と業務承認を同じにせず、原値、規則の版、確認結果、例外の採否を残してください。</p>
-<h3>範囲外の値は自動で上限へ直してよいですか</h3>
-<p>原値を変える根拠が必要です。入力ミスか正しい例外かを確認し、修正や採否は権限に従います。警告を消すためだけに書き換えません。</p>
-<h3>数値の型なら妥当なデータですか</h3>
-<p>型の確認だけでは、必須、整数、範囲などの業務規則まで判断できません。何を検査したかを区別し、未検査の条件を残します。</p>
-<h3>検査表を作った経験を開発経験として書けますか</h3>
-<p>本人が作った規則案や点検表として説明します。入力画面や承認機能を実装していないなら加えず、自主学習で動かした処理とも分けて整理してください。</p>
-<section class="sources"><h2>出典</h2><ol><li><a href="https://learn.microsoft.com/ja-jp/power-query/add-conditional-column" target="_blank" rel="noopener noreferrer">Microsoft Learn 条件付き列を追加する</a></li><li><a href="https://learn.microsoft.com/ja-jp/powerquery-m/table-selectrows" target="_blank" rel="noopener noreferrer">Microsoft Learn Table.SelectRows</a></li><li><a href="https://learn.microsoft.com/ja-jp/power-query/data-profiling-tools" target="_blank" rel="noopener noreferrer">Microsoft Learn データプロファイリングツールの使用</a></li></ol></section>
+<h2 id="s4">保留がある表は、合計を2つに分けて出す</h2>
+<p>範囲外の行を抱えたまま集計を求められることがあります。このとき、保留の行を黙って除くと、合計が「申請の全体」のように読まれます。先ほどの8件のうち金額が読める申請額で、分けて示す例を作ります。</p>
+<div class="tw"><table>
+<thead><tr><th>区分</th><th>番号</th><th>申請額の合計</th><th>報告での呼び方</th></tr></thead><tbody>
+<tr><td>通過（警告付きを含む）</td><td>1、2、5</td><td>550,000円</td><td>点検を通過した申請額</td></tr>
+<tr><td>照会・確認中</td><td>3、4、7、8</td><td>416,500円</td><td>内容を確認中の申請額</td></tr>
+<tr><td>補正依頼中</td><td>6</td><td>100,000円</td><td>経費未記入の申請額</td></tr>
+</tbody></table></div>
+<p>3区分の合計は1,066,500円で、8件の申請額を足した値と一致します。予算の残額と比べる場面では、通過分だけなら余裕があっても、確認中を含めると超えることがあります。どちらの数字で判断するのかを、上司に確かめてから資料に載せます。</p>
+<p>保留の件数と金額は、次の報告でも同じ区分で追います。減った理由が、訂正なのか、例外の決定なのか、取下げなのかを分けると、前回の資料との差を聞かれても答えられます。</p>
+<div class="adata"><p class="adata__h">求人データ：公務員の経験が活きる求人（サイト全体）</p><dl><div><dt>掲載中の求人</dt><dd>280件</dd></div><div><dt>募集している企業</dt><dd>94社</dd></div><div><dt>年収の中央値（下限〜上限）</dt><dd>500〜900万円</dd></div><div><dt>リモート可と読み取れる求人</dt><dd>48件</dd></div></dl><p class="adata__n">当サイトに掲載中の求人を自動で集計しています。求人は毎週入れ替わります。</p></div><aside class="ajobs" aria-label="公務員の経験が活きる求人"><p class="ajobs__h">公務員の経験が活きる求人</p><p class="ajobs__lead">行政・公共の仕事に近い求人から選んでいます。</p><div class="ajobs__list"><a class="ajob" href="../job/rec72GrnIRi6jZn3l/"><span class="ajob__co">株式会社INDUSTRIAL-X</span><span class="ajob__t">【事業開発リーダー】宇宙事業への挑戦も加速！企業変革を担う次世代のビジネスコンサルタント　◆リモートあり／転勤なし</span><span class="ajob__m">戦略コンサルタント（コンサルタント）<i aria-hidden="true">／</i>東京都<i aria-hidden="true">／</i>480〜700万円</span><span class="ajob__go">求人を見る &rarr;</span></a><a class="ajob" href="../job/recVCYJYbSOCnpqGo/"><span class="ajob__co">日本エンジニアリング株式会社</span><span class="ajob__t">【神奈川】農業土木設計（農業土木部門の技術管理者として登録し、部門の拡大を目指していただける方を募集）　※転勤なし</span><span class="ajob__m">土木設計（建築・土木）<i aria-hidden="true">／</i>神奈川県<i aria-hidden="true">／</i>700〜1500万円</span><span class="ajob__go">求人を見る &rarr;</span></a><a class="ajob" href="../job/recL2Daw3BXCB4Grn/"><span class="ajob__co">アセンド株式会社</span><span class="ajob__t">CEO室（Chief of Staff）｜戦略・事業開発｜CEO直下で、全社の重要プロジェクトと新規領域の立ち上げを担う</span><span class="ajob__m">経営企画・経営戦略（経営企画）<i aria-hidden="true">／</i>東京都<i aria-hidden="true">／</i>600〜1000万円</span><span class="ajob__tags"><b>財政・会計が効く</b><b>リモート可</b></span><span class="ajob__go">求人を見る &rarr;</span></a><a class="ajob" href="../job/recEfQDuclz7oOeNJ/"><span class="ajob__co">ティー・アンド・ティー株式会社</span><span class="ajob__t">【東京／未経験歓迎】プラント電気設備設計（公共インフラ設備）◆官公庁案件9割以上◆年休125日</span><span class="ajob__m">建築設計（建築・土木）<i aria-hidden="true">／</i>東京都<i aria-hidden="true">／</i>400〜670万円</span><span class="ajob__tags"><b>行政が相手</b></span><span class="ajob__go">求人を見る &rarr;</span></a></div><p class="ajobs__more"><a href="../?gov=1">求人をもっと見る &rarr;</a></p></aside>
+<h2 id="s5">Excelの入力規則で止められる範囲</h2>
+<p>Microsoftのサポート記事によると、Excelの入力規則は、整数、小数、リスト、日付、時刻、文字列の長さなどでセルに入る値を制限できます。無効な値を入れたときの表示には、直すまで続けられない「停止」と、警告を出しつつ続行を選べる形があります。</p>
+<p>規則表との対応は、次のように考えると整理できます。</p>
+<div class="tw"><table>
+<thead><tr><th>規則の性質</th><th>入力規則の設定例</th><th>受け取った後の点検</th></tr></thead><tbody>
+<tr><td>成り立たない値</td><td>整数、0以上、エラーは「停止」</td><td>別経路の取込分も確認</td></tr>
+<tr><td>通常の幅</td><td>上限を指定し、警告の形にする</td><td>超えた行を一覧にする</td></tr>
+<tr><td>選択肢</td><td>リストから選ぶ</td><td>廃止した区分が残っていないか見る</td></tr>
+<tr><td>項目間の条件</td><td>ユーザー設定の数式</td><td>判定列を作って全行を確認</td></tr>
+</tbody></table></div>
+<p>入力規則は、画面で入れる人の間違いを減らす仕組みです。CSVの取込や別のシステムからの連携で入ったデータは、受け取った側で改めて点検する前提にします。「空白を無視する」の設定もあるため、必須の確認は別の列で行うと安全です。</p>
+<p>受け取った表を確かめる場面では、Power Queryの列の品質表示が使えます。有効、エラー、空などに分けて示す機能で、既定では先頭の1,000行が対象です。全件を見るには、対象をデータセット全体に切り替えます。ただし「有効」は型として読めるという意味で、要綱の上限を満たすことまでは示しません。</p>
+<h2 id="s6">上限を超えた値を認めたときの記録</h2>
+<p>照会の結果、101台のような通常の幅を超える値や、上限超過の申請が正しいと分かることがあります。「値が正しい」と確認できた段階と、「例外として受け付ける」と決まった段階は別です。後者は決裁や要綱の権限を持つ人が決めます。</p>
+<p>記録には次の欄を置きます。</p>
+<ul>
+<li>対象の受付番号と原値</li>
+<li>当たった規則の番号と、その時点の規則の版</li>
+<li>照会した相手と回答の根拠</li>
+<li>例外を認めた職と決裁の日付</li>
+<li>例外を適用する範囲（この1件だけか、同じ事由の全件か）</li>
+</ul>
+<p>原値を上限内の数字に書き換えて通すと、後から監査で経緯を追えなくなります。原値はそのまま残し、認めた事実を別の欄に足します。</p>
+<p>同じ例外が繰り返されるなら、規則そのものを見直す材料になります。その場合も、いつの申請から新しい上限を使うかを決め、規則表に版と適用日を付けます。過去の判定を新しい規則でやり直すのか、当時の規則のままにするのかも、担当者だけで決めないでください。</p>
+<h3>上限が年度で変わる表は、適用日で判定を切り替える</h3>
+<p>架空の要綱で、2027年4月受付分から上限が20万円から25万円に改まるとします。同じ22万円の申請でも、受付日によって判定が分かれます。</p>
+<div class="tw"><table>
+<thead><tr><th>版</th><th>適用する受付日</th><th>上限</th><th>22万円の申請の判定</th></tr></thead><tbody>
+<tr><td>第1版</td><td>2027年3月31日まで</td><td>200,000円</td><td>上限超過</td></tr>
+<tr><td>第2版</td><td>2027年4月1日から</td><td>250,000円</td><td>この条件は通過</td></tr>
+</tbody></table></div>
+<p>規則表を上書きすると、3月に差し戻した理由を後から再現できません。版を足して、行ごとに「どの版で判定したか」を記録します。何を基準の日にするか（受付日か、事業の実施日か、交付決定日か）は要綱の定めを確認してください。3月に受け付けて4月に審査する申請が、境目のいちばん迷いやすい例になります。</p>
+<p>コードや区分の改定も同じ考え方で扱えます。日付で版を引き当てる方法は<a href="skill3-master-validity.html">有効期間付きマスタの管理</a>で詳しく説明しています。</p>
+<aside class="blk blk--insight"><p class="blk__lbl">エージェントベストの見解</p><p>例外の記録は、認めた案件だけでなく、認めなかった案件の理由も同じ欄に残すことをおすすめします。次に似た申請が来たとき、担当が替わっていても同じ説明ができるからです。</p>
+<p>経歴書や面接では、例外を決めた人と、判断材料をそろえた人を分けて話してください。決裁の権限がなかったことは弱みになりません。何を調べて渡したかを具体的に言えれば、審査や運用を任せられるかの判断材料になります。</p></aside>
+<h2 id="s7">民間の求人票では、どの業務に近いか</h2>
+<p>点検の経験は、民間では別の名前で募集されます。求人票の語と、手元の作業を並べて照らします。</p>
+<div class="tw"><table>
+<thead><tr><th>求人票の言葉の例</th><th>近い経験</th><th>足りない可能性があること</th></tr></thead><tbody>
+<tr><td>データチェック・品質管理</td><td>規則に沿った点検と照会</td><td>大量データの自動処理</td></tr>
+<tr><td>業務要件の整理</td><td>要綱を判定条件に直す</td><td>システム側の仕様書の書式</td></tr>
+<tr><td>審査業務の運用設計</td><td>例外の扱いと決裁経路の整理</td><td>処理件数や納期の管理指標</td></tr>
+<tr><td>入力画面の改善提案</td><td>様式の誤りを減らす見直し</td><td>画面の実装</td></tr>
+</tbody></table></div>
+<p>経歴書には「申請書の点検」より、「要綱の上限と補助率から6つの確認条件を作り、差し戻しの理由を番号で記録した」のように書くと、担当の中身が伝わります。件数は自分で数えたものだけを使います。</p>
+<p>面接で30秒で話す例です。『申請の点検で、形式の誤りと、上司の判断が要る値を分けていました。原値は変えず、当たった条件と回答を残しています。例外の決定は決裁者の権限で、私は材料をそろえる担当でした』。</p>
+<p>規則を学び直すときは、架空の10行を自分で作り、境目の値を1つずつ入れてください。庁内の申請データは持ち出さないでください。表の操作は<a href="skill-excel.html">Excelの水準の目安</a>も参考になります。<a href="../?gov=1">行政を相手にする求人を見る</a>と、審査や運用の募集で、判定の条件をだれが決めるかを読み比べられます。</p>
+<h2 id="s8">まとめ</h2>
+<ul>
+<li>必須、型、刻みの誤りと、上限超過の警告は扱いを分けます</li>
+<li>規則表には、条件の根拠が要綱か点検の目安かを書きます</li>
+<li>境目の値を含む試し入力で、未分類の行が出ないかを見ます</li>
+<li>入力規則を置いても、取り込んだデータは改めて点検します</li>
+<li>例外は原値を残し、認めた職と範囲を記録します</li>
+<li>保留がある合計は、通過分と確認中を分けて示します</li>
+</ul>
+<h2 id="s9">よくある質問</h2>
+<h3>全角の数字が混じった金額欄は、範囲外として扱いますか</h3>
+<p>値の大小の問題ではなく、型の問題です。半角に直せば読める場合でも、元の表記を残してから直し、直した規則を記録してください。表記をそろえる手順は<a href="skill3-normalization-log.html">表記ゆれ修正の記事</a>で扱っています。</p>
+<h3>通常の幅は、過去の実績の何倍にすればよいですか</h3>
+<p>決まった倍率はありません。過去の分布を確認し、担当の上司と合意して決めます。目安にすぎないことを規則表に書き、要綱の上限と区別してください。制度の改正や対象拡大があった年は、過去の幅をそのまま使わないようにします。</p>
+<h3>差し戻すと期限に間に合わないときは、点検者が直してよいですか</h3>
+<p>補正の扱いは、要綱と所属の運用で決まります。申請者の意思が必要な値を、担当者が推測で直すのは避けてください。直せる軽微な誤りの範囲が定められているなら、その根拠と直した内容を記録します。</p>
+<h3>点検表を作っただけで、品質管理の経験と書けますか</h3>
+<p>作った範囲をそのまま書けば使えます。規則の案を作ったのか、運用して照会までしたのか、システムに組み込んだのは誰かを分けてください。組み込みを委託先が担当したなら、要件を伝えた経験として書きます。</p>
+<section class="sources"><h2>出典</h2><ol><li><a href="https://gif.digital.go.jp/2.00/460_%E5%AE%9F%E8%B7%B5%E3%82%AC%E3%82%A4%E3%83%89%E3%83%96%E3%83%83%E3%82%AF/docx/468-1_%E3%83%87%E3%83%BC%E3%82%BF%E5%93%81%E8%B3%AA%E7%AE%A1%E7%90%86%E3%82%AC%E3%82%A4%E3%83%89%E3%83%96%E3%83%83%E3%82%AF.docx" target="_blank" rel="noopener noreferrer">データ品質管理ガイドブック（デジタル庁）</a></li><li><a href="https://support.microsoft.com/ja-jp/office/%E3%82%BB%E3%83%AB%E3%81%AB%E3%83%87%E3%83%BC%E3%82%BF%E3%81%AE%E5%85%A5%E5%8A%9B%E8%A6%8F%E5%88%99%E3%82%92%E9%81%A9%E7%94%A8%E3%81%99%E3%82%8B-29fecbcc-d1b9-42c1-9d76-eff3ce5f7249" target="_blank" rel="noopener noreferrer">セルにデータの入力規則を適用する（Microsoft サポート）</a></li><li><a href="https://learn.microsoft.com/ja-jp/power-query/data-profiling-tools" target="_blank" rel="noopener noreferrer">データ プロファイリング ツールの使用（Microsoft Learn）</a></li></ol></section>
 </article>
 <div class="author"><p class="author__lbl">監修</p>
 <p class="author__name"><a href="https://www.agent-best.net/profile" target="_blank" rel="noopener">松岡 良次</a></p>
 <p class="author__bio">株式会社エージェントベスト代表。大手人材会社およびスタートアップ人材企業にて、IT・スタートアップ・メガベンチャー企業の採用支援に従事。独立後はIT・スタートアップ・コンサル領域に特化し、20〜30代のキャリア支援を行う。（厚生労働大臣許可 13-ユ-316964）</p></div>
-<section class="related"><h2>関連する記事</h2><div class="cards"><a class="card" href="skill3-duplicate-records.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-duplicate-records.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">重複レコードは消してよいか｜履歴と二重登録を分ける判定表</p></div></a><a class="card" href="skill3-normalization-log.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-normalization-log.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">全角・半角をそろえる前に｜表記ゆれ修正と元データを残す方法</p></div></a><a class="card" href="skill3-annotation.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-annotation.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">異常値に説明を添える｜グラフ注記とデータ訂正の分け方</p></div></a><a class="card" href="skill3-input-output.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-input-output.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">入力欄と計算欄を分ける｜壊れにくい集計ブックの設計</p></div></a><a class="card" href="skill3-dependency-map.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-dependency-map.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">順番を変えられない作業を見つける｜依存関係と着手条件</p></div></a><a class="card" href="skill3-shift-coverage.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-shift-coverage.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">シフト表の穴を見つける｜必要配置と勤務可能条件の照合</p></div></a></div><p class="related__more"><a href="./#cat-skill">資格・スキルの記事をもっと見る &rarr;</a></p></section>
+<section class="related"><h2>関連する記事</h2><div class="cards"><a class="card" href="skill3-duplicate-records.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-duplicate-records.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">重複レコードは消してよいか｜履歴と二重登録を分ける判定表</p></div></a><a class="card" href="skill3-normalization-log.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-normalization-log.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">全角・半角をそろえる前に｜表記ゆれ修正と元データを残す方法</p></div></a><a class="card" href="skill3-annotation.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-annotation.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">異常値に説明を添える｜グラフ注記とデータ訂正の分け方</p></div></a><a class="card" href="skill3-input-output.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-input-output.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">入力欄と計算欄を分ける｜壊れにくい集計ブックの設計</p></div></a><a class="card" href="skill3-dependency-map.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-dependency-map.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">順番を変えられない作業を見つける｜依存関係と着手条件</p></div></a><a class="card" href="skill3-shift-coverage.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-shift-coverage.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">シフト表の穴を見つける｜必要配置と勤務可能条件の照合</p></div></a></div><p class="related__more"><a href="./#cat-skill">資格・スキルの記事をもっと見る &rarr;</a></p></section>
 <section class="cta"><h2>「自分の経験に、どこで値段が付くのか」から相談できます</h2>
 <p>在職中でも、情報収集だけでも構いません。応募する求人が決まっていない段階のほうが、むしろ整理する意味があります。ご利用はすべて無料です。</p>
 <div class="cta__btns"><a class="cta__pri" href="../apply.html">無料で相談する</a>
@@ -293,7 +349,7 @@ blockquote p:last-child{margin-bottom:0}
 <a class="cta__sec" href="https://line.me/R/ti/p/@697nxhbt" target="_blank" rel="noopener noreferrer" data-line-cta="media-cta">LINEで相談する</a></div></section>
 </div>
 <aside class="side" aria-label="サイドバー">
-<section class="side__box"><h2 class="side__h">資格・スキルの記事</h2><div class="side__mini"><a class="mini" href="skill3-data-lineage.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-data-lineage.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">報告数値の出どころを追えるようにする｜加工経路の記録</p></div></a><a class="mini" href="skill3-reference-integrity.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-reference-integrity.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">存在しないコードが混ざる表を点検する｜参照整合性の基礎</p></div></a><a class="mini" href="skill3-data-handover.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-data-handover.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">データを渡すときに添える説明書｜列定義・制約・更新責任の書き方</p></div></a><a class="mini" href="skill3-formula-audit.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-formula-audit.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">表計算の数式を点検する｜参照ずれとハードコードの見つけ方</p></div></a><a class="mini" href="skill3-refresh-check.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-refresh-check.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">更新ボタンを押した後の確認｜取込件数とエラーのチェックリスト</p></div></a></div><p class="related__more"><a href="./#cat-skill">もっと見る &rarr;</a></p></section>
+<section class="side__box"><h2 class="side__h">資格・スキルの記事</h2><div class="side__mini"><a class="mini" href="skill3-data-lineage.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-data-lineage.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">報告数値の出どころを追えるようにする｜加工経路の記録</p></div></a><a class="mini" href="skill3-reference-integrity.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-reference-integrity.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">存在しないコードが混ざる表を点検する｜参照整合性の基礎</p></div></a><a class="mini" href="skill3-data-handover.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-data-handover.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">データを渡すときに添える説明書｜列定義・制約・更新責任の書き方</p></div></a><a class="mini" href="skill3-formula-audit.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-formula-audit.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">表計算の数式を点検する｜参照ずれとハードコードの見つけ方</p></div></a><a class="mini" href="skill3-refresh-check.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-refresh-check.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">更新ボタンを押した後の確認｜取込件数とエラーのチェックリスト</p></div></a></div><p class="related__more"><a href="./#cat-skill">もっと見る &rarr;</a></p></section>
 <section class="side__box"><h2 class="side__h">カテゴリ</h2><ul class="side__cats"><li><a href="./#cat-city">自治体別</a><span>350本</span></li><li><a href="./#cat-dept">部署別</a><span>351本</span></li><li><a href="./#cat-senkou">選考対策</a><span>496本</span></li><li><a href="./#cat-industry">業界研究</a><span>381本</span></li><li><a href="./#cat-seido">制度とお金</a><span>632本</span></li><li><a href="./#cat-skill">資格・スキル</a><span>300本</span></li></ul></section>
 <div class="side__sticky"><section class="side__box side__cta"><h2 class="side__h">転職の相談</h2><p>在職中でも、情報収集だけでも構いません。ご利用はすべて無料です。</p><a class="cta__pri" href="../apply.html">無料で相談する</a><a class="cta__sec" href="../">求人を見る</a><a class="cta__sec" href="https://line.me/R/ti/p/@697nxhbt" target="_blank" rel="noopener noreferrer" data-line-cta="media-side">LINEで相談する</a></section></div>
 </aside>

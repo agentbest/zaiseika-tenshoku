@@ -9,11 +9,11 @@
 <link rel="icon" type="image/png" href="../assets/icon-192.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="canonical" href="https://zaiseikatenshoku.com/media/skill3-sql-null.html">
-<meta name="description" content="独立した四行の教材をSQLiteで実行し、COUNT、SUM、AVG、IS NULLの結果を検算します。ゼロ置換による平均の変化、全NULL、対象行ゼロを分け、欠損の理由と実装の動作を混同しません。">
+<meta name="description" content="NULLがあると件数・平均の分母・条件の抽出結果が変わります。COUNT、AVG、IS NULL、NOT IN、空文字の扱いを、4行の表をSQLiteで実行した結果で比べます。">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="エージェントベストジョブ財政課転職">
 <meta property="og:title" content="NULLを含む集計で結果が変わる｜件数・平均・条件式の確認">
-<meta property="og:description" content="独立した四行の教材をSQLiteで実行し、COUNT、SUM、AVG、IS NULLの結果を検算します。ゼロ置換による平均の変化、全NULL、対象行ゼロを分け、欠損の理由と実装の動作を混同しません。">
+<meta property="og:description" content="NULLがあると件数・平均の分母・条件の抽出結果が変わります。COUNT、AVG、IS NULL、NOT IN、空文字の扱いを、4行の表をSQLiteで実行した結果で比べます。">
 <meta property="og:url" content="https://zaiseikatenshoku.com/media/skill3-sql-null.html">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:image" content="https://zaiseikatenshoku.com/media/cover/skill3-sql-null.webp">
@@ -186,7 +186,7 @@ blockquote p:last-child{margin-bottom:0}
 .th.th--cover{padding:0;aspect-ratio:1200/630;background:var(--surface-2)}.th.th--cover::after{display:none}
 .post__cover{display:block;width:100%;height:auto;aspect-ratio:1200/630;border-radius:12px;margin:24px 0 30px;background:var(--surface-2)}
 @media(max-width:640px){.topbar__inner{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px}.brand{min-width:0}.brand__mark{flex-shrink:0}.brand__name,.brand__sub{white-space:nowrap}.btn-head{grid-column:2;grid-row:1;font-size:12px;padding:8px 12px}.gnav{grid-column:1/-1;grid-row:2;margin:0;gap:5px 14px}.gnav a{font-size:12px}}.adata{margin:36px 0 0;padding:16px 20px 12px;background:var(--surface);border:1px solid var(--line);border-radius:12px}.adata__h{margin:0 0 10px;font-size:15px;font-weight:700;line-height:1.5}.adata dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0}.adata dl>div{background:var(--surface-2);border-radius:8px;padding:8px 12px}.adata dt{font-size:11.5px;color:var(--ink-3);line-height:1.5}.adata dd{margin:2px 0 0;font-size:16px;font-weight:800}.adata__n{margin:8px 0 0;font-size:11.5px;color:var(--ink-3)}.adata+.ajobs{margin-top:14px}.ajobs{margin:36px 0;padding:20px 20px 14px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px}.ajobs__h{margin:0;font-size:17px;font-weight:700;color:var(--ink);line-height:1.5}.ajobs__lead{margin:4px 0 14px;font-size:13px;color:var(--ink-3);line-height:1.7}.ajobs__list{display:grid;gap:10px}.ajob{display:block;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);transition:border-color .15s}.ajob:hover,.ajob:focus-visible{border-color:var(--accent)}.ajob>span{display:block}.ajob__co{font-size:12px;color:var(--ink-3);line-height:1.5}.ajob__t{font-size:15px;font-weight:700;line-height:1.55;margin:2px 0 4px}.ajob__m{font-size:12.5px;color:var(--ink-2);line-height:1.6}.ajob__m i{font-style:normal;margin:0 4px;opacity:.5}.ajob__tags{margin-top:6px}.ajob__tags b{display:inline-block;font-weight:600;font-size:11px;padding:1px 8px;margin:0 6px 4px 0;border-radius:99px;background:var(--accent-soft);color:var(--accent-ink)}.ajob__go{margin-top:4px;font-size:12.5px;font-weight:700;color:var(--accent-ink)}.ajobs__more{margin:12px 0 0;text-align:right;font-size:13px}.ajobs__more a{font-weight:700}</style>
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"NULLを含む集計で結果が変わる｜件数・平均・条件式の確認","description":"独立した四行の教材をSQLiteで実行し、COUNT、SUM、AVG、IS NULLの結果を検算します。ゼロ置換による平均の変化、全NULL、対象行ゼロを分け、欠損の理由と実装の動作を混同しません。","mainEntityOfPage":"https://zaiseikatenshoku.com/media/skill3-sql-null.html","image":["https://zaiseikatenshoku.com/media/cover/skill3-sql-null.webp"],"author":{"@type":"Organization","name":"株式会社エージェントベスト"},"publisher":{"@type":"Organization","name":"エージェントベストジョブ財政課転職"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"財政課の転職求人","item":"https://zaiseikatenshoku.com/"},{"@type":"ListItem","position":2,"name":"記事","item":"https://zaiseikatenshoku.com/media/"},{"@type":"ListItem","position":3,"name":"NULLを含む集計で結果が変わる｜件数・平均・条件式の確認","item":"https://zaiseikatenshoku.com/media/skill3-sql-null.html"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"COUNT(score)はゼロも数えませんか？","acceptedAnswer":{"@type":"Answer","text":"この教材ではゼロのCを数えます。数えないのはNULLのBで、COUNT(*)は四行すべてを数えます。"}},{"@type":"Question","name":"NULLはゼロへ置けばよいですか？","acceptedAnswer":{"@type":"Answer","text":"意味と目的を確認します。今回の平均は十から七・五へ変わり、補完の影響があることを示しています。"}},{"@type":"Question","name":"SUMがNULLなら対象行もゼロですか？","acceptedAnswer":{"@type":"Answer","text":"全行がNULLの場合もあります。COUNT(*)とCOUNT(score)を併せて、対象なしと値なしを分けます。"}}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"NULLを含む集計で結果が変わる｜件数・平均・条件式の確認","description":"NULLがあると件数・平均の分母・条件の抽出結果が変わります。COUNT、AVG、IS NULL、NOT IN、空文字の扱いを、4行の表をSQLiteで実行した結果で比べます。","mainEntityOfPage":"https://zaiseikatenshoku.com/media/skill3-sql-null.html","image":["https://zaiseikatenshoku.com/media/cover/skill3-sql-null.webp"],"author":{"@type":"Organization","name":"株式会社エージェントベスト"},"publisher":{"@type":"Organization","name":"エージェントベストジョブ財政課転職"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"財政課の転職求人","item":"https://zaiseikatenshoku.com/"},{"@type":"ListItem","position":2,"name":"記事","item":"https://zaiseikatenshoku.com/media/"},{"@type":"ListItem","position":3,"name":"NULLを含む集計で結果が変わる｜件数・平均・条件式の確認","item":"https://zaiseikatenshoku.com/media/skill3-sql-null.html"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"NULLは全部0に置き換えてから集計してよいですか","acceptedAnswer":{"@type":"Answer","text":"「空欄は実績0件」と担当者が確認できた列なら置き換えられます。未入力や対象外が混じる列では、平均が下がり、実績があるように見えることもあります。理由を分けてから決めてください。"}},{"@type":"Question","name":"合計だけを出すなら、NULLは気にしなくてよいですか","acceptedAnswer":{"@type":"Answer","text":"値のある行が1つでもあれば、`SUM`はNULLを除いて足します。ただし欠けた行が多いと、合計は実際より小さい可能性があります。値がある件数を併せて示してください。"}},{"@type":"Question","name":"表計算ソフトの平均と結果が違うのはなぜですか","acceptedAnswer":{"@type":"Answer","text":"空欄の扱いや、文字として入った値の扱いが違う可能性があります。両方で「件数」「合計」を出して比べると、どちらの分母がずれているかが分かります。"}},{"@type":"Question","name":"ほかのデータベースでも同じ結果になりますか","acceptedAnswer":{"@type":"Answer","text":"同じとは限りません。`total`はSQLiteの関数で、空文字の扱いや並び順の初期値も製品で違います。使う製品の公式文書を開き、数行の表で動作を確かめてください。"}}]}]</script>
 </head>
 <body>
 <header class="topbar"><div class="topbar__inner">
@@ -207,89 +207,136 @@ blockquote p:last-child{margin-bottom:0}
 <article class="post">
 <div class="post__tags"><p class="post__eyebrow">資格・スキル / 自作と再現の技術</p><span class="post__date">2026年12月時点の情報</span></div>
 <h1>NULLを含む集計で結果が変わる｜件数・平均・条件式の確認</h1>
-<p class="post__meta">2026-12時点の公開情報にもとづきます。制度や募集要項は変わることがあるため、手続きの前に各機関の公式情報をご確認ください。</p>
+<p class="post__meta">2026年12月時点の公開情報にもとづきます。制度や募集要項は変わることがあるため、手続きの前に各機関の公式情報をご確認ください。</p>
 <img class="post__cover" src="cover/skill3-sql-null.webp" alt="" width="1200" height="630" decoding="async" fetchpriority="high">
-<p>同じ表でも、全行を数える場合と、値がある行だけを数える場合では結果が変わります。NULLをゼロへ置くと、合計は同じでも平均の分母が変わることがあります。SQLが何を計算したかと、その扱いが業務上適切かを分けて確認します。</p>
-<p>公務で欠けた入力や集計対象を整理した経験は、民間のデータ確認や業務改善支援へ接続できます。ただし、欠損の理由を確認すること、SQLを作ること、実行すること、本番で扱いを決めることは別です。委託先へ条件を伝えた経験を、自分で実装した経験へ広げません。</p>
-<p>本記事は2026年12月時点の公開情報にもとづきます。確認日は2026年12月5日です。以下のID、値、条件は独立した架空教材です。Python付属のSQLite 3.50.4のメモリ内で掲載の基本クエリを実行して確認しました。実際の組織データや本番データベースには接続していません。</p>
-<nav class="toc" aria-label="目次"><details open><summary>この記事の内容</summary><ol><li><a href="#s1">NULLとゼロを別の状態にする</a></li><li><a href="#s2">独立した表を用意し、集計を比べる</a></li><li><a href="#s3">NULLの抽出に等号を使わない</a></li><li><a href="#s4">全NULLと対象行ゼロを分ける</a></li><li><a href="#s5">期待値と実行結果を対応させる</a></li><li><a href="#s6">学習を本人の実務へ広げない</a></li><li><a href="#s7">まとめとよくある質問</a></li></ol></details></nav>
-<h2 id="s1">NULLとゼロを別の状態にする</h2>
-<p>SQLiteの公式資料は、COUNTの対象による違い、SUMやAVGでのNULLの扱い、NULLを含む演算や比較を説明しています。本記事はこの環境の動作を追う練習です。他のエンジンや型、設定でもすべて同じ結果になると保証するものではありません。</p>
-<p>教材の表scoresは四行です。scoreは単位を持たない練習用の値で、実在の成績や職員評価ではありません。BがNULLである理由は未確認という設定にし、未回答、対象外、入力忘れなどの理由をSQLの値だけから補いません。</p>
-<div class="tw"><table>
-<thead><tr><th>id</th><th>score</th><th>教材での意味</th></tr></thead><tbody>
-<tr><td>A</td><td>10</td><td>値10がある</td></tr>
-<tr><td>B</td><td>NULL</td><td>値がない。理由は未確認</td></tr>
-<tr><td>C</td><td>0</td><td>値ゼロがある</td></tr>
-<tr><td>D</td><td>20</td><td>値20がある</td></tr>
-</tbody></table></div>
-<p>ゼロは値の一つで、NULLとは違います。表のNULLという表示も、文字列の`'NULL'`を入力した設定ではありません。空文字や空白だけの文字列も別の条件です。今回の例は数値とNULLだけに絞り、文字列から数値へ変換する仕様は置いていません。</p>
-<p>本人の工程を整理して、<a href="../apply.html">集計条件の経験を相談する</a>ことができます。ご利用は無料です（紹介手数料は採用企業の負担）。</p>
-<h2 id="s2">独立した表を用意し、集計を比べる</h2>
-<p>再現する場合は、許可された練習環境で新しいメモリ内接続を使います。既存の表や本番へ書き込む内容ではありません。次の二文を順に実行します。</p>
+<p>NULLを含む表では、行の数え方で件数が変わり、平均は分母が変わります。`= NULL`では欠けた行を取り出せません。集計の前に、NULLを除くのか、0に置くのか、別に数えるのかを決めてください。結果はSQLite 3.50.4で実行したもので、ほかの製品では公式文書と実際の動作を確かめます。</p>
+<p>以下は、財政課や事業担当で一覧を集計してきた職員が、SQLの練習をするときの架空の教材です。</p>
+<nav class="toc" aria-label="目次"><details open><summary>この記事の内容</summary><ol><li><a href="#s1">4行の表で見る、集計関数ごとの数え方</a></li><li><a href="#s2">件数の欄には分母を2つ並べる</a></li><li><a href="#s3">条件式は「真」「偽」「分からない」の3通りになる</a></li><li><a href="#s4">対象が0件の場合と、全部がNULLの場合</a></li><li><a href="#s5">空文字はNULLではないので、平均の分母に入る</a></li><li><a href="#s6">欠けた理由を聞いてから、扱いを決める</a></li><li><a href="#s7">経歴書には、分母を確かめた作業を書く</a></li><li><a href="#s8">まとめ</a></li><li><a href="#s9">よくある質問</a></li></ol></details></nav>
+<h2 id="s1">4行の表で見る、集計関数ごとの数え方</h2>
+<p>表scoresは、idとscoreの2列です。Aは10、BはNULL、Cは0、Dは20とします。Bに値がない理由は、まだ分かりません。0は値の1つで、NULLは値がない状態です。</p>
+<p>手元で同じ表を作るなら、メモリ内のデータベースで次の2文を順に実行します。</p>
 <ol>
 <li>`CREATE TABLE scores(id TEXT PRIMARY KEY, score INTEGER);`</li>
 <li>`INSERT INTO scores VALUES('A',10),('B',NULL),('C',0),('D',20);`</li>
 </ol>
-<p>一度の集計で値の違いを見ます。実行したSQLは `SELECT COUNT(*),COUNT(score),SUM(score),AVG(score),AVG(COALESCE(score,0)) FROM scores;` です。結果は次のとおりです。</p>
+<p>実行する前に、件数、合計、平均を紙に書いておきます。結果と食い違った式が、自分の思い込みがあった場所です。</p>
 <div class="tw"><table>
-<thead><tr><th>式</th><th>実行結果</th><th>この教材での意味</th></tr></thead><tbody>
-<tr><td>COUNT(*)</td><td>4</td><td>四行を数える</td></tr>
-<tr><td>COUNT(score)</td><td>3</td><td>scoreがNULLでない三行を数える</td></tr>
-<tr><td>SUM(score)</td><td>30</td><td>10＋0＋20</td></tr>
-<tr><td>AVG(score)</td><td>10.0</td><td>値のある三行で30を割る</td></tr>
-<tr><td>AVG(COALESCE(score,0))</td><td>7.5</td><td>NULLを式の中で0へ置き、四行で30を割る</td></tr>
+<thead><tr><th>式</th><th>結果</th><th>数えているもの</th></tr></thead><tbody>
+<tr><td>`COUNT(*)`</td><td>4</td><td>4行すべて</td></tr>
+<tr><td>`COUNT(score)`</td><td>3</td><td>scoreがNULLでないA・C・D</td></tr>
+<tr><td>`SUM(score)`</td><td>30</td><td>10＋0＋20</td></tr>
+<tr><td>`AVG(score)`</td><td>10.0</td><td>30を3で割る</td></tr>
+<tr><td>`AVG(COALESCE(score, 0))`</td><td>7.5</td><td>BをNULLから0に置き、30を4で割る</td></tr>
+<tr><td>`MIN(score)`</td><td>0</td><td>NULLを除いた最小の値</td></tr>
 </tbody></table></div>
-<p>COUNT(score)が数えないのはNULLのBであり、ゼロのCは数えます。平均十は「値のある三行の平均」、七・五は「Bをゼロとして含む四行の平均」です。どちらが業務上必要かは、欠損の意味と目的を確認しなければ決まりません。</p>
-<p>COALESCEを使った式は、このSELECTの中で代わりの値を用いたものです。元のBのNULLを更新する処理ではありません。表示や計算で補った値を、測定済みのゼロや入力が確認された事実へ変えないことが大切です。</p>
-<h2 id="s3">NULLの抽出に等号を使わない</h2>
-<p>NULLを含む通常の比較では、真にならない場合があります。`score = NULL`という条件で欠けた行を取り出そうとしても、この教材では結果はゼロ行です。確認するには`IS NULL`を使います。</p>
+<p>合計はどちらの扱いでも30です。違いが出るのは、割る数を使う平均です。「平均は10点」と「平均は7.5点」は、どちらも計算としては正しく、問いが違います。前者は値がある3件の平均、後者は未記入を0点とみなした4件の平均です。</p>
+<p>`COALESCE`は、この問い合わせの中だけで代わりの値を使います。表のBは書き換わりません。画面に0と出ても、0点だと確認できたわけではない点に注意してください。</p>
+<h2 id="s2">件数の欄には分母を2つ並べる</h2>
+<p>報告に平均だけを書くと、何件で割ったのかが読み手に伝わりません。次のように、全体の行数と値がある行数を並べると、欠けが見えます。</p>
+<p>`SELECT COUNT(*) AS rows_all, COUNT(score) AS rows_filled, AVG(score) FROM scores;`</p>
+<p>結果は4、3、10.0です。差の1が欠けている行数になります。欠けの割合は4分の1です。月ごとや地区ごとに集計するなら、グループごとに同じ2つの件数を出してください。ある月だけ欠けが増えていれば、平均の変化が実態の変化なのか、入力の変化なのかを切り分けられます。</p>
+<p>グループ分けの列にNULLがある場合も確かめます。SQLiteの公式文書は、グループ化ではNULL同士を同じ値とみなすとしています。部署名がNULLの2行と、空文字の1行を用意して`GROUP BY`すると、NULLの組と空文字の組は別々に出ました。画面上はどちらも空欄に見えることがあるので、集計表の空欄が2行に分かれたら、この違いを疑います。</p>
 <div class="tw"><table>
-<thead><tr><th>実行したSQL</th><th>実行結果</th><th>確認する意味</th></tr></thead><tbody>
-<tr><td>`SELECT id FROM scores WHERE score=NULL;`</td><td>0行</td><td>等号でNULLを抽出したつもりにならない</td></tr>
-<tr><td>`SELECT id FROM scores WHERE score IS NULL;`</td><td>B</td><td>NULLである行を確認</td></tr>
-<tr><td>`SELECT id FROM scores WHERE score IS NOT NULL ORDER BY id;`</td><td>A、C、D</td><td>値のある行を確認</td></tr>
-<tr><td>`SELECT id FROM scores WHERE score&lt;&gt;10 ORDER BY id;`</td><td>C、D</td><td>Bは「10でない値」として自動的には含まれない</td></tr>
+<thead><tr><th>部署名の値</th><th>行数</th><th>金額の合計</th></tr></thead><tbody>
+<tr><td>NULL</td><td>2</td><td>5</td></tr>
+<tr><td>空文字</td><td>1</td><td>4</td></tr>
+<tr><td>x</td><td>1</td><td>1</td></tr>
 </tbody></table></div>
-<p>「十でない行を全部欲しい」という言葉に、値不明のBを含めるかは確認が必要です。含めるなら、値が十でない条件とNULLの条件を明示する方法を検討します。SQLの動作だけで、業務上の対象範囲を勝手に決めません。</p>
-<p>式の計算も確認しました。`SELECT id,score,score+5 FROM scores ORDER BY id;` の結果では、Aは十五、BはNULL、Cは五、Dは二十五でした。Bの値が不明なのに、五が自動的に入るわけではありません。元の値と計算後の値を並べると違いを追えます。</p>
-<aside class="blk blk--insight"><p class="blk__lbl">エージェントベストの見解</p><p>NULL集計の判断点は、計算の動作と、欠けた値をどう扱うかの判断を分ける点です。この教材は四行のうち値があるのは三行で、ゼロを含めた平均は十、NULLをゼロへ置く平均は七・五になります。本人が分母と条件式の結果を追ったなら、その検証工程を具体的に示す方法を勧めます。一方、平均を出すためだけにNULLをゼロへ変えません。理由が未確認ならそのまま残し、必要な業務上の扱いを確認します。COUNTの対象と抽出条件も明示し、欠損が消えたように見せないことが重要です。補完と元の記録も分けます。平均の対象行も追えるようにします。</p></aside>
-<div class="adata"><p class="adata__h">求人データ：公務員の経験が活きる求人（サイト全体）</p><dl><div><dt>掲載中の求人</dt><dd>280件</dd></div><div><dt>募集している企業</dt><dd>94社</dd></div><div><dt>年収の中央値（下限〜上限）</dt><dd>500〜900万円</dd></div><div><dt>リモート可と読み取れる求人</dt><dd>48件</dd></div></dl><p class="adata__n">当サイトに掲載中の求人を自動で集計しています。求人は毎週入れ替わります。</p></div><aside class="ajobs" aria-label="公務員の経験が活きる求人"><p class="ajobs__h">公務員の経験が活きる求人</p><p class="ajobs__lead">行政・公共の仕事に近い求人から選んでいます。</p><div class="ajobs__list"><a class="ajob" href="../job/recsBeudN6DVISpEL/"><span class="ajob__co">バルテス株式会社</span><span class="ajob__t">【品質保証リーダー候補】多様なシステム・サービスの品質を支えるQAエンジニア｜品質を武器にしたキャリアアップを目指しませんか？</span><span class="ajob__m">プロジェクトマネージャー（Web・オープン系）（プロジェクト管理）<i aria-hidden="true">／</i>東京都・福岡県<i aria-hidden="true">／</i>500〜600万円</span><span class="ajob__go">求人を見る &rarr;</span></a><a class="ajob" href="../job/recuhcAVt9EI6Dt1S/"><span class="ajob__co">株式会社baton</span><span class="ajob__t">教員向け教材プラットフォーム「探究Knock」カスタマーサクセス・CRM</span><span class="ajob__m">カスタマーサクセス（営業）<i aria-hidden="true">／</i>東京都</span><span class="ajob__go">求人を見る &rarr;</span></a><a class="ajob" href="../job/rec3Xo5iKQMSlshZm/"><span class="ajob__co">株式会社日立産業制御ソリューションズ</span><span class="ajob__t">官公庁向けのインフラエンジニア</span><span class="ajob__m">インフラエンジニア（エンジニア）<i aria-hidden="true">／</i>神奈川県<i aria-hidden="true">／</i>430〜800万円</span><span class="ajob__tags"><b>行政が相手</b></span><span class="ajob__go">求人を見る &rarr;</span></a><a class="ajob" href="../job/rec5im7eOo6QVNGjx/"><span class="ajob__co">株式会社リーディングマーク</span><span class="ajob__t">【新卒採用ビジネス】ソリューション営業 メンバー（ポテンシャル枠）（採用支援カンパニー）ー大手・人気企業の人事と向き合い、企画営業・コンサル…</span><span class="ajob__m">法人営業（営業）<i aria-hidden="true">／</i>東京都<i aria-hidden="true">／</i>420〜700万円</span><span class="ajob__go">求人を見る &rarr;</span></a></div><p class="ajobs__more"><a href="../?gov=1">求人をもっと見る &rarr;</a></p></aside>
+<p>`COUNT(DISTINCT score)`のように重複を除いて数える場合も、NULLは種類に含まれません。scoresでは3種類（0、10、20）です。「回答の種類は何通りか」を数える資料では、未回答が1通りとして現れないことを添えます。</p>
+<h2 id="s3">条件式は「真」「偽」「分からない」の3通りになる</h2>
+<p>`score = NULL`で欠けた行を探すと、結果は0行です。NULLとの比較は、真でも偽でもなくNULLになり、`WHERE`はその行を残しません。欠けた行は`IS NULL`で取り出します。</p>
+<div class="tw"><table>
+<thead><tr><th>条件</th><th>取り出される行</th><th>気を付ける点</th></tr></thead><tbody>
+<tr><td>`score = NULL`</td><td>なし</td><td>エラーにならず0行で返る</td></tr>
+<tr><td>`score IS NULL`</td><td>B</td><td>欠けの確認はこれを使う</td></tr>
+<tr><td>`score &lt;&gt; 10`</td><td>C、D</td><td>Bは「10でない」に入らない</td></tr>
+<tr><td>`score &lt;&gt; 10 OR score IS NULL`</td><td>B、C、D</td><td>欠けも対象に含める</td></tr>
+<tr><td>`score NOT IN (10, NULL)`</td><td>なし</td><td>一覧にNULLが混じると全行が落ちる</td></tr>
+</tbody></table></div>
+<p>とくに見落としやすいのが最後の行です。除外する一覧を別の表から取る場合、その表に空欄が1つあるだけで、結果が0行になります。SQLiteの公式文書にも、`NOT IN`の右側がNULLを含み、左の値が一覧にないときは結果がNULLになると示されています。除外用の一覧は、先に`IS NOT NULL`で絞ってから使ってください。</p>
+<p>計算と分岐にもNULLは伝わります。`score + 5`は、Bだけ5ではなくNULLです。`CASE WHEN score &gt;= 10 THEN '10以上' ELSE '10未満' END`では、Bは「10未満」に入りました。条件が真でない行は`ELSE`へ落ちるためです。未記入を分けたいなら、先頭に`WHEN score IS NULL THEN '未記入'`を置きます。</p>
+<p>条件を`AND`や`OR`でつなぐと、片方が分からなくても結果が決まる場合があります。</p>
+<div class="tw"><table>
+<thead><tr><th>組み合わせ</th><th>結果</th><th>理由</th></tr></thead><tbody>
+<tr><td>NULL AND 偽</td><td>偽</td><td>片方が偽なら全体は偽</td></tr>
+<tr><td>NULL AND 真</td><td>NULL</td><td>もう片方しだいで変わる</td></tr>
+<tr><td>NULL OR 真</td><td>真</td><td>片方が真なら全体は真</td></tr>
+<tr><td>NULL OR 偽</td><td>NULL</td><td>もう片方しだいで変わる</td></tr>
+<tr><td>NOT NULL</td><td>NULL</td><td>反対にしても分からないまま</td></tr>
+</tbody></table></div>
+<p>「対象区分が未記入でも、金額が基準以上なら拾う」という条件は`OR`で書けます。一方、`AND`でつないだ条件では、区分が未記入の行は残りません。条件を1つずつ外して行数の変化を見ると、どの列の欠けで落ちたかが分かります。</p>
+<aside class="blk blk--insight"><p class="blk__lbl">エージェントベストの見解</p><p>抽出条件を書いたら、「残った行数」と「落とした行数」を足して全体の行数になるかを確かめることをおすすめします。`score &gt;= 10`は2行、`score &lt; 10`は1行で、足しても4行になりません。足りない1行がNULLです。</p>
+<p>この検算は、条件式を読めない相手にも説明できます。『条件に合う2件、合わない1件、値がなく判定できない1件です』と3つに分けて報告すれば、判定できない分をどう扱うかを、相手に決めてもらえます。</p></aside>
 <figure class="article-visual article-visual--inline"><img src="images/photo-study-800.webp" srcset="images/photo-study-480.webp 480w, images/photo-study-800.webp 800w, images/photo-study-1200.webp 1200w" sizes="(max-width:760px) calc(100vw - 28px), 720px" width="1200" height="800" alt="開いた本とノートを並べた学習用の机" loading="lazy" decoding="async"><figcaption>写真：<a href="https://www.pexels.com/photo/notebook-and-books-on-wooden-desk-6550408/" target="_blank" rel="noopener noreferrer">Tima Miroshnichenko / Pexels</a>（<a href="https://www.pexels.com/license/" target="_blank" rel="noopener noreferrer">利用条件</a>）。記事で扱う自治体・企業・人物の実写ではありません。</figcaption></figure>
-<h2 id="s4">全NULLと対象行ゼロを分ける</h2>
-<p>同じNULLの集計結果でも、元の対象行があるかどうかは違います。Bだけの行を対象にした場合と、条件に合う行をゼロにした場合を比べます。SQLiteでは次のように確認できました。</p>
+<h2 id="s4">対象が0件の場合と、全部がNULLの場合</h2>
+<p>`SUM`の結果がNULLでも、理由は2つあります。対象の行はあるのに値がすべて欠けている場合と、条件に合う行が1つもない場合です。</p>
 <div class="tw"><table>
-<thead><tr><th>対象と実行SQL</th><th>COUNT(*)</th><th>COUNT(score)</th><th>SUM(score)</th><th>AVG(score)</th></tr></thead><tbody>
-<tr><td>`SELECT COUNT(*),COUNT(score),SUM(score),AVG(score) FROM scores WHERE id='B';`</td><td>1</td><td>0</td><td>NULL</td><td>NULL</td></tr>
-<tr><td>`SELECT COUNT(*),COUNT(score),SUM(score),AVG(score) FROM scores WHERE 1=0;`</td><td>0</td><td>0</td><td>NULL</td><td>NULL</td></tr>
+<thead><tr><th>対象</th><th>`COUNT(*)`</th><th>`COUNT(score)`</th><th>`SUM(score)`</th><th>`total(score)`</th></tr></thead><tbody>
+<tr><td>Bの行だけ</td><td>1</td><td>0</td><td>NULL</td><td>0.0</td></tr>
+<tr><td>`WHERE 1=0`で0件</td><td>0</td><td>0</td><td>NULL</td><td>0.0</td></tr>
 </tbody></table></div>
-<p>Bだけなら、対象は一行ありますが値がありません。対象行ゼロなら、一行もありません。SUMとAVGだけを見ると同じNULLでも、状況は異なります。COUNT(*)を一緒に残すと、対象なしと全値欠損を分けて説明できます。</p>
-<p>この例のNULLを表示上「0」としてしまうと、合計ゼロや平均ゼロが実際に計算されたように見えます。必要な表示は目的に合わせますが、元の状態を確認できる件数や注記を残します。データがないことを、対象の活動がゼロだった実績へ広げません。</p>
-<p>SUMにCOALESCEを入れる別のSQL、`SELECT SUM(COALESCE(score,0)) FROM scores;` の結果は三十です。この教材では元のSUMと同じでも、平均では分母が変わりました。合計が一致することだけで、すべての集計への影響がないと判断しません。</p>
-<p>本人の実装と確認の分担を分け、<a href="../apply.html">経験の説明を相談する</a>ことができます。</p>
-<h2 id="s5">期待値と実行結果を対応させる</h2>
-<p>確認表には入力四行、期待する数え方、SQL、実行環境、結果を残します。結果を見てから都合のよい期待値へ変えず、COUNTは四と三、合計三十、平均十と七・五という計算の根拠へ戻ります。小さな教材なので、手で追った値と照合できます。</p>
-<p>抽出条件も、BをNULL、Cをゼロとした違いを保ちます。Bを含むか含まないかを結果表の行数だけでなく、IDで確認します。件数が同じでも違う行を抽出している可能性があるためです。順序を比べる場合はORDER BYを使い、並びが保証されない結果をそのまま順序の不具合とはしません。</p>
-<p>今回の対象は四行の整数とNULLです。文字列、小数の丸め、大量データ、結合後のNULL、時刻、性能は確認していません。別エンジンへ移す場合は、公式資料と実際の型や動作を確認します。SQLiteで実行した結果を、他製品の本番検証済みとは書きません。</p>
-<h2 id="s6">学習を本人の実務へ広げない</h2>
-<p>公務で欠損の理由を照会していたなら、その業務とSQLの実装は分けて説明します。入力不足、対象外、未測定などの意味を確認する工程は、今回のNULLの動作だけでは代替できません。逆に、SQLを実行したことだけで業務上の意味まで理解したとしません。</p>
-<p>成果物は、四行の教材、作成用SQL、集計結果、NULL抽出、全NULLとゼロ行の比較、確認範囲です。学習の説明なら「独立教材をSQLiteのメモリ内で実行し、NULLとゼロ、全行と値のある行、ゼロ置換の平均の差を検算した。本番接続や実務判断はしていない」と書けます。本人の経歴ではありません。作例は本人の事実へ置き換え、未実施の工程や成果を削除してください。内部テーブル、実データ、接続情報、秘密や個人情報を持ち出したり私用AIへ入力したりしません。</p>
-<aside class="blk blk--insight"><p class="blk__lbl">エージェントベストの見解</p><p>説明の材料にするときは、NULLを処理できるという一語より、何を数え、何を補い、どの条件で抽出したかを示すのが大切です。この教材は全NULL一行と対象ゼロ行も分け、合計の一致だけでは平均の意味を確認できないことを追います。本人が入力、期待値、結果を照合したなら、その工程を示す方法を勧めます。現職で集計対象の定義を深める選択にも理があります。小さな実行を全データ品質の保証や本番運用の経験へ広げず、理由の確認、実装、検証の本人分担を区別しましょう。資格や作例で採用は保証されず、求人要件は別に確かめます。</p></aside>
-<p>本人の事実と学習を分けて、<a href="../apply.html">転職準備の相談をする</a>ことができます。</p>
-<h2 id="s7">まとめとよくある質問</h2>
-<p>NULLとゼロ、全行と値のある行を分けます。ゼロ置換、抽出条件、全NULL、対象ゼロ行の違いを確認します。</p>
-<h3>COUNT(score)はゼロも数えませんか？</h3>
-<p>この教材ではゼロのCを数えます。数えないのはNULLのBで、COUNT(*)は四行すべてを数えます。</p>
-<h3>NULLはゼロへ置けばよいですか？</h3>
-<p>意味と目的を確認します。今回の平均は十から七・五へ変わり、補完の影響があることを示しています。</p>
-<h3>SUMがNULLなら対象行もゼロですか？</h3>
-<p>全行がNULLの場合もあります。COUNT(*)とCOUNT(score)を併せて、対象なしと値なしを分けます。</p>
-<section class="sources"><h2>出典</h2><ol><li><a href="https://www.sqlite.org/lang_aggfunc.html" target="_blank" rel="noopener noreferrer">SQLite Built-in Aggregate Functions</a></li><li><a href="https://www.sqlite.org/lang_expr.html" target="_blank" rel="noopener noreferrer">SQLite SQL Language Expressions</a></li></ol></section>
+<p>`total`はSQLite独自の関数で、値がないときもNULLではなく0.0を返します。便利な反面、「実績が0」と「データがない」の区別は消えます。事業の利用実績のように、0に意味がある数字では、`COUNT(*)`と`COUNT(score)`を一緒に出して区別してください。</p>
+<p>報告の表では、「0」「対象なし」「未入力あり」を別の表記にします。表記の約束は表の欄外に書き、翌月も同じにします。</p>
+<p>記入の例です。施設の利用人数なら、休館で数えていない月は「対象なし」、開館して利用がなかった月は「0」、報告が届いていない施設がある月は「未入力あり」と書きます。3つを空欄にまとめると、前年度との比較で、休館の月が利用の落ち込みに見えてしまいます。</p>
+<div class="adata"><p class="adata__h">求人データ：公務員の経験が活きる求人（サイト全体）</p><dl><div><dt>掲載中の求人</dt><dd>280件</dd></div><div><dt>募集している企業</dt><dd>94社</dd></div><div><dt>年収の中央値（下限〜上限）</dt><dd>500〜900万円</dd></div><div><dt>リモート可と読み取れる求人</dt><dd>48件</dd></div></dl><p class="adata__n">当サイトに掲載中の求人を自動で集計しています。求人は毎週入れ替わります。</p></div><aside class="ajobs" aria-label="公務員の経験が活きる求人"><p class="ajobs__h">公務員の経験が活きる求人</p><p class="ajobs__lead">行政・公共の仕事に近い求人から選んでいます。</p><div class="ajobs__list"><a class="ajob" href="../job/recsBeudN6DVISpEL/"><span class="ajob__co">バルテス株式会社</span><span class="ajob__t">【品質保証リーダー候補】多様なシステム・サービスの品質を支えるQAエンジニア｜品質を武器にしたキャリアアップを目指しませんか？</span><span class="ajob__m">プロジェクトマネージャー（Web・オープン系）（プロジェクト管理）<i aria-hidden="true">／</i>東京都・福岡県<i aria-hidden="true">／</i>500〜600万円</span><span class="ajob__go">求人を見る &rarr;</span></a><a class="ajob" href="../job/recuhcAVt9EI6Dt1S/"><span class="ajob__co">株式会社baton</span><span class="ajob__t">教員向け教材プラットフォーム「探究Knock」カスタマーサクセス・CRM</span><span class="ajob__m">カスタマーサクセス（営業）<i aria-hidden="true">／</i>東京都</span><span class="ajob__go">求人を見る &rarr;</span></a><a class="ajob" href="../job/rec3Xo5iKQMSlshZm/"><span class="ajob__co">株式会社日立産業制御ソリューションズ</span><span class="ajob__t">官公庁向けのインフラエンジニア</span><span class="ajob__m">インフラエンジニア（エンジニア）<i aria-hidden="true">／</i>神奈川県<i aria-hidden="true">／</i>430〜800万円</span><span class="ajob__tags"><b>行政が相手</b></span><span class="ajob__go">求人を見る &rarr;</span></a><a class="ajob" href="../job/rec38KSgmWtAxTYuz/"><span class="ajob__co">株式会社INDUSTRIAL-X</span><span class="ajob__t">事業開発マネジャー 宇宙ビジネス推進担当</span><span class="ajob__m">事業企画・事業統括（事業企画）<i aria-hidden="true">／</i>東京都<i aria-hidden="true">／</i>700〜1200万円</span><span class="ajob__go">求人を見る &rarr;</span></a></div><p class="ajobs__more"><a href="../?gov=1">求人をもっと見る &rarr;</a></p></aside>
+<h2 id="s5">空文字はNULLではないので、平均の分母に入る</h2>
+<p>CSVを取り込むと、空欄がNULLではなく空文字`''`になることがあります。先ほどの表に、scoreが`''`の行Eを足して確かめました。</p>
+<p>列を`INTEGER`で作っていても、数値にできない空文字は文字のまま入りました。`typeof(score)`は`text`、`score IS NULL`は偽です。結果は`COUNT(score)`が4、`SUM(score)`が30.0、`AVG(score)`が7.5になりました。公式文書は、平均の計算で数値に見えない文字を0として扱うとしています。空欄を除いたつもりが、0点を1件足したのと同じ形です。</p>
+<p>直すには、`AVG(NULLIF(score, ''))`のように空文字をNULLに置き換えます。この式では件数が3、平均が10.0に戻りました。取込の直後に`SELECT typeof(score), COUNT(*) FROM scores GROUP BY typeof(score);`を実行すれば、文字が混じっているかを一目で確かめられます。</p>
+<p>取込の直後に確かめる点は次の4つです。</p>
+<ul>
+<li>原本の行数と、表の行数が一致するか</li>
+<li>数値の列に、文字の型の行がないか</li>
+<li>空白だけの値や「－」「未」などの記号がないか</li>
+<li>空欄が何件あり、NULLと空文字のどちらで入ったか</li>
+</ul>
+<p>記号は`NULLIF`1回では消えません。どの記号を欠けとみなすかを一覧にして、担当の確認を取ってから置き換えます。置き換える前と後の件数を並べて残すと、何件を欠けに変えたのかを後から説明できます。</p>
+<p>並べ替えの位置も知っておくと役立ちます。SQLiteは昇順で並べるとNULLが先頭に来ます。「上位10件」を取る問い合わせでは、欠けた行が先頭を占めていないかを見てください。</p>
+<h2 id="s6">欠けた理由を聞いてから、扱いを決める</h2>
+<p>SQLは、値が欠けた理由を教えてくれません。理由によって正しい扱いが変わるので、担当者に次のように確かめます。</p>
+<div class="tw"><table>
+<thead><tr><th>欠けた理由</th><th>扱いの候補</th><th>担当者への聞き方</th></tr></thead><tbody>
+<tr><td>まだ入力されていない</td><td>集計を待つか、未入力の件数を添える</td><td>『入力の締切はいつですか』</td></tr>
+<tr><td>対象外の行</td><td>条件で除き、除いた件数を書く</td><td>『この区分は集計に含めますか』</td></tr>
+<tr><td>回答がなかった</td><td>値がある行で平均し、回答数を示す</td><td>『無回答は分母に入れますか』</td></tr>
+<tr><td>実績がなかった</td><td>元データに0を入れてもらう</td><td>『空欄は0件という意味ですか』</td></tr>
+</tbody></table></div>
+<p>理由が分からないまま0に置くと、後から元の状態に戻せません。元の列は残し、補った値は別の列か問い合わせの中で作ります。補った規則は、SQLのそばに1行で書いておきます。欠けた理由の分け方は<a href="skill3-missing-reasons.html">欠けたデータを理由別に残す</a>でも扱っています。</p>
+<h2 id="s7">経歴書には、分母を確かめた作業を書く</h2>
+<p>公務の経験で近いのは、照会の回答率を示したことや、未提出の団体や課を分けて集計したことです。SQLを実務で書いていないなら、学習と業務を分けて書きます。次は例です。</p>
+<div class="tw"><table>
+<thead><tr><th>書き方</th><th>文例（○は自分の数字に置き換える）</th></tr></thead><tbody>
+<tr><td>直す前</td><td>『SQLでデータ集計ができます』</td></tr>
+<tr><td>業務の経験</td><td>『○課への照会で、未回答を分母から除くかを決めて集計し、回答数を併記した』</td></tr>
+<tr><td>学習の経験</td><td>『架空の表をSQLiteで集計し、NULLと空文字で平均が変わることを確かめた』</td></tr>
+</tbody></table></div>
+<p>面接では『平均を出すときは、何件で割ったかを一緒に報告します。空欄の理由が分からない場合は、担当に確認してから扱いを決めます』と30秒ほどで話せます。求人票では、「抽出」「集計」「分析」のどこまでを担当するのか、SQLを自分で書くのかを読み分けてください。<a href="../?q=データ">データを扱う求人を探す</a>と、仕事内容の違いを比べられます。</p>
+<p>練習には自作の値だけを使い、庁内の台帳や住民の情報は持ち出さないでください。表の1行が何を表すかの整理は<a href="skill3-row-grain.html">1行の単位をそろえる</a>、CSVの取込の確認は<a href="skill3-csv-import.html">CSV取込の点検</a>が参考になります。重複した行の扱いは<a href="skill3-duplicate-records.html">重複レコードの扱い</a>で取り上げています。</p>
+<aside class="blk blk--insight"><p class="blk__lbl">エージェントベストの見解</p><p>面接の材料には、結果が合わなかった場面を1つ用意することをおすすめします。「平均が想定より低く、調べたら空欄が文字として取り込まれていた」という形なら、原因を追った順番まで話せます。</p>
+<p>業務でその場面がなければ、教材で起こしたと断ったうえで説明します。会計や事業の数字を扱ってきた人は、「分母は何か」を問う場面を経験しているはずです。SQLの構文は、その確認を画面で行う手段として添えると、担当の範囲が正しく伝わります。</p></aside>
+<h2 id="s8">まとめ</h2>
+<ul>
+<li>`COUNT(*)`は全行、`COUNT(列)`はNULLでない行を数えます</li>
+<li>0に置くかどうかで、平均の分母が変わります</li>
+<li>欠けの抽出は`IS NULL`を使い、`NOT IN`の一覧にはNULLを入れません</li>
+<li>空文字はNULLと別で、型を確かめてから集計します</li>
+<li>欠けた理由を聞き、件数を2つ並べて報告します</li>
+</ul>
+<h2 id="s9">よくある質問</h2>
+<h3>NULLは全部0に置き換えてから集計してよいですか</h3>
+<p>「空欄は実績0件」と担当者が確認できた列なら置き換えられます。未入力や対象外が混じる列では、平均が下がり、実績があるように見えることもあります。理由を分けてから決めてください。</p>
+<h3>合計だけを出すなら、NULLは気にしなくてよいですか</h3>
+<p>値のある行が1つでもあれば、`SUM`はNULLを除いて足します。ただし欠けた行が多いと、合計は実際より小さい可能性があります。値がある件数を併せて示してください。</p>
+<h3>表計算ソフトの平均と結果が違うのはなぜですか</h3>
+<p>空欄の扱いや、文字として入った値の扱いが違う可能性があります。両方で「件数」「合計」を出して比べると、どちらの分母がずれているかが分かります。</p>
+<h3>ほかのデータベースでも同じ結果になりますか</h3>
+<p>同じとは限りません。`total`はSQLiteの関数で、空文字の扱いや並び順の初期値も製品で違います。使う製品の公式文書を開き、数行の表で動作を確かめてください。</p>
+<section class="sources"><h2>出典</h2><ol><li><a href="https://www.sqlite.org/lang_aggfunc.html" target="_blank" rel="noopener noreferrer">Built-in Aggregate Functions｜SQLite</a></li><li><a href="https://www.sqlite.org/lang_expr.html" target="_blank" rel="noopener noreferrer">SQL Language Expressions｜SQLite</a></li><li><a href="https://www.sqlite.org/lang_select.html" target="_blank" rel="noopener noreferrer">SELECT｜SQLite</a></li><li><a href="https://www.sqlite.org/datatype3.html" target="_blank" rel="noopener noreferrer">Datatypes In SQLite｜SQLite</a></li></ol></section>
 </article>
 <div class="author"><p class="author__lbl">監修</p>
 <p class="author__name"><a href="https://www.agent-best.net/profile" target="_blank" rel="noopener">松岡 良次</a></p>
 <p class="author__bio">株式会社エージェントベスト代表。大手人材会社およびスタートアップ人材企業にて、IT・スタートアップ・メガベンチャー企業の採用支援に従事。独立後はIT・スタートアップ・コンサル領域に特化し、20〜30代のキャリア支援を行う。（厚生労働大臣許可 13-ユ-316964）</p></div>
-<section class="related"><h2>関連する記事</h2><div class="cards"><a class="card" href="skill3-sql-join-count.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-sql-join-count.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">結合したら件数が増えた｜SQLの一対多と集計重複を検証する</p></div></a><a class="card" href="skill3-html-structure.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-html-structure.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">見出しを太字で代用しない｜HTMLの構造を作って確かめる</p></div></a><a class="card" href="skill3-script-errors.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-script-errors.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">処理が途中で止まったときの記録｜例外・再実行・二重処理の対策</p></div></a><a class="card" href="skill3-function-tests.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-function-tests.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">自分で作った計算を確かめる｜入力と期待値から小さなテストを書く</p></div></a><a class="card" href="skill3-repro-environment.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-repro-environment.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">同じ手順でも動かない理由を減らす｜実行環境と依存関係の記録</p></div></a><a class="card" href="skill3-config-code.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-config-code.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">設定値を処理から分ける｜年度・パス・条件を安全に変更する</p></div></a></div><p class="related__more"><a href="./#cat-skill">資格・スキルの記事をもっと見る &rarr;</a></p></section>
+<section class="related"><h2>関連する記事</h2><div class="cards"><a class="card" href="skill3-sql-join-count.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-sql-join-count.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">結合したら件数が増えた｜SQLの一対多と集計重複を検証する</p></div></a><a class="card" href="skill3-html-structure.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-html-structure.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">見出しを太字で代用しない｜HTMLの構造を作って確かめる</p></div></a><a class="card" href="skill3-script-errors.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-script-errors.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">処理が途中で止まったときの記録｜例外・再実行・二重処理の対策</p></div></a><a class="card" href="skill3-function-tests.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-function-tests.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">自分で作った計算を確かめる｜入力と期待値から小さなテストを書く</p></div></a><a class="card" href="skill3-repro-environment.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-repro-environment.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">同じ手順でも動かない理由を減らす｜実行環境と依存関係の記録</p></div></a><a class="card" href="skill3-config-code.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-config-code.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">設定値を処理から分ける｜年度・パス・条件を安全に変更する</p></div></a></div><p class="related__more"><a href="./#cat-skill">資格・スキルの記事をもっと見る &rarr;</a></p></section>
 <section class="cta"><h2>「自分の経験に、どこで値段が付くのか」から相談できます</h2>
 <p>在職中でも、情報収集だけでも構いません。応募する求人が決まっていない段階のほうが、むしろ整理する意味があります。ご利用はすべて無料です。</p>
 <div class="cta__btns"><a class="cta__pri" href="../apply.html">無料で相談する</a>
@@ -297,7 +344,7 @@ blockquote p:last-child{margin-bottom:0}
 <a class="cta__sec" href="https://line.me/R/ti/p/@697nxhbt" target="_blank" rel="noopener noreferrer" data-line-cta="media-cta">LINEで相談する</a></div></section>
 </div>
 <aside class="side" aria-label="サイドバー">
-<section class="side__box"><h2 class="side__h">資格・スキルの記事</h2><div class="side__mini"><a class="mini" href="skill3-read-only-query.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-read-only-query.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">元データを書き換えずに集計を試す｜読取専用環境の学習手順</p></div></a><a class="mini" href="skill3-automation-log.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-automation-log.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">自動化が何を処理したかを残す｜成功・失敗・対象外のログ</p></div></a><a class="mini" href="skill3-git-review.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-git-review.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">変更をまとめて説明する｜差分とレビュー依頼を作る練習</p></div></a><a class="mini" href="skill3-inspection-photo.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-inspection-photo.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">点検写真を後で探せるようにする｜場所・対象・撮影条件の記録</p></div></a><a class="mini" href="skill3-maintenance-priority.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-maintenance-priority.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">設備の修繕候補を並べる｜劣化・影響・緊急度の整理</p></div></a></div><p class="related__more"><a href="./#cat-skill">もっと見る &rarr;</a></p></section>
+<section class="side__box"><h2 class="side__h">資格・スキルの記事</h2><div class="side__mini"><a class="mini" href="skill3-read-only-query.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-read-only-query.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">元データを書き換えずに集計を試す｜読取専用環境の学習手順</p></div></a><a class="mini" href="skill3-automation-log.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-automation-log.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">自動化が何を処理したかを残す｜成功・失敗・対象外のログ</p></div></a><a class="mini" href="skill3-git-review.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-git-review.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">変更をまとめて説明する｜差分とレビュー依頼を作る練習</p></div></a><a class="mini" href="skill3-inspection-photo.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-inspection-photo.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">点検写真を後で探せるようにする｜場所・対象・撮影条件の記録</p></div></a><a class="mini" href="skill3-maintenance-priority.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-maintenance-priority.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">設備の修繕候補を並べる｜劣化・影響・緊急度の整理</p></div></a></div><p class="related__more"><a href="./#cat-skill">もっと見る &rarr;</a></p></section>
 <section class="side__box"><h2 class="side__h">カテゴリ</h2><ul class="side__cats"><li><a href="./#cat-city">自治体別</a><span>350本</span></li><li><a href="./#cat-dept">部署別</a><span>351本</span></li><li><a href="./#cat-senkou">選考対策</a><span>496本</span></li><li><a href="./#cat-industry">業界研究</a><span>381本</span></li><li><a href="./#cat-seido">制度とお金</a><span>632本</span></li><li><a href="./#cat-skill">資格・スキル</a><span>300本</span></li></ul></section>
 <div class="side__sticky"><section class="side__box side__cta"><h2 class="side__h">転職の相談</h2><p>在職中でも、情報収集だけでも構いません。ご利用はすべて無料です。</p><a class="cta__pri" href="../apply.html">無料で相談する</a><a class="cta__sec" href="../">求人を見る</a><a class="cta__sec" href="https://line.me/R/ti/p/@697nxhbt" target="_blank" rel="noopener noreferrer" data-line-cta="media-side">LINEで相談する</a></section></div>
 </aside>

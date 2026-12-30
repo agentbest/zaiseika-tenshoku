@@ -9,11 +9,11 @@
 <link rel="icon" type="image/png" href="../assets/icon-192.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="canonical" href="https://zaiseikatenshoku.com/media/skill-sql.html">
-<meta name="description" content="保有するデータを容易に利用できるようにする措置の定めを出発点に、自分で取り出せることの意味を整理しました。">
+<meta name="description" content="台帳やシステムの抽出を依頼してきた自治体の職員向けに、SQLで何ができるか、条件の決め方、結合と集計で件数がずれる原因、練習と経歴書の書き方を整理します。">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="エージェントベストジョブ財政課転職">
 <meta property="og:title" content="SQL｜データを自分で取り出せることの価値">
-<meta property="og:description" content="保有するデータを容易に利用できるようにする措置の定めを出発点に、自分で取り出せることの意味を整理しました。">
+<meta property="og:description" content="台帳やシステムの抽出を依頼してきた自治体の職員向けに、SQLで何ができるか、条件の決め方、結合と集計で件数がずれる原因、練習と経歴書の書き方を整理します。">
 <meta property="og:url" content="https://zaiseikatenshoku.com/media/skill-sql.html">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:image" content="https://zaiseikatenshoku.com/media/cover/skill-sql.webp">
@@ -186,7 +186,7 @@ blockquote p:last-child{margin-bottom:0}
 .th.th--cover{padding:0;aspect-ratio:1200/630;background:var(--surface-2)}.th.th--cover::after{display:none}
 .post__cover{display:block;width:100%;height:auto;aspect-ratio:1200/630;border-radius:12px;margin:24px 0 30px;background:var(--surface-2)}
 @media(max-width:640px){.topbar__inner{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px}.brand{min-width:0}.brand__mark{flex-shrink:0}.brand__name,.brand__sub{white-space:nowrap}.btn-head{grid-column:2;grid-row:1;font-size:12px;padding:8px 12px}.gnav{grid-column:1/-1;grid-row:2;margin:0;gap:5px 14px}.gnav a{font-size:12px}}.adata{margin:36px 0 0;padding:16px 20px 12px;background:var(--surface);border:1px solid var(--line);border-radius:12px}.adata__h{margin:0 0 10px;font-size:15px;font-weight:700;line-height:1.5}.adata dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0}.adata dl>div{background:var(--surface-2);border-radius:8px;padding:8px 12px}.adata dt{font-size:11.5px;color:var(--ink-3);line-height:1.5}.adata dd{margin:2px 0 0;font-size:16px;font-weight:800}.adata__n{margin:8px 0 0;font-size:11.5px;color:var(--ink-3)}.adata+.ajobs{margin-top:14px}.ajobs{margin:36px 0;padding:20px 20px 14px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px}.ajobs__h{margin:0;font-size:17px;font-weight:700;color:var(--ink);line-height:1.5}.ajobs__lead{margin:4px 0 14px;font-size:13px;color:var(--ink-3);line-height:1.7}.ajobs__list{display:grid;gap:10px}.ajob{display:block;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);transition:border-color .15s}.ajob:hover,.ajob:focus-visible{border-color:var(--accent)}.ajob>span{display:block}.ajob__co{font-size:12px;color:var(--ink-3);line-height:1.5}.ajob__t{font-size:15px;font-weight:700;line-height:1.55;margin:2px 0 4px}.ajob__m{font-size:12.5px;color:var(--ink-2);line-height:1.6}.ajob__m i{font-style:normal;margin:0 4px;opacity:.5}.ajob__tags{margin-top:6px}.ajob__tags b{display:inline-block;font-weight:600;font-size:11px;padding:1px 8px;margin:0 6px 4px 0;border-radius:99px;background:var(--accent-soft);color:var(--accent-ink)}.ajob__go{margin-top:4px;font-size:12.5px;font-weight:700;color:var(--accent-ink)}.ajobs__more{margin:12px 0 0;text-align:right;font-size:13px}.ajobs__more a{font-weight:700}</style>
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"SQL｜データを自分で取り出せることの価値","description":"保有するデータを容易に利用できるようにする措置の定めを出発点に、自分で取り出せることの意味を整理しました。","mainEntityOfPage":"https://zaiseikatenshoku.com/media/skill-sql.html","image":["https://zaiseikatenshoku.com/media/cover/skill-sql.webp"],"author":{"@type":"Organization","name":"株式会社エージェントベスト"},"publisher":{"@type":"Organization","name":"エージェントベストジョブ財政課転職"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"財政課の転職求人","item":"https://zaiseikatenshoku.com/"},{"@type":"ListItem","position":2,"name":"記事","item":"https://zaiseikatenshoku.com/media/"},{"@type":"ListItem","position":3,"name":"SQL｜データを自分で取り出せることの価値","item":"https://zaiseikatenshoku.com/media/skill-sql.html"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"庁内のデータで練習してよいですか","acceptedAnswer":{"@type":"Answer","text":"所属の情報の担当に確認してください。庁内のシステムやデータの取扱いには、権限と規程があります。自己判断で操作しないでください。とくに、個人情報を含むデータについては、利用目的の範囲が定められています。扱いは生成AIの業務活用｜自治体での利用経験をどう語るかに整理した考え方と同じです。練習は、公開されているデータで行うほうが安全です。統計の公表データや、公開されているデータの一覧が使えます。許可を得た範囲で、読み取りに限って行ってください。"}},{"@type":"Question","name":"どの程度できれば、応募条件を満たしますか","acceptedAnswer":{"@type":"Answer","text":"求人票の書き方によります。「基本的な操作ができる方」であれば、条件を指定した抽出と、集計の経験で足りることがあります。一方、「設計・構築の経験」が求められている場合は、範囲が異なります。判断の目安は、応募条件の欄です。読み方は求人票の読み方｜どこを見れば実態が分かるかに整理しています。なお、できる範囲を正確に書いてください。広く書くと、入社後に困ります。「基本的な抽出と集計の経験あり。結合は学習中」という書き方で差し支えありません。"}},{"@type":"Question","name":"独学で学べますか","acceptedAnswer":{"@type":"Answer","text":"読み取りの範囲であれば、学びやすい部分です。公開されている学習の環境や、手元の表計算のデータを使った練習ができます。ただし、実務では、対象の表の構造を理解していることが前提になります。どの表に何が入っているかが分からないと、条件を書けません。行政での台帳や業務の理解は、この部分で効きます。なお、応募の時期が近い場合は、学習の優先順位を下げてください。職務経歴書の作成と、求人を読む作業のほうが、時期に直接効きます。扱いは選考スケジュールの組み方に整理しています。"}}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"SQL｜データを自分で取り出せることの価値","description":"台帳やシステムの抽出を依頼してきた自治体の職員向けに、SQLで何ができるか、条件の決め方、結合と集計で件数がずれる原因、練習と経歴書の書き方を整理します。","mainEntityOfPage":"https://zaiseikatenshoku.com/media/skill-sql.html","image":["https://zaiseikatenshoku.com/media/cover/skill-sql.webp"],"author":{"@type":"Organization","name":"株式会社エージェントベスト"},"publisher":{"@type":"Organization","name":"エージェントベストジョブ財政課転職"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"財政課の転職求人","item":"https://zaiseikatenshoku.com/"},{"@type":"ListItem","position":2,"name":"記事","item":"https://zaiseikatenshoku.com/media/"},{"@type":"ListItem","position":3,"name":"SQL｜データを自分で取り出せることの価値","item":"https://zaiseikatenshoku.com/media/skill-sql.html"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"事務職で、システムの担当をしたことがありません","acceptedAnswer":{"@type":"Answer","text":"書けるのは、抽出の条件を作った経験や、数字を照合した経験です。自分で問い合わせを書いていないなら、そのとおりに書き、練習の範囲を別の行に分けます。事業の企画や管理部門の求人では、定義を決めて確認した経験が判断材料になる場合があります。"}},{"@type":"Question","name":"表計算ソフトの関数が使えれば、SQLは不要ですか","acceptedAnswer":{"@type":"Answer","text":"件数が少なく、1人で一度だけ処理するなら表計算で足ります。件数が多い、複数の表を毎月突き合わせる、手順を引き継ぐという仕事では、SQLが役に立ちます。求人票の仕事内容に「データベース」「抽出」の語があるかを見て決めてください。表計算の力の示し方はExcel｜民間で最初に問われる水準はどこかにまとめています。"}},{"@type":"Question","name":"資格を取っておく必要はありますか","acceptedAnswer":{"@type":"Answer","text":"応募条件に特定の資格が書かれていれば準備します。書かれていなければ、資格より先に、何をどこまで書けるかを例で示せるようにします。情報処理技術者試験は2027年度から区分が変わる部分があるので、受けるなら試験の実施機関の公式ページで、今の区分と受付の状況を確かめてください。"}},{"@type":"Question","name":"業務で使ったデータの件数を、面接で話してよいですか","acceptedAnswer":{"@type":"Answer","text":"公表されていない数字は控えます。「数千件の台帳」のように幅で述べるか、事業の公表資料に載っている数字に限ります。個人や事業者が特定できる話し方は避け、迷うときは所属の規程と担当に確認してください。"}}]}]</script>
 </head>
 <body>
 <header class="topbar"><div class="topbar__inner">
@@ -205,169 +205,127 @@ blockquote p:last-child{margin-bottom:0}
 <div class="layout layout--post">
 <div>
 <article class="post">
-<div class="post__tags"><p class="post__eyebrow">資格・スキル / スキル</p><span class="post__date">2026年9月時点の情報</span></div>
+<div class="post__tags"><p class="post__eyebrow">資格・スキル / スキル</p><span class="post__date">2026年12月時点の情報</span></div>
 <h1>SQL｜データを自分で取り出せることの価値</h1>
-<p class="post__meta">2026年9月時点の公開情報にもとづきます。制度や募集要項は変わることがあるため、手続きの前に各機関の公式情報をご確認ください。</p>
+<p class="post__meta">2026年12月時点の公開情報にもとづきます。制度や募集要項は変わることがあるため、手続きの前に各機関の公式情報をご確認ください。</p>
 <img class="post__cover" src="cover/skill-sql.webp" alt="" width="1200" height="630" decoding="async" fetchpriority="high">
-<p><b>「データを見たいが、抽出を依頼して待つしかない」</b>という経験をお持ちの方がいらっしゃいます。</p>
-<p><b>自分で取り出せると、仕事の進め方が変わります。</b></p>
-<p>この記事では、<b>その意味</b>と、<b>学ぶ範囲</b>を扱います。</p>
-<p><b>⚠ 庁内のシステムやデータの取扱いには規程があります。</b><b>必ず、所属の情報の担当に確認してから進めてください。</b></p>
-<nav class="toc" aria-label="目次"><details open><summary>この記事の内容</summary><ol><li><a href="#s1">データは、使われる前提で持たれています</a></li><li><a href="#s2">自分で取り出せると、何が変わるか</a></li><li><a href="#s3">学ぶ範囲</a></li><li><a href="#s4">行政での経験との接続</a></li><li><a href="#s5">書き方の例</a></li><li><a href="#s6">学ぶときの注意</a></li><li><a href="#s7">どの転職先で効くか</a></li><li><a href="#s8">面接で聞かれやすいこと</a></li><li><a href="#s9">学ぶ前に考えること</a></li><li><a href="#s10">よくある失敗</a></li><li><a href="#s11">まとめ</a></li><li><a href="#s12">よくある質問</a></li></ol></details></nav>
-<h2 id="s1">データは、使われる前提で持たれています</h2>
-<p><b>官民データ活用推進基本法第11条第1項</b>です。</p>
-<blockquote><p><b>国及び地方公共団体は、自らが保有する官民データについて、個人及び法人の権利利益、国の安全等が害されることのないようにしつつ、国民がインターネットその他の高度情報通信ネットワークを通じて容易に利用できるよう、必要な措置を講ずるものとする。</b></p></blockquote>
-<p><b>「容易に利用できるよう」</b>という言葉が置かれています。</p>
-<p><b>そして、その前に「権利利益等が害されることのないようにしつつ」</b>という条件があります。</p>
-<p><b>つまり、データは、保護しながら使えるようにするもの</b>という位置づけです。</p>
-<p><b>保管するだけのものではありません。</b></p>
-<p><b>この考え方は、民間でも同じ</b>です。</p>
-<p><b>データを持っていても、取り出せなければ判断に使えません。</b></p>
-<h2 id="s2">自分で取り出せると、何が変わるか</h2>
+<p>SQLは、表の形で保存されたデータから、条件を指定して必要な行を取り出す言語です。市区町村や都道府県の職員がこれを身につける意味は、抽出を頼んで待つ仕事を減らすことよりも、「何を数えるか」を自分で決めて確かめ直せる点にあります。民間では、事業の企画や導入支援、管理部門の求人で使う場面があります。ただし、職場の業務システムに自分で接続してよいかは別の話で、権限と規程の範囲に限られます。</p>
+<nav class="toc" aria-label="目次"><details open><summary>この記事の内容</summary><ol><li><a href="#s1">抽出の依頼と、SQLで自分が書く場合の違い</a></li><li><a href="#s2">条件を日本語で決めてから、文にする</a></li><li><a href="#s3">結合と集計で件数がずれる4つの原因</a></li><li><a href="#s4">取り出せることと、取り出してよいことは別</a></li><li><a href="#s5">架空の表で、2週間練習する順番</a></li><li><a href="#s6">民間でSQLが出てくる仕事と、確かめること</a></li><li><a href="#s7">経歴書と面接で「どこまでできるか」を書き分ける</a></li><li><a href="#s8">まとめ</a></li><li><a href="#s9">よくある質問</a></li></ol></details></nav>
+<h2 id="s1">抽出の依頼と、SQLで自分が書く場合の違い</h2>
+<p>税や福祉の業務システム、施設の予約、申請の台帳などは、行と列を持つ表として蓄えられています。庁内では、情報の担当や事業者に抽出を頼む手順になっていることがあります。会社では、企画の担当が集計用のデータベースを直接読むことがあります。作業の分かれ方を比べます。</p>
 <div class="tw"><table>
-<thead><tr><th>場面</th><th>依頼して待つ場合</th><th>自分で取り出す場合</th></tr></thead><tbody>
-<tr><td>確認</td><td><b>数日かかる</b></td><td>その場で分かる</td></tr>
-<tr><td>試行</td><td>依頼が重なり、遠慮する</td><td><b>何度でも試せる</b></td></tr>
-<tr><td>条件の変更</td><td>再度の依頼</td><td>すぐに変えられる</td></tr>
-<tr><td>検証</td><td>結果を受け取るだけ</td><td><b>定義を確かめられる</b></td></tr>
-<tr><td>速さ</td><td>相手の都合による</td><td>自分の作業として進む</td></tr>
+<thead><tr><th>項目</th><th>抽出を依頼する</th><th>画面の検索や表計算で処理する</th><th>SQLで取り出す</th></tr></thead><tbody>
+<tr><td>条件の指定</td><td>文章で伝える</td><td>画面にある項目だけ</td><td>表の列なら組み合わせられる</td></tr>
+<tr><td>条件を変えるとき</td><td>依頼し直す</td><td>手作業をやり直す</td><td>1行を直して再実行する</td></tr>
+<tr><td>手順の記録</td><td>依頼書と回答</td><td>操作の記憶に頼りやすい</td><td>文がそのまま手順になる</td></tr>
+<tr><td>必要な権限</td><td>依頼の決裁</td><td>画面の利用権限</td><td>データベースの参照権限</td></tr>
+<tr><td>向く場面</td><td>本番の大きな抽出</td><td>件数の小さい一度きりの確認</td><td>繰り返す集計と検証</td></tr>
 </tbody></table></div>
-<p><b>2行目が、最も大きい</b>です。</p>
-<p><b>「この条件で見たらどうなるか」を何度も試せるかどうか</b>で、分析の質が変わります。</p>
-<p><b>依頼が前提だと、最初の1回で正解を出そうとして、試行が減ります。</b></p>
-<h2 id="s3">学ぶ範囲</h2>
+<p>表の3行目が実務で効きます。毎月同じ数字を出す仕事では、手順が文として残っていれば、担当が代わっても同じ条件で再現できます。反対に、画面の操作を重ねた集計は、後から「この件数はどう出したのか」と聞かれると、答えに時間がかかります。</p>
+<p>自治体の現場でも、事業者に抽出を頼むときは、対象の年度、項目、除く条件を書いて渡しているはずです。その依頼文を自分で実行できる形にしたものが、SQLの問い合わせだと考えると入りやすくなります。</p>
+<h2 id="s2">条件を日本語で決めてから、文にする</h2>
+<p>書き方より先に決めるのは、数える対象の定義です。たとえば「処理が滞っている申請の件数」は、言葉のままでは数えられません。次のように分解します。下の内容は説明のための例です。</p>
 <div class="tw"><table>
-<thead><tr><th>段階</th><th>内容</th></tr></thead><tbody>
-<tr><td>① 取り出す</td><td>条件を指定して抜き出す</td></tr>
-<tr><td>② 並べる・絞る</td><td>並び替え、件数の制限</td></tr>
-<tr><td>③ 集計する</td><td>件数、合計、平均、分類ごとの集計</td></tr>
-<tr><td>④ つなぐ</td><td>複数の表を結合する</td></tr>
-<tr><td>⑤ 整える</td><td>日付や文字の加工</td></tr>
-<tr><td>⑥ 書く順序を意識する</td><td>処理の重さを考える</td></tr>
+<thead><tr><th>決めること</th><th>この例の定義</th><th>決めないと起きるずれ</th></tr></thead><tbody>
+<tr><td>起点の日</td><td>受付日</td><td>入力日で数えると郵送分が後ろへずれる</td></tr>
+<tr><td>滞りの基準</td><td>基準日に受付から30日を超えて未決定</td><td>担当者ごとに感覚が違う</td></tr>
+<tr><td>取下げ</td><td>除く</td><td>未決定に残り続ける</td></tr>
+<tr><td>補正の待ち</td><td>別の区分で数える</td><td>担当の遅れと混ざる</td></tr>
+<tr><td>基準日</td><td>2026年11月30日</td><td>出した日で件数が変わる</td></tr>
 </tbody></table></div>
-<p><b>①〜③で、日常の確認はおおむね足ります。</b></p>
-<p><b>④が、実務で最も使う</b>部分です。</p>
-<p><b>台帳と履歴、申請と決定のように、複数の表を突き合わせる</b>場面が多いためです。</p>
-<p><b>⑥は、大量のデータを扱うようになってからで構いません。</b></p>
+<p>定義が決まると、問い合わせの形は短くなります。「申請」という表に、受付日、決定日、状態の列があるとすると、次のような文になります。</p>
+<blockquote><p>SELECT count(*) FROM 申請 WHERE 受付日 &lt; '2026-10-31' AND 決定日 IS NULL AND 状態 NOT IN ('取下げ', '補正待ち');</p></blockquote>
+<p>受付日を10月31日より前にしたのは、基準日の11月30日から数えて30日を超える分を取るためです。10月31日の受付はちょうど30日なので、含めません。表で決めたとおり、状態が「補正待ち」の申請も除き、別に数えます。このように、境目の1日を含むかどうかを手で確かめる作業が、集計の信用を支えます。</p>
+<p>決定日が空欄の行は、「決定日 = 空」ではなく IS NULL で指定します。PostgreSQLの文書では、値がNULLかどうかは比較演算子の「=」ではなく IS NULL で検査すると説明されています。NULLは値がない状態を表すためです。これを知らないと、該当がゼロ件と表示され、滞りがないと読み違えます。</p>
+<p>製品が違うと、日付の書き方や関数名が変わることがあります。入社後は、その会社が使う製品の文書で確かめてください。</p>
+<aside class="blk blk--insight"><p class="blk__lbl">エージェントベストの見解</p><p>SQLの学習を始める前に、直近で抽出を依頼した内容を1件選び、上の表の5項目を埋めてみることをおすすめします。埋まらない欄があれば、そこが文法より先に身につける部分です。</p>
+<p>逆に5項目がすぐ埋まる人は、職務経歴書に書ける材料をもう持っています。「定義を決めて依頼し、結果を照合した」という経験は、自分で文を書けるようになる前でも示せます。</p></aside>
+<h2 id="s3">結合と集計で件数がずれる4つの原因</h2>
+<p>実務では、1つの表だけで足りない場面が出ます。申請の表と、世帯や事業者の表を突き合わせる操作が「結合」です。PostgreSQLの文書は、2つの表の行を、指定した式に従って組み合わせる問い合わせとして説明しています。一致しない行は、普通の結合では結果に出ません。片方を全部残すには外部結合（LEFT OUTER JOIN など）を使います。</p>
+<div class="tw"><table>
+<thead><tr><th>原因</th><th>起きること</th><th>確かめ方</th></tr></thead><tbody>
+<tr><td>内部結合で相手がない行が落ちる</td><td>台帳の件数より結果が少ない</td><td>結合の前後で件数を数える</td></tr>
+<tr><td>相手の表に同じ番号が複数ある</td><td>1件が2件、3件に増える</td><td>番号ごとの行数を数える</td></tr>
+<tr><td>条件を置く場所が違う</td><td>集計の前後で対象が変わる</td><td>行を絞る条件と集計後の条件を分ける</td></tr>
+<tr><td>空欄の扱い</td><td>合計や件数から漏れる</td><td>空欄の件数を別に出す</td></tr>
+</tbody></table></div>
+<p>2つ目は見落としやすい形です。事業者の表に移転前と移転後の2行があると、申請100件を結合した結果が100件を超えます。合計金額まで膨らむので、結合した後は元の件数と突き合わせてください。決算の数字を予算の内訳と照合する感覚と同じです。</p>
+<p>条件の置き場所も押さえておきます。集約の文書では、WHERE は集計する前の行を選び、HAVING は集計した後のまとまりを選ぶと説明されています。「地区ごとの件数を出し、10件以上の地区だけ残す」なら、地区で GROUP BY し、件数の条件は HAVING に書きます。WHERE の中に count を書いても動きません。</p>
+<p><a href="skill-yoken.html">要件定義｜各課ヒアリングの経験をそのまま職務にする</a>で扱う要件の整理でも、件数の定義が曖昧だと後工程でもめます。数の定義は、技術の担当に渡す前に固めておくと手戻りを防げます。</p>
 <figure class="article-visual article-visual--inline"><img src="images/photo-technology-800.webp" srcset="images/photo-technology-480.webp 480w, images/photo-technology-800.webp 800w, images/photo-technology-1200.webp 1200w" sizes="(max-width:760px) calc(100vw - 28px), 720px" width="1200" height="800" alt="コードを表示したノートパソコンと作業机" loading="lazy" decoding="async"><figcaption>写真：<a href="https://www.pexels.com/photo/modern-workspace-with-laptop-and-code-display-34804003/" target="_blank" rel="noopener noreferrer">Daniil Komov / Pexels</a>（<a href="https://www.pexels.com/license/" target="_blank" rel="noopener noreferrer">利用条件</a>）。記事で扱う自治体・企業・人物の実写ではありません。</figcaption></figure>
-<h2 id="s4">行政での経験との接続</h2>
+<h2 id="s4">取り出せることと、取り出してよいことは別</h2>
+<p>在職中の人が最初に線を引くべきなのは、練習に職場のデータを使わないことです。個人情報保護法第67条は、行政機関等の職員や職員だった者に、業務で知った個人情報をみだりに他人に知らせたり、不当な目的に利用したりすることを禁じています。第69条は、法令に基づく場合などを除き、利用目的以外の目的で保有個人情報を自ら利用し、又は提供することを制限しています。</p>
+<p>地方公務員法第34条の守秘義務は、退職した後も続きます。自分の学習のために業務の表を持ち帰る行為は、練習という名目でも認められる理由になりません。</p>
 <div class="tw"><table>
-<thead><tr><th>経験</th><th>接続する部分</th></tr></thead><tbody>
-<tr><td>① 台帳の管理</td><td><b>表の構造の理解</b></td></tr>
-<tr><td>② 抽出の依頼</td><td>条件を言葉で定義する力</td></tr>
-<tr><td>③ 統計の作成</td><td>集計の設計</td></tr>
-<tr><td>④ 定義の確認</td><td><b>何を数えたものか</b></td></tr>
-<tr><td>⑤ 突き合わせ</td><td>複数の資料の照合</td></tr>
-<tr><td>⑥ 個人情報の扱い</td><td>取り出してよい範囲の判断</td></tr>
+<thead><tr><th>場面</th><th>判断の目安</th><th>次にすること</th></tr></thead><tbody>
+<tr><td>庁内の研修用の環境がある</td><td>利用の範囲が決まっている</td><td>情報の担当に手続きを聞く</td></tr>
+<tr><td>業務で参照権限がある</td><td>業務の目的に限る</td><td>私的な練習には使わない</td></tr>
+<tr><td>自宅のパソコンで練習する</td><td>公開された統計か、自分で作った表</td><td>個人の名前に似た値も入れない</td></tr>
+<tr><td>応募書類に成果を書く</td><td>件数や内容は公表の範囲</td><td>判断に迷う数字は伏せる</td></tr>
 </tbody></table></div>
-<p><b>②が効きます。</b></p>
-<p><b>抽出を依頼するとき、「どの条件で、どの項目を、どの期間」</b>を指定してきたはずです。</p>
-<p><b>これは、取り出しの条件を言葉にする作業</b>です。</p>
-<p><b>自分で書く場合も、同じ整理が先にあります。</b></p>
-<p><b>⑥について。</b></p>
-<p><b>取り出せることと、取り出してよいことは別</b>です。</p>
-<p><b>扱いは</b><a href="skill-seiseiai.html">生成AIの業務活用｜自治体での利用経験をどう語るか</a><b>にも整理しています。</b></p>
-<h2 id="s5">書き方の例</h2>
-<p><b>悪い例</b></p>
-<blockquote><p>データベースの操作ができます。</p></blockquote>
-<p><b>良い例</b></p>
-<blockquote><p>◯◯に関する台帳（約◯件）について、<b>条件を指定した抽出と、分類ごとの集計を実施。</b>申請の台帳と決定の記録を<b>突き合わせ、処理の状況を月次で確認する手順を整備。</b><b>取り出す項目は、公表・共有の範囲に応じて限定し、個人が特定されない形に整理。</b></p></blockquote>
-<p><b>「件数」「操作の内容」「運用」「配慮」</b>が入っています。</p>
-<p><b>基本の型は</b><a href="senko-shokumu-kihon.html">公務員の職務経歴書｜民間で読まれる形にする基本</a><b>に整理しています。</b></p>
-<aside class="blk blk--insight"><p class="blk__lbl">エージェントベストの見解</p><p>データの取り出しについて、<b>面談でお伝えしているのが「条件を言葉にできることが先です」</b>という点です。<b>「操作ができる」ことより、「何を取り出すべきかを決められる」ことのほうが難しい</b>場面があります。たとえば、「申請が滞っている件数」を出すとしましょう。<b>どの時点を起点とするか、どの状態を滞っているとみなすか、取り下げられたものを含めるか。</b><b>この定義を決めないと、数字が出ません。</b>行政では、<b>統計や報告のたびに、この定義を確認してきた</b>はずです。<b>そして、定義を確かめずに出した数字が、後から食い違う。</b>この事故は、民間でも起きています。書類には、<b>「抽出の条件と、集計の定義を整理したうえで実施」</b>と書いてください。<b>操作の技術は入社後に伸びますが、定義を確かめる習慣は、すぐには身につきません。</b>ご利用は無料です（紹介手数料は採用企業の負担です）。</p></aside>
+<p>自分の台帳を思い出して、同じ形の架空の表を作る方法もあります。氏名や住所は使わず、番号、受付日、状態、区分の4列程度にします。行の中身を自分で決めておけば、答えの件数を手で数えられるので、問い合わせが正しいかを判定できます。</p>
 <div class="adata"><p class="adata__h">求人データ：この記事の内容に近い求人</p><dl><div><dt>掲載中の求人</dt><dd>52件</dd></div><div><dt>募集している企業</dt><dd>33社</dd></div><div><dt>年収の中央値（下限〜上限）</dt><dd>600〜1000万円</dd></div><div><dt>リモート可と読み取れる求人</dt><dd>13件</dd></div></dl><p class="adata__n">当サイトに掲載中の求人を自動で集計しています。求人は毎週入れ替わります。</p></div><aside class="ajobs" aria-label="この記事の内容に近い求人"><p class="ajobs__h">この記事の内容に近い求人</p><p class="ajobs__lead">記事で扱った仕事・資格と関わりのある求人です。</p><div class="ajobs__list"><a class="ajob" href="../job/recPzHtieqLVqAlOn/"><span class="ajob__co">株式会社分析屋</span><span class="ajob__t">リモートOK【データアナリスト候補（DX支援・マーケティング支援）】東京・神奈川勤務　※プライム市場上場の株式会社SHIFTグループ</span><span class="ajob__m">データサイエンティスト（エンジニア）<i aria-hidden="true">／</i>東京都<i aria-hidden="true">／</i>350〜500万円</span><span class="ajob__go">求人を見る &rarr;</span></a><a class="ajob" href="../job/reccaXkZ1Qf9wm137/"><span class="ajob__co">株式会社Solafune</span><span class="ajob__t">R&amp;Dリサーチャー｜地理空間・公共プロジェクト</span><span class="ajob__m">データサイエンティスト（エンジニア）<i aria-hidden="true">／</i>東京都<i aria-hidden="true">／</i>600〜900万円</span><span class="ajob__tags"><b>行政が相手</b><b>財政・会計が効く</b></span><span class="ajob__go">求人を見る &rarr;</span></a><a class="ajob" href="../job/recOB4LDSVvBEmm35/"><span class="ajob__co">株式会社unerry</span><span class="ajob__t">スマートシティ分析プランニング・コンサルタント</span><span class="ajob__m">戦略コンサルタント（コンサルタント）<i aria-hidden="true">／</i>東京都<i aria-hidden="true">／</i>700〜1200万円</span><span class="ajob__go">求人を見る &rarr;</span></a><a class="ajob" href="../job/recphSvVBnUi8JbZh/"><span class="ajob__co">LocationMind株式会社</span><span class="ajob__t">405:アカウントエグゼクティブ・技術営業（人流データ）</span><span class="ajob__m">プリセールス・技術営業（営業）<i aria-hidden="true">／</i>東京都</span><span class="ajob__go">求人を見る &rarr;</span></a></div><p class="ajobs__more"><a href="../?q=%E3%83%87%E3%83%BC%E3%82%BF">関連する求人をもっと見る &rarr;</a></p></aside>
-<h2 id="s6">学ぶときの注意</h2>
+<h2 id="s5">架空の表で、2週間練習する順番</h2>
+<p>学ぶ範囲は、読み取りの操作に絞ります。更新や削除の文は、練習の環境でも、戻し方が分かってから触れば足ります。順番の一例を示します。</p>
 <div class="tw"><table>
-<thead><tr><th>注意</th><th>内容</th></tr></thead><tbody>
-<tr><td>① 規程の確認</td><td><b>所属の情報の担当へ</b></td></tr>
-<tr><td>② 業務のデータで試さない</td><td>許可がない限り</td></tr>
-<tr><td>③ 公開されているデータで練習</td><td>統計、オープンデータ</td></tr>
-<tr><td>④ 個人情報の扱い</td><td>取り出す項目を限定する</td></tr>
-<tr><td>⑤ 更新の操作に触れない</td><td><b>読み取りに限る</b></td></tr>
+<thead><tr><th>日数の目安</th><th>やること</th><th>できたかの確かめ方</th></tr></thead><tbody>
+<tr><td>1〜3日</td><td>列を選び、条件で行を絞る</td><td>手で数えた件数と一致する</td></tr>
+<tr><td>4〜6日</td><td>並び替えと件数の制限</td><td>上位5件が想定どおり</td></tr>
+<tr><td>7〜9日</td><td>件数、合計、分類ごとの集計</td><td>分類の合計が全体と一致する</td></tr>
+<tr><td>10〜12日</td><td>2つの表の結合</td><td>結合の前後の件数を説明できる</td></tr>
+<tr><td>13〜14日</td><td>空欄と日付の境目</td><td>30日ちょうどの扱いを説明できる</td></tr>
 </tbody></table></div>
-<p><b>⑤が重要</b>です。</p>
-<p><b>学習の段階では、読み取りの操作だけを扱ってください。</b></p>
-<p><b>書き換えや削除の操作は、業務のデータでは行わないでください。</b></p>
-<p><b>⚠ 庁内のシステムに対する操作は、権限と規程の範囲で行うものです。</b><b>自己判断で試さないでください。</b></p>
-<h2 id="s7">どの転職先で効くか</h2>
+<p>例題は、滞った申請の件数、地区ごとの受付件数、月ごとの決定件数のように、自分が実務で聞かれた数にします。教材の題材より、結果がおかしいときに気づきやすくなります。公開されている統計の表を使って、行を絞る練習をするのも安全です。</p>
+<p>練習の記録は、問い合わせの文、期待した件数、実際の件数、ずれた理由の4つを残してください。ずれの記録は、面接で「失敗にどう気づいたか」を聞かれたときの材料になります。データをまとめて分析する力まで広げるなら、<a href="skill-databunseki.html">データ分析｜EBPMの延長で身につける範囲</a>で範囲を確かめられます。</p>
+<p>応募の締切が近いなら、練習より書類を先にします。練習は入社後も続けられますが、応募は時期を逃すとやり直せません。</p>
+<aside class="blk blk--insight"><p class="blk__lbl">エージェントベストの見解</p><p>応募先を選ぶときは、求人票の「SQL」が必須条件か歓迎条件かを分けて読むことをおすすめします。必須とする求人でも、求める深さは「抽出」「集計」「設計」で違います。</p>
+<p>面接前に聞けるなら、「この仕事で書くのは、読み取りの問い合わせが中心ですか。表の設計も担いますか」と尋ねると、準備の量を決められます。読み取りが中心なら、定義を固めた経験を前に出す準備が合います。</p></aside>
+<h2 id="s6">民間でSQLが出てくる仕事と、確かめること</h2>
+<p>同じSQLでも、仕事によって使い方が変わります。応募先の仕事内容を、次の型に分けて読むと、準備する例が選べます。</p>
 <div class="tw"><table>
-<thead><tr><th>領域</th><th>使いどころ</th></tr></thead><tbody>
-<tr><td>① 自治体向けのシステム</td><td><b>業務と表の構造の理解</b></td></tr>
-<tr><td>② 業務の改善の支援</td><td>現状の把握</td></tr>
-<tr><td>③ 集計・報告の部門</td><td>定期の抽出</td></tr>
-<tr><td>④ 事業の企画</td><td>数字で確かめる</td></tr>
-<tr><td>⑤ 導入の支援</td><td>移行の確認</td></tr>
+<thead><tr><th>仕事の型</th><th>SQLで行う作業の例</th><th>公務員の経験で近いもの</th><th>応募前に確かめること</th></tr></thead><tbody>
+<tr><td>システムの導入支援</td><td>旧システムと新システムの件数を突き合わせる</td><td>台帳の移し替えと照合</td><td>データ移行を担当するか</td></tr>
+<tr><td>事業の企画</td><td>利用の状況を条件別に集計する</td><td>利用実績の集計と説明</td><td>抽出は自分か、専任の担当か</td></tr>
+<tr><td>事務の受託・運営</td><td>処理の残り件数と期限を毎日出す</td><td>期限つきの事務の進行管理</td><td>画面の集計で足りるか</td></tr>
+<tr><td>管理部門</td><td>月次の数字を元の記録と合わせる</td><td>予算の執行状況の確認</td><td>会計の仕組みとの関係</td></tr>
 </tbody></table></div>
-<p><b>⑤について。</b></p>
-<p><b>システムを入れ替える場面では、移行前後のデータの件数や内容を突き合わせる</b>作業が生じます。</p>
-<p><b>この確認ができる人</b>は、導入の現場で必要とされます。</p>
-<p><b>探し方は</b><a href="senko-sagasu-kyujin.html">公務員経験が活きる求人の探し方</a><b>に整理しています。</b></p>
-<h2 id="s8">面接で聞かれやすいこと</h2>
+<p>導入支援では、移し替えの確認が分かりやすい場面です。国の情報システム向けの実践ガイドブックには、移行の確認として、レコードの件数やハッシュ値（内容から計算する照合用の値）を移行の前後で比べる方法が挙げられています。自治体の調達に直接適用される文書ではありませんが、何を確かめるかの参考になります。</p>
+<p>件数が同じでも安心はできません。100件が100件に移っても、日付の列が全部空欄になっている、金額が1桁ずれている、といった不具合は残ります。区分ごとの件数、金額の合計、空欄の件数を前後で並べると、早く気づけます。年度替わりの台帳の繰越しで、合計を突き合わせた経験がある人は、この確認の意味を具体的に話せます。</p>
+<h2 id="s7">経歴書と面接で「どこまでできるか」を書き分ける</h2>
+<p>できる範囲は、操作の名前ではなく、対象と確かめ方で書きます。次の文例は形の例で、件数や内容は自分の事実に置き換えてください。</p>
 <div class="tw"><table>
-<thead><tr><th>質問の趣旨</th><th>用意しておくこと</th></tr></thead><tbody>
-<tr><td>扱ったデータ</td><td><b>件数、種類</b></td></tr>
-<tr><td>条件の決め方</td><td>定義をどう確かめたか</td></tr>
-<tr><td>集計の経験</td><td>何を、どの単位で</td></tr>
-<tr><td>取扱いの配慮</td><td>項目の限定、公表の範囲</td></tr>
-<tr><td>できる範囲</td><td><b>正確に、限定して</b></td></tr>
+<thead><tr><th>直す前</th><th>直した後の例</th></tr></thead><tbody>
+<tr><td>データベースを扱えます</td><td>申請の表と決定の表を突き合わせ、未決定の件数を月次で確認した</td></tr>
+<tr><td>抽出ができます</td><td>事業者へ渡す抽出条件（年度、対象、除外）を作成し、回答を台帳と照合した</td></tr>
+<tr><td>SQLを勉強中です</td><td>架空の2表で、結合と分類ごとの集計を自分で書き、件数を手計算と合わせた</td></tr>
 </tbody></table></div>
-<p><b>5行目です。</b></p>
-<p><b>できないことを書かないでください。</b></p>
-<p><b>「条件を指定した抽出と、基本的な集計の経験あり」</b>という形で、範囲を明示してください。</p>
-<p><a href="../apply.html">経験の言い換えから相談する</a>こともできます。</p>
-<h2 id="s9">学ぶ前に考えること</h2>
-<div class="tw"><table>
-<thead><tr><th>確認すること</th><th>内容</th></tr></thead><tbody>
-<tr><td>① すでにある経験</td><td><b>台帳、抽出の依頼、統計</b></td></tr>
-<tr><td>② 応募したい求人の条件</td><td>必須か、歓迎か</td></tr>
-<tr><td>③ 目的</td><td>確認のためか、職務とするためか</td></tr>
-<tr><td>④ 期限</td><td>応募の時期までに間に合うか</td></tr>
-</tbody></table></div>
-<p><b>なお、覚えれば転職できる、という関係にはありません。</b></p>
-<p><b>何を取り出し、どう確かめ、どう使ったか</b>が、評価の対象です。</p>
-<h2 id="s10">よくある失敗</h2>
-<p><b>1. 「操作ができる」とだけ書く</b></p>
-<p><b>何を取り出したか</b>を書いてください。</p>
-<p><b>2. 条件の定義に触れない</b></p>
-<p><b>最も難しい部分</b>です。</p>
-<p><b>3. できる範囲を広く書く</b></p>
-<p><b>入社後に困ります。</b></p>
-<p><b>4. 規程を確認せずに試す</b></p>
-<p><b>情報の担当に確認</b>してください。</p>
-<p><b>5. 業務のデータで練習する</b></p>
-<p><b>公開されているデータ</b>を使ってください。</p>
-<p><b>6. 更新の操作に触れる</b></p>
-<p><b>読み取りに限って</b>ください。</p>
-<p><b>7. 取扱いの配慮を書かない</b></p>
-<p><b>取り出してよい範囲の判断</b>も経験です。</p>
-<p><b>8. 覚えれば進めると考える</b></p>
-<p><b>どう確かめ、どう使ったか</b>が評価の対象です。</p>
-<aside class="blk blk--insight"><p class="blk__lbl">エージェントベストの見解</p><p>ここまで学ぶ話をしておいて逆のことを言いますが、<b>自分で書けなくても、依頼の精度が上がるだけで価値があります。</b>面談で拝見していると、<b>「書けないので、この分野は無理だ」と考える方</b>がいらっしゃいます。ところが、<b>実務で困るのは、依頼の内容が曖昧なとき</b>です。「だいたいの件数を出してほしい」では、受けた側が何度も確認することになります。一方、<b>「◯月◯日時点で、状態が◯◯の件を、分類ごとに件数で」</b>と指定できれば、一度で済みます。<b>この指定ができる人は、技術の担当者から重宝されます。</b>そして、<b>この力は、抽出を依頼してきた経験から身につきます。</b>ですから、書類には、<b>「抽出の条件を定義して依頼し、結果を検証したうえで報告に使用」</b>と書いてください。<b>書ける人と、頼める人の両方が必要</b>です。自分がどちらを目指すかを、先に決めてください。在職中でも、情報収集だけでも構いません。</p></aside>
-<p><a href="https://line.me/R/ti/p/@697nxhbt" target="_blank" rel="noopener noreferrer">LINEで短く聞くこともできます</a></p>
-<h2 id="s11">まとめ</h2>
+<p>面接の1分の答えは、数える対象、定義、確かめ方の順にします。</p>
+<blockquote><p>「未処理件数の集計を担当しました。受付日と決定日のどちらで数えるか、取下げを含むかを決め、台帳の件数と突き合わせました。SQLは読み取りの結合と集計まで練習しています。」</p></blockquote>
+<p>「書けます」とだけ言わず、結合と集計まで、と範囲を示すほうが、入社後の期待がそろいます。面接で紙に書かされる場面に備えて、滞った申請の例を空で書けるようにしておくと落ち着いて話せます。</p>
+<p><a href="../?gov=1">行政が相手の求人を見る</a>と、自治体向けの事業で、データの扱いがどう書かれているかを確かめられます。職務経歴書の全体の型は<a href="senko-shokumu-kihon.html">公務員の職務経歴書｜民間で読まれる形にする基本</a>が参考になります。</p>
+<h2 id="s8">まとめ</h2>
 <ul>
-<li><b>官民データ活用推進基本法第11条第1項</b>は、<b>権利利益等が害されることのないようにしつつ、容易に利用できるよう必要な措置を講ずる</b>としています。<b>データは保護しながら使えるようにするもの</b>です</li>
-<li><b>自分で取り出せると、試行の回数が増えます。</b>依頼が前提だと、試行が減ります</li>
-<li>学ぶのは、<b>①取り出す ②並べる・絞る ③集計する ④つなぐ ⑤整える ⑥順序</b>です。<b>①〜③で日常の確認は足ります</b></li>
-<li>行政での<b>抽出の依頼の経験</b>は、<b>条件を言葉にする力</b>として接続します</li>
-<li><b>取り出せることと、取り出してよいことは別</b>です</li>
-<li>学習は、<b>規程を確認し、公開されているデータで、読み取りに限って</b>行ってください</li>
-<li><b>依頼の精度が上がるだけでも価値があります</b></li>
+<li>SQLは、条件を指定して表から行を取り出す言語で、手順が文に残ります</li>
+<li>数える前に、起点の日、基準、除くもの、基準日を決めます</li>
+<li>空欄は IS NULL で指定し、結合の後は件数を元と突き合わせます</li>
+<li>練習は架空の表か公開の統計で行い、業務のデータは使いません</li>
+<li>経歴書には、対象、定義、確かめ方、できる範囲を書きます</li>
 </ul>
-<p>行政が相手の求人もまとまっています。<a href="../?gov=1">行政が相手の求人を見てみる</a>。</p>
-<h2 id="s12">よくある質問</h2>
-<h3>庁内のデータで練習してよいですか</h3>
-<p><b>所属の情報の担当に確認してください。</b>庁内のシステムやデータの取扱いには、<b>権限と規程</b>があります。<b>自己判断で操作しないでください。</b>とくに、<b>個人情報を含むデータ</b>については、<b>利用目的の範囲</b>が定められています。扱いは<a href="skill-seiseiai.html">生成AIの業務活用｜自治体での利用経験をどう語るか</a>に整理した考え方と同じです。<b>練習は、公開されているデータで行う</b>ほうが安全です。統計の公表データや、公開されているデータの一覧が使えます。<b>許可を得た範囲で、読み取りに限って</b>行ってください。</p>
-<h3>どの程度できれば、応募条件を満たしますか</h3>
-<p><b>求人票の書き方によります。</b>「基本的な操作ができる方」であれば、<b>条件を指定した抽出と、集計の経験</b>で足りることがあります。一方、「設計・構築の経験」が求められている場合は、<b>範囲が異なります。</b>判断の目安は、<b>応募条件の欄</b>です。読み方は<a href="senko-sagasu-kyujinhyo.html">求人票の読み方｜どこを見れば実態が分かるか</a>に整理しています。なお、<b>できる範囲を正確に書いて</b>ください。<b>広く書くと、入社後に困ります。</b>「基本的な抽出と集計の経験あり。結合は学習中」という書き方で差し支えありません。</p>
-<h3>独学で学べますか</h3>
-<p><b>読み取りの範囲であれば、学びやすい部分です。</b>公開されている学習の環境や、手元の表計算のデータを使った練習ができます。ただし、<b>実務では、対象の表の構造を理解していることが前提</b>になります。<b>どの表に何が入っているかが分からないと、条件を書けません。</b>行政での台帳や業務の理解は、<b>この部分で効きます。</b>なお、<b>応募の時期が近い場合は、学習の優先順位を下げて</b>ください。<b>職務経歴書の作成と、求人を読む作業</b>のほうが、時期に直接効きます。扱いは<a href="senko-sagasu-schedule.html">選考スケジュールの組み方</a>に整理しています。</p>
-<section class="sources"><h2>出典</h2><ol><li><a href="https://laws.e-gov.go.jp/law/428AC1000000103" target="_blank" rel="noopener noreferrer">官民データ活用推進基本法 第11条（国及び地方公共団体等が保有する官民データの容易な利用等）｜e-Gov法令検索</a></li></ol></section>
+<h2 id="s9">よくある質問</h2>
+<h3>事務職で、システムの担当をしたことがありません</h3>
+<p>書けるのは、抽出の条件を作った経験や、数字を照合した経験です。自分で問い合わせを書いていないなら、そのとおりに書き、練習の範囲を別の行に分けます。事業の企画や管理部門の求人では、定義を決めて確認した経験が判断材料になる場合があります。</p>
+<h3>表計算ソフトの関数が使えれば、SQLは不要ですか</h3>
+<p>件数が少なく、1人で一度だけ処理するなら表計算で足ります。件数が多い、複数の表を毎月突き合わせる、手順を引き継ぐという仕事では、SQLが役に立ちます。求人票の仕事内容に「データベース」「抽出」の語があるかを見て決めてください。表計算の力の示し方は<a href="skill-excel.html">Excel｜民間で最初に問われる水準はどこか</a>にまとめています。</p>
+<h3>資格を取っておく必要はありますか</h3>
+<p>応募条件に特定の資格が書かれていれば準備します。書かれていなければ、資格より先に、何をどこまで書けるかを例で示せるようにします。情報処理技術者試験は2027年度から区分が変わる部分があるので、受けるなら試験の実施機関の公式ページで、今の区分と受付の状況を確かめてください。</p>
+<h3>業務で使ったデータの件数を、面接で話してよいですか</h3>
+<p>公表されていない数字は控えます。「数千件の台帳」のように幅で述べるか、事業の公表資料に載っている数字に限ります。個人や事業者が特定できる話し方は避け、迷うときは所属の規程と担当に確認してください。</p>
+<section class="sources"><h2>出典</h2><ol><li><a href="https://www.postgresql.jp/document/current/html/tutorial-join.html" target="_blank" rel="noopener noreferrer">PostgreSQL日本語文書 テーブル間を結合｜日本PostgreSQLユーザ会</a></li><li><a href="https://www.postgresql.jp/document/current/html/tutorial-agg.html" target="_blank" rel="noopener noreferrer">PostgreSQL日本語文書 集約関数｜日本PostgreSQLユーザ会</a></li><li><a href="https://www.postgresql.jp/document/current/html/functions-comparison.html" target="_blank" rel="noopener noreferrer">PostgreSQL日本語文書 比較関数および演算子｜日本PostgreSQLユーザ会</a></li><li><a href="https://laws.e-gov.go.jp/law/415AC0000000057" target="_blank" rel="noopener noreferrer">個人情報の保護に関する法律 第67条・第69条｜e-Gov法令検索</a></li><li><a href="https://laws.e-gov.go.jp/law/325AC0000000261" target="_blank" rel="noopener noreferrer">地方公務員法 第34条｜e-Gov法令検索</a></li><li><a href="https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf" target="_blank" rel="noopener noreferrer">デジタル・ガバメント推進標準ガイドライン実践ガイドブック（DS-120）｜デジタル庁</a></li></ol></section>
 </article>
 <div class="author"><p class="author__lbl">監修</p>
 <p class="author__name"><a href="https://www.agent-best.net/profile" target="_blank" rel="noopener">松岡 良次</a></p>
 <p class="author__bio">株式会社エージェントベスト代表。大手人材会社およびスタートアップ人材企業にて、IT・スタートアップ・メガベンチャー企業の採用支援に従事。独立後はIT・スタートアップ・コンサル領域に特化し、20〜30代のキャリア支援を行う。（厚生労働大臣許可 13-ユ-316964）</p></div>
-<section class="related"><h2>関連する記事</h2><div class="cards"><a class="card" href="skill-databunseki.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill-databunseki.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年9月時点</span></p><p class="card__t">データ分析｜EBPMの延長で身につける範囲</p></div></a><a class="card" href="skill-bi.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill-bi.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年9月時点</span></p><p class="card__t">BIツール｜統計・財政データの経験を可視化に接続する</p></div></a><a class="card" href="skill-keiyakusho.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill-keiyakusho.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年9月時点</span></p><p class="card__t">契約書の読み方｜自治体の契約実務との差</p></div></a><a class="card" href="skill-bunsho.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill-bunsho.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年9月時点</span></p><p class="card__t">ビジネス文書とメール｜公文書との作法の違い</p></div></a><a class="card" href="skill-zaimu.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill-zaimu.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年9月時点</span></p><p class="card__t">財務諸表の読み方｜公会計との違いから入る</p></div></a><a class="card" href="skill-spreadsheet.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill-spreadsheet.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年9月時点</span></p><p class="card__t">Googleスプレッドシート｜庁内のExcel運用との違い</p></div></a></div><p class="related__more"><a href="./#cat-skill">資格・スキルの記事をもっと見る &rarr;</a></p></section>
+<section class="related"><h2>関連する記事</h2><div class="cards"><a class="card" href="skill-databunseki.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill-databunseki.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">データ分析｜EBPMの延長で身につける範囲</p></div></a><a class="card" href="skill-bi.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill-bi.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">BIツール｜統計・財政データの経験を可視化に接続する</p></div></a><a class="card" href="skill-keiyakusho.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill-keiyakusho.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">契約書の読み方｜自治体の契約実務との差</p></div></a><a class="card" href="skill-bunsho.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill-bunsho.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">ビジネス文書とメール｜公文書との作法の違い</p></div></a><a class="card" href="skill-zaimu.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill-zaimu.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">財務諸表の読み方｜公会計との違いから入る</p></div></a><a class="card" href="skill-spreadsheet.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill-spreadsheet.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">Googleスプレッドシート｜庁内のExcel運用との違い</p></div></a></div><p class="related__more"><a href="./#cat-skill">資格・スキルの記事をもっと見る &rarr;</a></p></section>
 <section class="cta"><h2>「自分の経験に、どこで値段が付くのか」から相談できます</h2>
 <p>在職中でも、情報収集だけでも構いません。応募する求人が決まっていない段階のほうが、むしろ整理する意味があります。ご利用はすべて無料です。</p>
 <div class="cta__btns"><a class="cta__pri" href="../apply.html">無料で相談する</a>
@@ -375,7 +333,7 @@ blockquote p:last-child{margin-bottom:0}
 <a class="cta__sec" href="https://line.me/R/ti/p/@697nxhbt" target="_blank" rel="noopener noreferrer" data-line-cta="media-cta">LINEで相談する</a></div></section>
 </div>
 <aside class="side" aria-label="サイドバー">
-<section class="side__box"><h2 class="side__h">資格・スキルの記事</h2><div class="side__mini"><a class="mini" href="skill-slide.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill-slide.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年9月時点</span></p><p class="card__t">資料作成｜議会資料と民間の提案資料は何が違うか</p></div></a><a class="mini" href="skill-gyomuflow.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill-gyomuflow.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年9月時点</span></p><p class="card__t">業務フローの作成｜要件定義の前段として</p></div></a><a class="mini" href="skill-yoken.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill-yoken.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年9月時点</span></p><p class="card__t">要件定義｜各課ヒアリングの経験をそのまま職務にする</p></div></a><a class="mini" href="skill-projectkanri.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill-projectkanri.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年9月時点</span></p><p class="card__t">プロジェクト管理｜計画策定の経験を型として使う</p></div></a><a class="mini" href="skill-presen.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill-presen.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年9月時点</span></p><p class="card__t">プレゼンテーション｜説明と提案は別の技術</p></div></a></div><p class="related__more"><a href="./#cat-skill">もっと見る &rarr;</a></p></section>
+<section class="side__box"><h2 class="side__h">資格・スキルの記事</h2><div class="side__mini"><a class="mini" href="skill-slide.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill-slide.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">資料作成｜議会資料と民間の提案資料は何が違うか</p></div></a><a class="mini" href="skill-gyomuflow.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill-gyomuflow.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">業務フローの作成｜要件定義の前段として</p></div></a><a class="mini" href="skill-yoken.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill-yoken.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">要件定義｜各課ヒアリングの経験をそのまま職務にする</p></div></a><a class="mini" href="skill-projectkanri.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill-projectkanri.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">プロジェクト管理の経験は転職で使える？行政の計画策定と型の対応表</p></div></a><a class="mini" href="skill-presen.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill-presen.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">プレゼンテーション｜説明と提案は別の技術</p></div></a></div><p class="related__more"><a href="./#cat-skill">もっと見る &rarr;</a></p></section>
 <section class="side__box"><h2 class="side__h">カテゴリ</h2><ul class="side__cats"><li><a href="./#cat-city">自治体別</a><span>350本</span></li><li><a href="./#cat-dept">部署別</a><span>351本</span></li><li><a href="./#cat-senkou">選考対策</a><span>496本</span></li><li><a href="./#cat-industry">業界研究</a><span>381本</span></li><li><a href="./#cat-seido">制度とお金</a><span>632本</span></li><li><a href="./#cat-skill">資格・スキル</a><span>300本</span></li></ul></section>
 <div class="side__sticky"><section class="side__box side__cta"><h2 class="side__h">転職の相談</h2><p>在職中でも、情報収集だけでも構いません。ご利用はすべて無料です。</p><a class="cta__pri" href="../apply.html">無料で相談する</a><a class="cta__sec" href="../">求人を見る</a><a class="cta__sec" href="https://line.me/R/ti/p/@697nxhbt" target="_blank" rel="noopener noreferrer" data-line-cta="media-side">LINEで相談する</a></section></div>
 </aside>

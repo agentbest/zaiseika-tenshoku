@@ -9,11 +9,11 @@
 <link rel="icon" type="image/png" href="../assets/icon-192.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="canonical" href="https://zaiseikatenshoku.com/media/skill3-median-percentile.html">
-<meta name="description" content="架空の待ち時間を小さい順に並べ、平均、中央値、90パーセンタイルを検算します。測定範囲、欠測、未完了、分位点の方式を記録し、指標が示す範囲を整理する練習です。">
+<meta name="description" content="待ち時間は平均に中央値と90パーセンタイルを並べると、長く待つ人の存在が見えます。10件の計算例で、Excelの2方式の違い、未対応の扱い、報告の書き方を示します。">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="エージェントベストジョブ財政課転職">
 <meta property="og:title" content="平均だけでは見えない待ち時間｜中央値と分位点の使い分け">
-<meta property="og:description" content="架空の待ち時間を小さい順に並べ、平均、中央値、90パーセンタイルを検算します。測定範囲、欠測、未完了、分位点の方式を記録し、指標が示す範囲を整理する練習です。">
+<meta property="og:description" content="待ち時間は平均に中央値と90パーセンタイルを並べると、長く待つ人の存在が見えます。10件の計算例で、Excelの2方式の違い、未対応の扱い、報告の書き方を示します。">
 <meta property="og:url" content="https://zaiseikatenshoku.com/media/skill3-median-percentile.html">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:image" content="https://zaiseikatenshoku.com/media/cover/skill3-median-percentile.webp">
@@ -186,7 +186,7 @@ blockquote p:last-child{margin-bottom:0}
 .th.th--cover{padding:0;aspect-ratio:1200/630;background:var(--surface-2)}.th.th--cover::after{display:none}
 .post__cover{display:block;width:100%;height:auto;aspect-ratio:1200/630;border-radius:12px;margin:24px 0 30px;background:var(--surface-2)}
 @media(max-width:640px){.topbar__inner{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px}.brand{min-width:0}.brand__mark{flex-shrink:0}.brand__name,.brand__sub{white-space:nowrap}.btn-head{grid-column:2;grid-row:1;font-size:12px;padding:8px 12px}.gnav{grid-column:1/-1;grid-row:2;margin:0;gap:5px 14px}.gnav a{font-size:12px}}.adata{margin:36px 0 0;padding:16px 20px 12px;background:var(--surface);border:1px solid var(--line);border-radius:12px}.adata__h{margin:0 0 10px;font-size:15px;font-weight:700;line-height:1.5}.adata dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0}.adata dl>div{background:var(--surface-2);border-radius:8px;padding:8px 12px}.adata dt{font-size:11.5px;color:var(--ink-3);line-height:1.5}.adata dd{margin:2px 0 0;font-size:16px;font-weight:800}.adata__n{margin:8px 0 0;font-size:11.5px;color:var(--ink-3)}.adata+.ajobs{margin-top:14px}.ajobs{margin:36px 0;padding:20px 20px 14px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px}.ajobs__h{margin:0;font-size:17px;font-weight:700;color:var(--ink);line-height:1.5}.ajobs__lead{margin:4px 0 14px;font-size:13px;color:var(--ink-3);line-height:1.7}.ajobs__list{display:grid;gap:10px}.ajob{display:block;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);transition:border-color .15s}.ajob:hover,.ajob:focus-visible{border-color:var(--accent)}.ajob>span{display:block}.ajob__co{font-size:12px;color:var(--ink-3);line-height:1.5}.ajob__t{font-size:15px;font-weight:700;line-height:1.55;margin:2px 0 4px}.ajob__m{font-size:12.5px;color:var(--ink-2);line-height:1.6}.ajob__m i{font-style:normal;margin:0 4px;opacity:.5}.ajob__tags{margin-top:6px}.ajob__tags b{display:inline-block;font-weight:600;font-size:11px;padding:1px 8px;margin:0 6px 4px 0;border-radius:99px;background:var(--accent-soft);color:var(--accent-ink)}.ajob__go{margin-top:4px;font-size:12.5px;font-weight:700;color:var(--accent-ink)}.ajobs__more{margin:12px 0 0;text-align:right;font-size:13px}.ajobs__more a{font-weight:700}</style>
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"平均だけでは見えない待ち時間｜中央値と分位点の使い分け","description":"架空の待ち時間を小さい順に並べ、平均、中央値、90パーセンタイルを検算します。測定範囲、欠測、未完了、分位点の方式を記録し、指標が示す範囲を整理する練習です。","mainEntityOfPage":"https://zaiseikatenshoku.com/media/skill3-median-percentile.html","image":["https://zaiseikatenshoku.com/media/cover/skill3-median-percentile.webp"],"author":{"@type":"Organization","name":"株式会社エージェントベスト"},"publisher":{"@type":"Organization","name":"エージェントベストジョブ財政課転職"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"財政課の転職求人","item":"https://zaiseikatenshoku.com/"},{"@type":"ListItem","position":2,"name":"記事","item":"https://zaiseikatenshoku.com/media/"},{"@type":"ListItem","position":3,"name":"平均だけでは見えない待ち時間｜中央値と分位点の使い分け","item":"https://zaiseikatenshoku.com/media/skill3-median-percentile.html"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"中央値だけを報告すればよいですか","acceptedAnswer":{"@type":"Answer","text":"中央の位置は分かりますが、長い待ちの存在までは十分に示せません。対象件数、平均、分位点、最大値などを目的に応じて併記し、測定条件を添えます。"}},{"@type":"Question","name":"P90が18.5分なら将来の90％もその時間内ですか","acceptedAnswer":{"@type":"Answer","text":"保証にはなりません。この作例の有効10件を指定方式で要約した値です。別の時期や対象へ広げるには、データの集め方や対象の違いを検討します。"}},{"@type":"Question","name":"架空の計算を実務経験として使えますか","acceptedAnswer":{"@type":"Answer","text":"学習作例と明記し、実務とは分けます。実際に行っていない計測やソフト検証は実施済みとせず、内部情報も流用しません。資格や作例は採用を保証しません。現職での活用も含めて担当工程を整理し、相談の案内を確認することができます。"}}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"平均だけでは見えない待ち時間｜中央値と分位点の使い分け","description":"待ち時間は平均に中央値と90パーセンタイルを並べると、長く待つ人の存在が見えます。10件の計算例で、Excelの2方式の違い、未対応の扱い、報告の書き方を示します。","mainEntityOfPage":"https://zaiseikatenshoku.com/media/skill3-median-percentile.html","image":["https://zaiseikatenshoku.com/media/cover/skill3-median-percentile.webp"],"author":{"@type":"Organization","name":"株式会社エージェントベスト"},"publisher":{"@type":"Organization","name":"エージェントベストジョブ財政課転職"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"財政課の転職求人","item":"https://zaiseikatenshoku.com/"},{"@type":"ListItem","position":2,"name":"記事","item":"https://zaiseikatenshoku.com/media/"},{"@type":"ListItem","position":3,"name":"平均だけでは見えない待ち時間｜中央値と分位点の使い分け","item":"https://zaiseikatenshoku.com/media/skill3-median-percentile.html"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"中央値だけを報告してはいけませんか","acceptedAnswer":{"@type":"Answer","text":"長い待ちが課題でなければ使えますが、上位が悪化しても中央値は動かないことがあります。最大値か、基準を超えた件数を一つ添えると、変化を拾えます。"}},{"@type":"Question","name":"90パーセンタイルが18.5分なら、次の月も9割が18.5分以内ですか","acceptedAnswer":{"@type":"Answer","text":"約束できる値ではありません。10件という過去の記録を、決めた方式で要約した数字です。繁忙期や制度改正の月は分布が変わるため、月ごとに出し直します。"}},{"@type":"Question","name":"件数が5件ほどでも分位点を出すべきですか","acceptedAnswer":{"@type":"Answer","text":"出さないほうが伝わります。5件なら全部の値を並べられます。複数の月をまとめる場合は、まとめた期間と、条件がそろっていたかを書き添えます。"}},{"@type":"Question","name":"中央値を足し合わせて全体の中央値にできますか","acceptedAnswer":{"@type":"Answer","text":"できません。係ごとの中央値を平均しても、全体の中央値にはなりません。全件を1列に並べ直して計算します。平均の場合は、各係の件数で重みを付ければ戻せます。"}}]}]</script>
 </head>
 <body>
 <header class="topbar"><div class="topbar__inner">
@@ -207,84 +207,134 @@ blockquote p:last-child{margin-bottom:0}
 <article class="post">
 <div class="post__tags"><p class="post__eyebrow">資格・スキル / 調査と測定</p><span class="post__date">2026年12月時点の情報</span></div>
 <h1>平均だけでは見えない待ち時間｜中央値と分位点の使い分け</h1>
-<p class="post__meta">2026-12時点の公開情報にもとづきます。制度や募集要項は変わることがあるため、手続きの前に各機関の公式情報をご確認ください。</p>
+<p class="post__meta">2026年12月時点の公開情報にもとづきます。制度や募集要項は変わることがあるため、手続きの前に各機関の公式情報をご確認ください。</p>
 <img class="post__cover" src="cover/skill3-median-percentile.webp" alt="" width="1200" height="630" decoding="async" fetchpriority="high">
-<p>窓口の平均待ち時間が10分でも、多くの人が10分待ったとは限りません。短い待ち時間の人が多く、一部だけ長い場合もあります。中央値は並べた中央、分位点は分布の中での位置を見る指標です。平均と併せて確認すれば、全体を一つの数字に縮めたときに隠れる違いを整理できます。</p>
-<p>公務で窓口実績や処理時間の集計を担当した経験は、民間のサービス運営や業務管理へ工程ごとに接点があります。ただし、件数報告と、待ち時間の測定設計や品質基準の策定を自ら担ったことは分けて説明します。</p>
-<p>本記事は2026年12月時点の公開情報にもとづきます。確認日は2026年12月5日です。以下の窓口、記録、分数は独立した架空例です。実際の行政サービスの実績や、特定の企業の運営基準ではありません。</p>
-<nav class="toc" aria-label="目次"><details open><summary>この記事の内容</summary><ol><li><a href="#s1">待ち時間の始点と終点を決める</a></li><li><a href="#s2">小さい順に並べた表から中央を読む</a></li><li><a href="#s3">90パーセンタイルの方式を明記する</a></li><li><a href="#s4">同じ平均でも分布が違う例を比べる</a></li><li><a href="#s5">ソフトの期待値と実際の確認を分ける</a></li><li><a href="#s6">まとめとよくある質問</a></li></ol></details></nav>
-<h2 id="s1">待ち時間の始点と終点を決める</h2>
-<p>架空の窓口Wで、受付番号の発行から最初の対応開始までの時間を、分単位で測る設定にします。対応そのものに要した時間、対応後の再来訪、予約時刻より早く着いた時間は含めません。一件は受付番号一つで、同じ人が別件で再受付した場合の扱いも、実務では先に決める必要があります。</p>
-<p>指標の名前が同じでも、始点と終点が違えば比較はできません。「来訪から」「受付完了から」「予約時刻から」のどれか、休日や休憩時間をまたぐ場合をどうするか、時計の誤差や入力単位も仕様表に残します。</p>
+<p>窓口の平均待ち時間が10分でも、多くの人が10分ほど待ったとは限りません。一部の長い待ちが平均を引き上げるためです。平均に中央値と90パーセンタイルを並べると、真ん中の人の待ちと、長く待つ側の位置が分かります。ここでは市区町村や都道府県の職員が、窓口や処理日数の実績を集計する場面を想定します。</p>
+<nav class="toc" aria-label="目次"><details open><summary>この記事の内容</summary><ol><li><a href="#s1">平均・中央値・分位点が答える問いは違う</a></li><li><a href="#s2">10件の待ち時間で平均と中央値を計算する</a></li><li><a href="#s3">90パーセンタイルはINCとEXCで値が変わる</a></li><li><a href="#s4">貯蓄の統計でも平均と中央値は大きく開く</a></li><li><a href="#s5">呼ばれていない人と時刻のない記録を消さない</a></li><li><a href="#s6">目標や月報には超えた件数の割合も併記する</a></li><li><a href="#s7">民間のサービス運営の募集で経験を説明する</a></li><li><a href="#s8">まとめ</a></li><li><a href="#s9">よくある質問</a></li></ol></details></nav>
+<h2 id="s1">平均・中央値・分位点が答える問いは違う</h2>
 <div class="tw"><table>
-<thead><tr><th>仕様項目</th><th>架空例の記入値</th></tr></thead><tbody>
-<tr><td>対象</td><td>11月の指定日に番号を発行した12件</td></tr>
-<tr><td>始点と終点</td><td>番号発行から最初の対応開始</td></tr>
-<tr><td>値の単位</td><td>分、作例では整数値</td></tr>
-<tr><td>集計に使える記録</td><td>開始・終了が分かる10件</td></tr>
-<tr><td>使えない記録</td><td>開始時刻欠測1件、観測終了時点で未対応1件</td></tr>
-<tr><td>ゼロの意味</td><td>発行と同時に対応を開始した記録</td></tr>
+<thead><tr><th>指標</th><th>答える問い</th><th>向く使い方</th><th>見落とすもの</th></tr></thead><tbody>
+<tr><td>平均</td><td>合計の時間を人数で割るといくらか</td><td>必要な人員や総時間の見積もり</td><td>長い待ちがあるか</td></tr>
+<tr><td>中央値</td><td>真ん中の順位の人は何分か</td><td>ふつうの利用者の体験の説明</td><td>上位の長さ</td></tr>
+<tr><td>90パーセンタイル</td><td>下から9割の位置は何分か</td><td>長く待つ側の管理</td><td>その先の最長</td></tr>
+<tr><td>最大値</td><td>一番長い記録は何分か</td><td>個別の原因の確認</td><td>頻度</td></tr>
 </tbody></table></div>
-<p>欠測や未対応をゼロにすると、待ち時間がない記録へ変わってしまいます。この練習では10件の完了・有効記録だけを要約します。除いた2件も人数表から消さず、12件全体を代表する数字と呼ばないようにします。</p>
-<p>観測終了時点で未対応の一件は、最終的な待ち時間をまだ測り切れていません。長い待ちほど未完了として残る状況なら、完了分だけの要約が実態を十分に表さない可能性もあります。この練習では専用の推定は行わず、観測終了時刻と未完了件数を注記します。後から対応開始が確認できた場合も、元の集計と区別した版で再計算し、数字が変わった理由を残します。</p>
-<p><a href="../apply.html">本人が担当した集計工程を整理する</a>際は、計測、データ確認、計算、基準の判断を分けられます。ご利用は無料です（紹介手数料は採用企業の負担）。</p>
-<h2 id="s2">小さい順に並べた表から中央を読む</h2>
-<p>有効な10件の待ち時間を、0、2、3、4、5、6、7、8、15、50分と置きます。元の記録番号とは別に順位を付け、小さい順へ並べた表で計算します。0分は実際に待ちがなかった架空記録なので、欠測とは区別して残します。</p>
+<p>どれか一つを正解にするのではなく、知りたいことに合わせて選びます。人員配置の相談なら平均と件数、住民への説明なら中央値、苦情の予防なら上側の分位点と最大値が入口になります。</p>
+<h2 id="s2">10件の待ち時間で平均と中央値を計算する</h2>
+<p>説明のための例として、番号の発行から呼び出しまでを10件測り、短い順に並べます。</p>
 <div class="tw"><table>
-<thead><tr><th>小さい順の位置</th><th>待ち時間</th><th>小さい順の位置</th><th>待ち時間</th></tr></thead><tbody>
-<tr><td>1</td><td>0分</td><td>6</td><td>6分</td></tr>
-<tr><td>2</td><td>2分</td><td>7</td><td>7分</td></tr>
-<tr><td>3</td><td>3分</td><td>8</td><td>8分</td></tr>
-<tr><td>4</td><td>4分</td><td>9</td><td>15分</td></tr>
-<tr><td>5</td><td>5分</td><td>10</td><td>50分</td></tr>
+<thead><tr><th>順位</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr></thead><tbody>
+<tr><td>分</td><td>0</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>15</td><td>50</td></tr>
 </tbody></table></div>
-<p>合計は100分、平均は100÷10＝10分です。偶数個の中央値は中央二つの平均なので、5番目の5分と6番目の6分から、（5＋6）÷2＝5.5分となります。MicrosoftのMEDIAN公式説明も、偶数個では中央二値の平均を求める仕様を示しています。</p>
-<p>中央値5.5分は、実際に5.5分待った人がいたことを意味しません。この例には5.5という観測値はなく、中央二値の間の計算結果です。また、同じ値が多数ある場合に「厳密に半数ずつが中央値より大きい・小さい」と言い切らず、順位と同値を含めて読みます。</p>
-<p>50分を長いからというだけで除くこともしません。入力誤り、計測条件の違い、正しい長時間記録のどれかを確認し、誤りと確認できた場合は訂正理由を残します。正しい値なら、平均に与える影響と長時間の存在をそれぞれ報告する材料になります。</p>
-<h2 id="s3">90パーセンタイルの方式を明記する</h2>
-<p>分位点は計算方式によって値が変わる場合があります。この練習ではExcelのPERCENTILE.INCに対応する、両端を含んだ補間方式を使います。公式説明は率を0〜1で指定し、位置が整数にならない場合に補間する仕様を示しています。他の方式と同じ値になるとは限りません。</p>
-<p>10個のデータで率0.9の位置を求めると、1＋（10−1）×0.9＝9.1番目です。9番目の15分と10番目の50分の間を0.1進めるので、15＋（50−15）×0.1＝18.5分になります。90パーセンタイルをP90と略す場合も、式と方式を表の注記へ残します。</p>
+<p>合計は100分なので、平均は100÷10＝10分です。件数が偶数の中央値は中央の2つの平均で、5番目と6番目から（5＋6）÷2＝5.5分となります。10件のうち8件は、平均の10分より短い待ちでした。</p>
+<p>中央値の5.5分は、実際に5.5分待った人がいたという意味ではありません。また、50分の記録を「外れているから」と消さないでください。入力の誤りか、書類の不足などで実際に長くなったのかを原票で確かめます。誤りなら直した理由を残し、正しければそのまま含めます。</p>
+<p>ためしに50分の1件を外して計算すると、平均は50÷9で約5.6分まで下がります。中央値は5分で、ほとんど動きません。1件に左右されやすいのが平均、左右されにくいのが中央値です。</p>
+<h3>区切りの幅で件数を数えると形が見える</h3>
+<p>指標を出す前に、待ち時間を区切って件数を数えておくと、数字の意味を説明しやすくなります。区切りは、住民や上司が判断に使う長さに合わせます。</p>
 <div class="tw"><table>
-<thead><tr><th>指標</th><th>架空例の値</th><th>主に読むこと</th></tr></thead><tbody>
-<tr><td>件数</td><td>10件</td><td>要約の対象の大きさ</td></tr>
-<tr><td>平均</td><td>10分</td><td>総時間を件数で割った値</td></tr>
-<tr><td>中央値</td><td>5.5分</td><td>並べた中央の位置</td></tr>
-<tr><td>P90・INC方式</td><td>18.5分</td><td>分布の上側の位置の目安</td></tr>
-<tr><td>最大値</td><td>50分</td><td>この記録で最も長い待ち</td></tr>
+<thead><tr><th>待ち時間の区分</th><th>件数</th><th>全体に占める割合</th></tr></thead><tbody>
+<tr><td>5分以下</td><td>5件</td><td>50％</td></tr>
+<tr><td>6分から10分</td><td>3件</td><td>30％</td></tr>
+<tr><td>11分から20分</td><td>1件</td><td>10％</td></tr>
+<tr><td>21分以上</td><td>1件</td><td>10％</td></tr>
 </tbody></table></div>
-<p>この10件では9件が18.5分以下ですが、将来の利用者の90％が必ず18.5分以内になる保証ではありません。特定日の少数記録から、年間や別窓口の分布をそのまま説明することもできません。P90をサービスの約束や合否基準として採用する判断は、計算の練習と分けます。</p>
-<aside class="blk blk--insight"><p class="blk__lbl">エージェントベストの見解</p><p>時間の集計経験は、平均を出したことだけでなく、何を測り、欠測や長い記録をどう扱ったかから説明する方法を勧めます。本人が始点と終点、単位、有効件数を確認したなら、その工程を具体化できます。基準の採用や改善の判断を他者が行った場合は、自分の設計へ広げる必要はありません。民間のサービス運営にも接点がありますが、公務の実績報告を品質管理全般の実務と同一にはしない方法です。自主学習の分布表は実績と分け、計算式と残る条件を示せます。資格や作例の完成を採用保証へ結び付けず、計算できる範囲と未確認の範囲も説明できます。</p></aside>
-<div class="adata"><p class="adata__h">求人データ：公務員の経験が活きる求人（サイト全体）</p><dl><div><dt>掲載中の求人</dt><dd>280件</dd></div><div><dt>募集している企業</dt><dd>94社</dd></div><div><dt>年収の中央値（下限〜上限）</dt><dd>500〜900万円</dd></div><div><dt>リモート可と読み取れる求人</dt><dd>48件</dd></div></dl><p class="adata__n">当サイトに掲載中の求人を自動で集計しています。求人は毎週入れ替わります。</p></div><aside class="ajobs" aria-label="公務員の経験が活きる求人"><p class="ajobs__h">公務員の経験が活きる求人</p><p class="ajobs__lead">行政・公共の仕事に近い求人から選んでいます。</p><div class="ajobs__list"><a class="ajob" href="../job/recxVsQV7Mq8AuPO3/"><span class="ajob__co">株式会社AgeWellJapan</span><span class="ajob__t">toBシニア事業セールス・マーケ職※地方アリ</span><span class="ajob__m">法人営業（営業）<i aria-hidden="true">／</i>東京都<i aria-hidden="true">／</i>540〜960万円</span><span class="ajob__go">求人を見る &rarr;</span></a><a class="ajob" href="../job/recIsjr2ksB7UyZQW/"><span class="ajob__co">株式会社PoliPoli</span><span class="ajob__t">自治体AX推進担当</span><span class="ajob__m">事業企画・事業統括（事業企画）<i aria-hidden="true">／</i>東京都<i aria-hidden="true">／</i>770〜1370万円</span><span class="ajob__tags"><b>行政が相手</b><b>財政・会計が効く</b></span><span class="ajob__go">求人を見る &rarr;</span></a><a class="ajob" href="../job/rec6pniUXF7gvgePc/"><span class="ajob__co">株式会社ニューズベース</span><span class="ajob__t">44.行政支援サービス事業本部｜プロジェクト推進ユニット＿PM候補</span><span class="ajob__m">事業企画・事業統括（事業企画）<i aria-hidden="true">／</i>東京都<i aria-hidden="true">／</i>400〜550万円</span><span class="ajob__tags"><b>行政が相手</b><b>財政・会計が効く</b></span><span class="ajob__go">求人を見る &rarr;</span></a><a class="ajob" href="../job/rec36nsMjlEeMdo14/"><span class="ajob__co">オリジナル設計株式会社</span><span class="ajob__t">【大阪】建築設備設計職（機械／電気）</span><span class="ajob__m">電気設備設計（建築・土木）<i aria-hidden="true">／</i>大阪府<i aria-hidden="true">／</i>450〜1000万円</span><span class="ajob__go">求人を見る &rarr;</span></a></div><p class="ajobs__more"><a href="../?gov=1">求人をもっと見る &rarr;</a></p></aside>
+<p>件数を足すと10件になり、元の記録と合います。平均の10分は、8件が入る10分以下の区分の上端にあたります。区切りを毎月変えると比べられなくなるため、一度決めた幅は年度内は動かしません。秒の単位まで記録している場合は、5分30秒がどちらの区分に入るかも決めておきます。</p>
+<h2 id="s3">90パーセンタイルはINCとEXCで値が変わる</h2>
+<p>分位点は計算方式が一つではありません。ExcelのPERCENTILE.INCは、10件なら位置を1＋（10−1）×0.9＝9.1番目とします。9番目の15分と10番目の50分の間を0.1だけ進み、15＋35×0.1＝18.5分です。</p>
+<p>PERCENTILE.EXCは、位置を（10＋1）×0.9＝9.9番目とします。同じ記録でも15＋35×0.9＝46.5分になります。件数が少なく、上側の値が離れていると、方式の違いだけでここまで開きます。</p>
+<div class="tw"><table>
+<thead><tr><th>指標</th><th>式の例（B2からB11に入力）</th><th>10件の結果</th></tr></thead><tbody>
+<tr><td>平均</td><td>=AVERAGE(B2:B11)</td><td>10分</td></tr>
+<tr><td>中央値</td><td>=MEDIAN(B2:B11)</td><td>5.5分</td></tr>
+<tr><td>25％の位置（INC）</td><td>=PERCENTILE.INC(B2:B11,0.25)</td><td>3.25分</td></tr>
+<tr><td>75％の位置（INC）</td><td>=PERCENTILE.INC(B2:B11,0.75)</td><td>7.75分</td></tr>
+<tr><td>90％の位置（INC）</td><td>=PERCENTILE.INC(B2:B11,0.9)</td><td>18.5分</td></tr>
+<tr><td>90％の位置（EXC）</td><td>=PERCENTILE.EXC(B2:B11,0.9)</td><td>46.5分</td></tr>
+</tbody></table></div>
+<p>報告書には「90パーセンタイル（PERCENTILE.INC）」のように方式まで書き、翌年度も同じ式を使います。担当者が替わって関数を変えると、実態が同じでも数字が動きます。</p>
+<p>MEDIANは、参照した範囲の空白や文字列を無視し、0は計算に入れます。「5分」と文字で入力されたセルは黙って外れるため、COUNT関数の件数が原票の件数と合うかを確かめてください。</p>
+<p>INCの25％と75％の位置を使うと、中ほどの利用者の幅も示せます。この10件では3.25分から7.75分で、「真ん中あたりの人は3分から8分ほど」と言えます。90パーセンタイルと最大値を並べれば、そこから外れた長い待ちも隠れません。四つの分位点と平均を一度に載せると読みにくいので、本文には2つ、残りは付表に回します。</p>
+<p>件数が10件のときのEXCの46.5分は、ほぼ最長の50分に引っ張られた値です。どちらが正しいかを決める前に、自分の記録で両方を一度計算し、どれだけ違うかを確かめてください。前任者の資料の数字が再現できないときは、まず方式の違いと、除いた行の違いを疑います。</p>
 <figure class="article-visual article-visual--inline"><img src="images/photo-study-800.webp" srcset="images/photo-study-480.webp 480w, images/photo-study-800.webp 800w, images/photo-study-1200.webp 1200w" sizes="(max-width:760px) calc(100vw - 28px), 720px" width="1200" height="800" alt="開いた本とノートを並べた学習用の机" loading="lazy" decoding="async"><figcaption>写真：<a href="https://www.pexels.com/photo/notebook-and-books-on-wooden-desk-6550408/" target="_blank" rel="noopener noreferrer">Tima Miroshnichenko / Pexels</a>（<a href="https://www.pexels.com/license/" target="_blank" rel="noopener noreferrer">利用条件</a>）。記事で扱う自治体・企業・人物の実写ではありません。</figcaption></figure>
-<h2 id="s4">同じ平均でも分布が違う例を比べる</h2>
-<p>別の独立した架空データとして、10件すべてが10分だった場合を置きます。合計は同じ100分、平均も10分です。しかし中央値とP90はどちらも10分、最大値も10分です。最初のデータとは、中央の位置も長い待ちの存在も異なります。</p>
+<h2 id="s4">貯蓄の統計でも平均と中央値は大きく開く</h2>
+<p>偏りのある分布で二つの値が離れることは、公的統計で確かめられます。総務省統計局の家計調査（二人以上の世帯、2025年平均）では、次のとおりです。</p>
 <div class="tw"><table>
-<thead><tr><th>データ</th><th>平均</th><th>中央値</th><th>P90・INC方式</th><th>最大値</th></tr></thead><tbody>
-<tr><td>最初の10件</td><td>10分</td><td>5.5分</td><td>18.5分</td><td>50分</td></tr>
-<tr><td>全件10分の10件</td><td>10分</td><td>10分</td><td>10分</td><td>10分</td></tr>
+<thead><tr><th>貯蓄現在高の指標</th><th>金額</th></tr></thead><tbody>
+<tr><td>平均値</td><td>2059万円</td></tr>
+<tr><td>貯蓄保有世帯の中央値</td><td>1264万円</td></tr>
+<tr><td>貯蓄が0の世帯を含めた中央値（参考値）</td><td>1167万円</td></tr>
 </tbody></table></div>
-<p>二つの架空データを、改善前後や別部署の成績と位置付けてはいません。平均だけでは違いを区別できないことを確認するための比較です。中央値だけを選べば最初の表が短く見えますが、長く待つ記録の存在は残ります。どの指標が都合よく見えるかではなく、把握したい問題に合わせて組み合わせます。</p>
-<p>利用者に一定時間を超える待ちがどれだけあるかを伝えたいなら、閾値を決めた件数や割合も別の指標です。例えば最初のデータで10分を超えるのは15分と50分の2件なので、2÷10＝20％です。「10分以上」なら10分ちょうどを含める別条件になるため、境界の言葉も残します。この例では10分の記録がないだけで、定義が同じになるわけではありません。</p>
-<h2 id="s5">ソフトの期待値と実際の確認を分ける</h2>
-<p>学習用に表計算ファイルを作る場合は、B2〜B11に最初の10個の数値を入れる仕様にできます。中央値は`=MEDIAN(B2:B11)`、P90は`=PERCENTILE.INC(B2:B11,0.9)`が式の候補で、期待値は5.5と18.5です。これは実際にExcelを起動して確認した動作結果ではなく、公式仕様と架空値から求めた期待値です。</p>
-<p>MicrosoftのMEDIAN説明では、参照範囲内の空白や文字列は無視され、数値0は対象になります。件数の想定と計算対象の数が一致するかも確認します。文字で「5分」と入力したセルを数値の5と同じだと補わず、値と単位を分けます。入力範囲に未対応や欠測の代用値を混ぜないことも点検します。</p>
-<p>成果物には、計測定義、有効・除外件数、並べ替え表、式、期待値、実際の確認結果を残します。まだファイルを動作確認していないなら、その欄は未確認とします。対象範囲、関数名、分位点の方式、丸め方を変えた場合は、過去の値との比較条件も再確認します。</p>
-<p>内部資料や個人情報を持ち出したり、私用AIへ入力したりせず、学習は独立した架空データで行います。<a href="../apply.html">実務と学習の接点を確認する</a>際は、本人が実施した測定や照合に置き換え、未実施の作業を削除します。委託先の計測や他者の承認は、本人の実装や判断に広げません。</p>
-<aside class="blk blk--insight"><p class="blk__lbl">エージェントベストの見解</p><p>平均と中央値の違いを説明するときは、どちらが優れているかを一律に決めず、何が見え、何が隠れるかを示す方法を勧めます。長い待ちを別に確認し、分位点の方式と対象件数を残すことも、その数字を使う前提の共有になります。現職でこの役割を担えるなら、転職を急がず経験を深める判断にも理があります。応募先では計測方法や品質の基準が異なるため、公務の表をそのまま使えるとは限りません。本人の確認、他者の基準判断、委託先の実施、学習の作例を分ければ、接点と未経験を示せます。少数の記録から将来の待ち時間を保証しない説明にできます。</p></aside>
-<h2 id="s6">まとめとよくある質問</h2>
-<h3>中央値だけを報告すればよいですか</h3>
-<p>中央の位置は分かりますが、長い待ちの存在までは十分に示せません。対象件数、平均、分位点、最大値などを目的に応じて併記し、測定条件を添えます。</p>
-<h3>P90が18.5分なら将来の90％もその時間内ですか</h3>
-<p>保証にはなりません。この作例の有効10件を指定方式で要約した値です。別の時期や対象へ広げるには、データの集め方や対象の違いを検討します。</p>
-<h3>架空の計算を実務経験として使えますか</h3>
-<p>学習作例と明記し、実務とは分けます。実際に行っていない計測やソフト検証は実施済みとせず、内部情報も流用しません。資格や作例は採用を保証しません。</p>
-<p>現職での活用も含めて担当工程を整理し、<a href="../apply.html">相談の案内を確認する</a>ことができます。</p>
-<section class="sources"><h2>出典</h2><ol><li><a href="https://support.microsoft.com/ja-jp/excel/functions/median-function" target="_blank" rel="noopener noreferrer">Microsoft Support MEDIAN関数</a></li><li><a href="https://support.microsoft.com/ja-jp/excel/functions/percentile-inc-function" target="_blank" rel="noopener noreferrer">Microsoft Support PERCENTILE.INC関数</a></li></ol></section>
+<p>平均値を下回る世帯は66.1％と、約3分の2を占めます。同じ「中央値」でも、0の世帯を含めるかどうかで97万円違います。窓口の集計に置き換えると、待たずに呼ばれた0分の人を含めるか、番号を取らずに帰った人をどう数えるかという問題です。対象の範囲を指標の名前の横に書いてください。</p>
+<aside class="blk blk--insight"><p class="blk__lbl">エージェントベストの見解</p><p>平均だけの報告に慣れた職場では、指標を増やす前に、平均より短かった件数を一つ添えるやり方をおすすめします。「10件中8件は10分未満」なら、計算の知識がなくても偏りが伝わります。</p>
+<p>次に中央値を足し、長い待ちの管理が課題になった段階で分位点を入れます。読む人が説明できる数だけ載せるほうが、会議の場で使われる資料になります。方式の注記は表の下に1行で足ります。</p></aside>
+<div class="adata"><p class="adata__h">求人データ：公務員の経験が活きる求人（サイト全体）</p><dl><div><dt>掲載中の求人</dt><dd>280件</dd></div><div><dt>募集している企業</dt><dd>94社</dd></div><div><dt>年収の中央値（下限〜上限）</dt><dd>500〜900万円</dd></div><div><dt>リモート可と読み取れる求人</dt><dd>48件</dd></div></dl><p class="adata__n">当サイトに掲載中の求人を自動で集計しています。求人は毎週入れ替わります。</p></div><aside class="ajobs" aria-label="公務員の経験が活きる求人"><p class="ajobs__h">公務員の経験が活きる求人</p><p class="ajobs__lead">行政・公共の仕事に近い求人から選んでいます。</p><div class="ajobs__list"><a class="ajob" href="../job/recxVsQV7Mq8AuPO3/"><span class="ajob__co">株式会社AgeWellJapan</span><span class="ajob__t">toBシニア事業セールス・マーケ職※地方アリ</span><span class="ajob__m">法人営業（営業）<i aria-hidden="true">／</i>東京都<i aria-hidden="true">／</i>540〜960万円</span><span class="ajob__go">求人を見る &rarr;</span></a><a class="ajob" href="../job/recIsjr2ksB7UyZQW/"><span class="ajob__co">株式会社PoliPoli</span><span class="ajob__t">自治体AX推進担当</span><span class="ajob__m">事業企画・事業統括（事業企画）<i aria-hidden="true">／</i>東京都<i aria-hidden="true">／</i>770〜1370万円</span><span class="ajob__tags"><b>行政が相手</b><b>財政・会計が効く</b></span><span class="ajob__go">求人を見る &rarr;</span></a><a class="ajob" href="../job/rec6pniUXF7gvgePc/"><span class="ajob__co">株式会社ニューズベース</span><span class="ajob__t">44.行政支援サービス事業本部｜プロジェクト推進ユニット＿PM候補</span><span class="ajob__m">事業企画・事業統括（事業企画）<i aria-hidden="true">／</i>東京都<i aria-hidden="true">／</i>400〜550万円</span><span class="ajob__tags"><b>行政が相手</b><b>財政・会計が効く</b></span><span class="ajob__go">求人を見る &rarr;</span></a><a class="ajob" href="../job/rec36nsMjlEeMdo14/"><span class="ajob__co">オリジナル設計株式会社</span><span class="ajob__t">【大阪】建築設備設計職（機械／電気）</span><span class="ajob__m">電気設備設計（建築・土木）<i aria-hidden="true">／</i>大阪府<i aria-hidden="true">／</i>450〜1000万円</span><span class="ajob__go">求人を見る &rarr;</span></a></div><p class="ajobs__more"><a href="../?gov=1">求人をもっと見る &rarr;</a></p></aside>
+<h2 id="s5">呼ばれていない人と時刻のない記録を消さない</h2>
+<p>実際の記録には、10件のほかに、開始時刻の入力がない1件と、17時15分の締切時点でまだ呼ばれていない1件があったとします。後者は、締切までに40分待っていました。</p>
+<div class="tw"><table>
+<thead><tr><th>集計の仕方</th><th>件数</th><th>平均</th><th>中央値</th><th>注記に書くこと</th></tr></thead><tbody>
+<tr><td>呼び出し済みだけ</td><td>10件</td><td>10分</td><td>5.5分</td><td>未対応1件と欠測1件を除いた</td></tr>
+<tr><td>未対応を40分として加える</td><td>11件</td><td>約12.7分</td><td>6分</td><td>40分は下限で、実際はこれ以上</td></tr>
+<tr><td>未対応を0分にする</td><td>11件</td><td>約9.1分</td><td>5分</td><td>誤り。待ちが短く見える</td></tr>
+</tbody></table></div>
+<p>長い待ちほど締切で未完了になるなら、完了分だけの集計は実態より短く出ます。未対応の件数と、その時点の経過時間は別の欄で残します。時刻のない1件は、値を推測で入れず、欠測の件数として示します。</p>
+<p>申請の処理日数でも同じことが起こります。月末に締めて「完了した案件の平均日数」を出すと、差し戻しで止まっている案件が入りません。完了分の中央値の横に、未完了の件数と、受付から30日を超えた件数を置くと、滞っている仕事が見えます。日数を数えるときは、閉庁日を含むか、申請者の補正を待つ期間を引くかも決めて書きます。</p>
+<p>空欄と0の区別は<a href="skill3-missing-reasons.html">欠損理由を残すデータ点検</a>で、未処理の件数の読み方は<a href="skill3-queue-backlog.html">流入・完了・滞留日数の分け方</a>で詳しく扱っています。</p>
+<h2 id="s6">目標や月報には超えた件数の割合も併記する</h2>
+<p>住民や議会への説明では、分位点より「何分を超えた人がどれだけいたか」が伝わる場合があります。先の10件で10分を超えたのは15分と50分の2件で、2÷10＝20％です。「10分以上」と「10分超」では境目の扱いが違うので、言葉を固定します。</p>
+<p>月報の書き方は、次のように直せます。</p>
+<ul>
+<li>直す前：『平均待ち時間は10分で、目標の15分以内を達成』</li>
+<li>直した後：『呼び出し済み10件の平均は10分、中央値5.5分。15分を超えたのは1件で50分。締切時点の未対応1件は含まない』</li>
+</ul>
+<p>直した後の文は長くなりますが、次に調べる対象が50分の1件だと分かります。時間帯で分けると原因に近づく場合もあります。ただし分けるほど1区分の件数が減り、分位点は不安定になります。件数が数件の区分は、値を並べて見せるほうが誤解を生みません。</p>
+<p>目標値を決める担当になった場合は、平均の目標だけにしないほうが管理しやすくなります。たとえば「中央値は○分以内、○分を超える件数は月○件まで」と二つ並べると、短い案件を急いで長い案件を後回しにする動きに気づけます。数字の入れ方は、過去の数か月の実績を同じ方式で出してから決めます。達成できなかった月は、超えた案件の受付内容を読み返し、書類の不足、案内の分かりにくさ、職員の不足のどれに近いかを分けて記録します。</p>
+<p>別の月と比べるときは、測る始点と終点、対象の窓口、方式が同じかを先に確かめます。指標の定義は、<a href="skill3-metric-dictionary.html">同じ指標名で数字が違うとき</a>のように文書に残します。</p>
+<h3>時間帯で分けるときは件数も並べる</h3>
+<p>10件に受付の時間帯が記録されていたとして、分けると次のようになります。</p>
+<div class="tw"><table>
+<thead><tr><th>時間帯</th><th>件数</th><th>並べた値</th><th>中央値</th></tr></thead><tbody>
+<tr><td>午前</td><td>6件</td><td>4、5、7、8、15、50分</td><td>7.5分</td></tr>
+<tr><td>午後</td><td>4件</td><td>0、2、3、6分</td><td>2.5分</td></tr>
+</tbody></table></div>
+<p>午前の中央値は（7＋8）÷2、午後は（2＋3）÷2で計算します。午前に長い待ちが集まっていることは分かりますが、1日分の10件なら、たまたまの可能性が残ります。曜日や締切日も記録し、数週間分を重ねてから、応援の時間帯を決める材料にします。</p>
+<h2 id="s7">民間のサービス運営の募集で経験を説明する</h2>
+<p>コールセンター、受付業務の運営、社内の問い合わせ対応などの募集では、応答までの時間や処理日数の管理が仕事内容に入る場合があります。求人票では、数字を集計する側なのか、目標値を決めて改善を回す側なのかを読み分けます。<a href="../?gov=1">行政が相手の求人一覧</a>を見るときは、受託した窓口の運営職で、何の指標を誰に報告するかを確かめてください。</p>
+<p>30秒の回答例は次のとおりで、内容は自分の事実に置き換えます。</p>
+<p>『窓口の待ち時間を月ごとに集計していました。平均だけでは長い待ちが見えないため、中央値と、基準の分数を超えた件数を併記し、超えた日の状況を係で確認しました。』</p>
+<p>目標値の決定を上司が行ったなら、自分の担当は集計と原因の確認だと伝えます。関数を知っていることより、除いた記録を説明できることのほうが、面接の追加の質問に耐えます。</p>
+<p>経歴書では、指標名を並べるより、何を変えたかを一行で書きます。</p>
+<div class="tw"><table>
+<thead><tr><th>書き方</th><th>例</th><th>読み手に伝わること</th></tr></thead><tbody>
+<tr><td>指標の名前だけ</td><td>待ち時間の分析を担当</td><td>範囲も方法も分からない</td></tr>
+<tr><td>作業まで</td><td>呼び出し記録を月ごとに集計し、中央値を追加</td><td>自分で手を動かした範囲</td></tr>
+<tr><td>使われ方まで</td><td>超過件数を係の打ち合わせに出し、記録の欄の追加を提案</td><td>数字を次の作業につないだこと</td></tr>
+</tbody></table></div>
+<p>3行目を書けるのは、実際に提案した場合だけです。提案が採用されなかったなら、「提案した」で止めます。</p>
+<aside class="blk blk--insight"><p class="blk__lbl">エージェントベストの見解</p><p>応募前に、今の職場の資料を一つ思い出し、件数・始点と終点・除いた記録の3点を口頭で言えるか試すことをおすすめします。言えなければ、その指標を実績として前面に出すのは控えます。</p>
+<p>数字そのものは持ち出さなくて大丈夫です。どの指標をなぜ足し、何の判断に使われたかを話せれば、仕事の進め方として伝わります。求人に目標管理が含まれるなら、基準を決めた経験の有無も分けて答えられるようにします。</p></aside>
+<h2 id="s8">まとめ</h2>
+<p>最初の一歩は、手元の記録を短い順に並べ、除いた行を数えることです。</p>
+<ul>
+<li>平均は総量、中央値は真ん中の人、90パーセンタイルは長く待つ側を表します</li>
+<li>分位点はINCとEXCで値が変わるため、方式を表に書きます</li>
+<li>未対応の人を0分にせず、件数と経過時間を別に残します</li>
+<li>超えた件数の割合は、境目の言葉を固定して示します</li>
+</ul>
+<h2 id="s9">よくある質問</h2>
+<h3>中央値だけを報告してはいけませんか</h3>
+<p>長い待ちが課題でなければ使えますが、上位が悪化しても中央値は動かないことがあります。最大値か、基準を超えた件数を一つ添えると、変化を拾えます。</p>
+<h3>90パーセンタイルが18.5分なら、次の月も9割が18.5分以内ですか</h3>
+<p>約束できる値ではありません。10件という過去の記録を、決めた方式で要約した数字です。繁忙期や制度改正の月は分布が変わるため、月ごとに出し直します。</p>
+<h3>件数が5件ほどでも分位点を出すべきですか</h3>
+<p>出さないほうが伝わります。5件なら全部の値を並べられます。複数の月をまとめる場合は、まとめた期間と、条件がそろっていたかを書き添えます。</p>
+<h3>中央値を足し合わせて全体の中央値にできますか</h3>
+<p>できません。係ごとの中央値を平均しても、全体の中央値にはなりません。全件を1列に並べ直して計算します。平均の場合は、各係の件数で重みを付ければ戻せます。</p>
+<section class="sources"><h2>出典</h2><ol><li><a href="https://www.stat.go.jp/data/sav/sokuhou/nen/pdf/2025_yoyaku.pdf" target="_blank" rel="noopener noreferrer">家計調査報告（貯蓄・負債編）2025年平均結果の要約｜総務省統計局</a></li><li><a href="https://support.microsoft.com/ja-jp/excel/functions/median-function" target="_blank" rel="noopener noreferrer">MEDIAN 関数｜Microsoft サポート</a></li><li><a href="https://support.microsoft.com/ja-jp/excel/functions/percentile-inc-function" target="_blank" rel="noopener noreferrer">PERCENTILE.INC 関数｜Microsoft サポート</a></li><li><a href="https://support.microsoft.com/ja-jp/excel/functions/percentile-exc-function" target="_blank" rel="noopener noreferrer">PERCENTILE.EXC 関数｜Microsoft サポート</a></li></ol></section>
 </article>
 <div class="author"><p class="author__lbl">監修</p>
 <p class="author__name"><a href="https://www.agent-best.net/profile" target="_blank" rel="noopener">松岡 良次</a></p>
 <p class="author__bio">株式会社エージェントベスト代表。大手人材会社およびスタートアップ人材企業にて、IT・スタートアップ・メガベンチャー企業の採用支援に従事。独立後はIT・スタートアップ・コンサル領域に特化し、20〜30代のキャリア支援を行う。（厚生労働大臣許可 13-ユ-316964）</p></div>
-<section class="related"><h2>関連する記事</h2><div class="cards"><a class="card" href="skill3-map-denominator.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-map-denominator.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">地図の色だけで比較しない｜件数と人口当たりの使い分け</p></div></a><a class="card" href="skill3-response-bias.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-response-bias.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">回答率だけで調査品質を判断しない｜未回答の偏りを整理する</p></div></a><a class="card" href="skill3-confounding.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-confounding.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">相関があっても原因とは限らない｜第三の要因を洗い出す</p></div></a><a class="card" href="skill3-work-measurement.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-work-measurement.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">作業時間と待ち時間を分けて測る｜工数記録の始め方</p></div></a><a class="card" href="skill3-capacity-plan.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-capacity-plan.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">人数だけで工数を見積もらない｜稼働条件と余力を分ける</p></div></a><a class="card" href="skill3-status-report.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-status-report.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">進捗率だけで報告しない｜完了根拠と支援が必要な点の示し方</p></div></a></div><p class="related__more"><a href="./#cat-skill">資格・スキルの記事をもっと見る &rarr;</a></p></section>
+<section class="related"><h2>関連する記事</h2><div class="cards"><a class="card" href="skill3-map-denominator.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-map-denominator.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">地図の色だけで比較しない｜件数と人口当たりの使い分け</p></div></a><a class="card" href="skill3-response-bias.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-response-bias.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">回答率だけで調査品質を判断しない｜未回答の偏りを整理する</p></div></a><a class="card" href="skill3-confounding.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-confounding.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">相関があっても原因とは限らない｜第三の要因を洗い出す</p></div></a><a class="card" href="skill3-work-measurement.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-work-measurement.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">作業時間と待ち時間を分けて測る｜工数記録の始め方</p></div></a><a class="card" href="skill3-capacity-plan.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-capacity-plan.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">人数だけで工数を見積もらない｜稼働条件と余力を分ける</p></div></a><a class="card" href="skill3-status-report.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-status-report.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">進捗率だけで報告しない｜完了根拠と支援が必要な点の示し方</p></div></a></div><p class="related__more"><a href="./#cat-skill">資格・スキルの記事をもっと見る &rarr;</a></p></section>
 <section class="cta"><h2>「自分の経験に、どこで値段が付くのか」から相談できます</h2>
 <p>在職中でも、情報収集だけでも構いません。応募する求人が決まっていない段階のほうが、むしろ整理する意味があります。ご利用はすべて無料です。</p>
 <div class="cta__btns"><a class="cta__pri" href="../apply.html">無料で相談する</a>
@@ -292,7 +342,7 @@ blockquote p:last-child{margin-bottom:0}
 <a class="cta__sec" href="https://line.me/R/ti/p/@697nxhbt" target="_blank" rel="noopener noreferrer" data-line-cta="media-cta">LINEで相談する</a></div></section>
 </div>
 <aside class="side" aria-label="サイドバー">
-<section class="side__box"><h2 class="side__h">資格・スキルの記事</h2><div class="side__mini"><a class="mini" href="skill3-rate-denominator.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-rate-denominator.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">割合を比べる前に分母を確認する｜構成比・発生率の読み分け</p></div></a><a class="mini" href="skill3-small-cells.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-small-cells.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">少数の集計を公表するときの注意｜不安定さと識別リスク</p></div></a><a class="mini" href="skill3-metric-dictionary.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-metric-dictionary.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">同じ指標名で数字が違うとき｜KPI定義書をそろえる</p></div></a><a class="mini" href="skill3-chart-choice.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-chart-choice.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">棒・折れ線・散布図を選ぶ｜伝えたい比較からグラフを決める</p></div></a><a class="mini" href="skill3-axis-scale.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-axis-scale.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">グラフの軸で印象が変わる｜省略・対数・二軸を点検する</p></div></a></div><p class="related__more"><a href="./#cat-skill">もっと見る &rarr;</a></p></section>
+<section class="side__box"><h2 class="side__h">資格・スキルの記事</h2><div class="side__mini"><a class="mini" href="skill3-rate-denominator.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-rate-denominator.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">割合を比べる前に分母を確認する｜構成比・発生率の読み分け</p></div></a><a class="mini" href="skill3-small-cells.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-small-cells.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">少数の集計を公表するときの注意｜不安定さと識別リスク</p></div></a><a class="mini" href="skill3-metric-dictionary.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-metric-dictionary.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">同じ指標名で数字が違うとき｜KPI定義書をそろえる</p></div></a><a class="mini" href="skill3-chart-choice.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-chart-choice.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">棒・折れ線・散布図を選ぶ｜伝えたい比較からグラフを決める</p></div></a><a class="mini" href="skill3-axis-scale.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-axis-scale.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">グラフの軸で印象が変わる｜省略・対数・二軸を点検する</p></div></a></div><p class="related__more"><a href="./#cat-skill">もっと見る &rarr;</a></p></section>
 <section class="side__box"><h2 class="side__h">カテゴリ</h2><ul class="side__cats"><li><a href="./#cat-city">自治体別</a><span>350本</span></li><li><a href="./#cat-dept">部署別</a><span>351本</span></li><li><a href="./#cat-senkou">選考対策</a><span>496本</span></li><li><a href="./#cat-industry">業界研究</a><span>381本</span></li><li><a href="./#cat-seido">制度とお金</a><span>632本</span></li><li><a href="./#cat-skill">資格・スキル</a><span>300本</span></li></ul></section>
 <div class="side__sticky"><section class="side__box side__cta"><h2 class="side__h">転職の相談</h2><p>在職中でも、情報収集だけでも構いません。ご利用はすべて無料です。</p><a class="cta__pri" href="../apply.html">無料で相談する</a><a class="cta__sec" href="../">求人を見る</a><a class="cta__sec" href="https://line.me/R/ti/p/@697nxhbt" target="_blank" rel="noopener noreferrer" data-line-cta="media-side">LINEで相談する</a></section></div>
 </aside>

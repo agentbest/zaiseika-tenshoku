@@ -9,11 +9,11 @@
 <link rel="icon" type="image/png" href="../assets/icon-192.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="canonical" href="https://zaiseikatenshoku.com/media/skill3-script-errors.html">
-<meta name="description" content="独立した三件のPython教材を途中で失敗させ、完了済み、失敗、未着手を記録します。同じメモリ内の処理済み表を使った再実行と内容変更の照合を確認し、実務の永続化や二重送信防止の保証とは分けます。">
+<meta name="description" content="スクリプトが途中で止まったら、完了・失敗・未着手を分けてから再実行を判断します。処理済みの持ち方とトランザクションの区切りで結果が変わる例を、実行して比べます。">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="エージェントベストジョブ財政課転職">
 <meta property="og:title" content="処理が途中で止まったときの記録｜例外・再実行・二重処理の対策">
-<meta property="og:description" content="独立した三件のPython教材を途中で失敗させ、完了済み、失敗、未着手を記録します。同じメモリ内の処理済み表を使った再実行と内容変更の照合を確認し、実務の永続化や二重送信防止の保証とは分けます。">
+<meta property="og:description" content="スクリプトが途中で止まったら、完了・失敗・未着手を分けてから再実行を判断します。処理済みの持ち方とトランザクションの区切りで結果が変わる例を、実行して比べます。">
 <meta property="og:url" content="https://zaiseikatenshoku.com/media/skill3-script-errors.html">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:image" content="https://zaiseikatenshoku.com/media/cover/skill3-script-errors.webp">
@@ -186,7 +186,7 @@ blockquote p:last-child{margin-bottom:0}
 .th.th--cover{padding:0;aspect-ratio:1200/630;background:var(--surface-2)}.th.th--cover::after{display:none}
 .post__cover{display:block;width:100%;height:auto;aspect-ratio:1200/630;border-radius:12px;margin:24px 0 30px;background:var(--surface-2)}
 @media(max-width:640px){.topbar__inner{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px}.brand{min-width:0}.brand__mark{flex-shrink:0}.brand__name,.brand__sub{white-space:nowrap}.btn-head{grid-column:2;grid-row:1;font-size:12px;padding:8px 12px}.gnav{grid-column:1/-1;grid-row:2;margin:0;gap:5px 14px}.gnav a{font-size:12px}}.adata{margin:36px 0 0;padding:16px 20px 12px;background:var(--surface);border:1px solid var(--line);border-radius:12px}.adata__h{margin:0 0 10px;font-size:15px;font-weight:700;line-height:1.5}.adata dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0}.adata dl>div{background:var(--surface-2);border-radius:8px;padding:8px 12px}.adata dt{font-size:11.5px;color:var(--ink-3);line-height:1.5}.adata dd{margin:2px 0 0;font-size:16px;font-weight:800}.adata__n{margin:8px 0 0;font-size:11.5px;color:var(--ink-3)}.adata+.ajobs{margin-top:14px}.ajobs{margin:36px 0;padding:20px 20px 14px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px}.ajobs__h{margin:0;font-size:17px;font-weight:700;color:var(--ink);line-height:1.5}.ajobs__lead{margin:4px 0 14px;font-size:13px;color:var(--ink-3);line-height:1.7}.ajobs__list{display:grid;gap:10px}.ajob{display:block;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);transition:border-color .15s}.ajob:hover,.ajob:focus-visible{border-color:var(--accent)}.ajob>span{display:block}.ajob__co{font-size:12px;color:var(--ink-3);line-height:1.5}.ajob__t{font-size:15px;font-weight:700;line-height:1.55;margin:2px 0 4px}.ajob__m{font-size:12.5px;color:var(--ink-2);line-height:1.6}.ajob__m i{font-style:normal;margin:0 4px;opacity:.5}.ajob__tags{margin-top:6px}.ajob__tags b{display:inline-block;font-weight:600;font-size:11px;padding:1px 8px;margin:0 6px 4px 0;border-radius:99px;background:var(--accent-soft);color:var(--accent-ink)}.ajob__go{margin-top:4px;font-size:12.5px;font-weight:700;color:var(--accent-ink)}.ajobs__more{margin:12px 0 0;text-align:right;font-size:13px}.ajobs__more a{font-weight:700}</style>
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"処理が途中で止まったときの記録｜例外・再実行・二重処理の対策","description":"独立した三件のPython教材を途中で失敗させ、完了済み、失敗、未着手を記録します。同じメモリ内の処理済み表を使った再実行と内容変更の照合を確認し、実務の永続化や二重送信防止の保証とは分けます。","mainEntityOfPage":"https://zaiseikatenshoku.com/media/skill3-script-errors.html","image":["https://zaiseikatenshoku.com/media/cover/skill3-script-errors.webp"],"author":{"@type":"Organization","name":"株式会社エージェントベスト"},"publisher":{"@type":"Organization","name":"エージェントベストジョブ財政課転職"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"財政課の転職求人","item":"https://zaiseikatenshoku.com/"},{"@type":"ListItem","position":2,"name":"記事","item":"https://zaiseikatenshoku.com/media/"},{"@type":"ListItem","position":3,"name":"処理が途中で止まったときの記録｜例外・再実行・二重処理の対策","item":"https://zaiseikatenshoku.com/media/skill3-script-errors.html"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"エラーなら最初から実行し直しますか？","acceptedAnswer":{"@type":"Answer","text":"途中まで実施した対象と副作用を確認します。処理済みの扱いと正式な再実行条件を決めます。"}},{"@type":"Question","name":"IDが同じなら飛ばしてよいですか？","acceptedAnswer":{"@type":"Answer","text":"内容変更も確認します。この教材は数量が違えば止め、元の記録を上書きしません。"}},{"@type":"Question","name":"この関数で二重送信を防げますか？","acceptedAnswer":{"@type":"Answer","text":"外部送信や永続化、同時実行は対象外です。同じメモリ内の教材で確認した範囲だけを示します。"}}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"処理が途中で止まったときの記録｜例外・再実行・二重処理の対策","description":"スクリプトが途中で止まったら、完了・失敗・未着手を分けてから再実行を判断します。処理済みの持ち方とトランザクションの区切りで結果が変わる例を、実行して比べます。","mainEntityOfPage":"https://zaiseikatenshoku.com/media/skill3-script-errors.html","image":["https://zaiseikatenshoku.com/media/cover/skill3-script-errors.webp"],"author":{"@type":"Organization","name":"株式会社エージェントベスト"},"publisher":{"@type":"Organization","name":"エージェントベストジョブ財政課転職"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"財政課の転職求人","item":"https://zaiseikatenshoku.com/"},{"@type":"ListItem","position":2,"name":"記事","item":"https://zaiseikatenshoku.com/media/"},{"@type":"ListItem","position":3,"name":"処理が途中で止まったときの記録｜例外・再実行・二重処理の対策","item":"https://zaiseikatenshoku.com/media/skill3-script-errors.html"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"とりあえず全部消して、最初から流し直せばよいですか","acceptedAnswer":{"@type":"Answer","text":"消す前に、登録された行がほかの処理で使われていないかを確かめます。帳票の出力や別の表への反映が済んでいると、消すことで食い違いが広がります。業務の表を消す操作は、担当者の判断と承認を取ってください。"}},{"@type":"Question","name":"表計算のマクロにはトランザクションがありません。どうしますか","acceptedAnswer":{"@type":"Answer","text":"元のシートを残し、結果は別のシートに書きます。行ごとに処理済みの印と日時を付ければ、止まった位置が分かります。やり直すときは、結果のシートを空にしてから全件を流す方法が単純です。"}},{"@type":"Question","name":"エラーの内容が分からないときは、何を控えますか","acceptedAnswer":{"@type":"Answer","text":"表示された例外の種類と最後の行、実行した日時、入力ファイルの名前、直前に完了した対象を控えます。画面を閉じる前に写し、値に個人情報が含まれる場合は、共有する相手を絞ってください。"}},{"@type":"Question","name":"自動で数回やり直す作りにしてもよいですか","acceptedAnswer":{"@type":"Answer","text":"接続の一時的な失敗のように、時間を置けば直る原因に限ります。値の誤りは何度流しても失敗します。送信の処理を自動でやり直すと二重送信につながるため、相手側の受付を確かめる手順を先に入れてください。"}}]}]</script>
 </head>
 <body>
 <header class="topbar"><div class="topbar__inner">
@@ -207,98 +207,132 @@ blockquote p:last-child{margin-bottom:0}
 <article class="post">
 <div class="post__tags"><p class="post__eyebrow">資格・スキル / 自作と再現の技術</p><span class="post__date">2026年12月時点の情報</span></div>
 <h1>処理が途中で止まったときの記録｜例外・再実行・二重処理の対策</h1>
-<p class="post__meta">2026-12時点の公開情報にもとづきます。制度や募集要項は変わることがあるため、手続きの前に各機関の公式情報をご確認ください。</p>
+<p class="post__meta">2026年12月時点の公開情報にもとづきます。制度や募集要項は変わることがあるため、手続きの前に各機関の公式情報をご確認ください。</p>
 <img class="post__cover" src="cover/skill3-script-errors.webp" alt="" width="1200" height="630" decoding="async" fetchpriority="high">
-<p>小さなスクリプトでも、途中で失敗すると、一部だけ処理済みになることがあります。単に最初から実行し直すと、前に終わった対象を重ねて処理するかもしれません。何が終わり、どこで失敗し、何が未着手かを分け、再実行の条件を決めます。</p>
-<p>公務で処理の進捗や確認結果を整理した経験は、民間の業務運用や自動化の支援へ接続できます。ただし、処理条件の整理、スクリプト実装、試験、本番運用は別です。委託先のエラーを受け付けた経験を、自分でコードを書いて対処した経験へ広げません。</p>
-<p>本記事は2026年12月時点の公開情報にもとづきます。確認日は2026年12月5日です。以下のID、数量、処理記録は独立した架空教材です。Python 3.13.15でメモリ内の関数を実行し、途中失敗と再実行を確認しました。実ファイル、外部送信、実際の会計や取引は扱っていません。</p>
-<nav class="toc" aria-label="目次"><details open><summary>この記事の内容</summary><ol><li><a href="#s1">エラーの種類と処理した範囲を残す</a></li><li><a href="#s2">処理済み表と現在の入力を対応させる</a></li><li><a href="#s3">一回目の結果を三つの状態へ分ける</a></li><li><a href="#s4">入力を直した再実行を確認する</a></li><li><a href="#s5">再実行の保証範囲を限定する</a></li><li><a href="#s6">実行結果を手で検算する</a></li><li><a href="#s7">まとめとよくある質問</a></li></ol></details></nav>
-<h2 id="s1">エラーの種類と処理した範囲を残す</h2>
-<p>Python公式のチュートリアルは、構文の誤りと実行中の例外を分け、tryとexceptで特定の例外を扱う方法を説明しています。ここでは想定した整数変換の失敗をValueErrorとして記録します。すべての例外を無視して続行する設計ではありません。</p>
-<p>教材は三件を順に処理します。数量の文字列を整数へ変換し、IDごとに処理済み辞書doneへ入れるだけです。表示上の計算は数量合計に十を掛けるという架空の設定で、金銭の支払や保存先への出力はしません。</p>
+<p>処理が途中で止まったら、すぐに流し直さず、対象を完了、失敗、未着手に分けます。そのうえで、完了した分をもう一度実行すると何が起きるかを確かめます。答えは、処理済みの記録がどこに残り、どの単位で確定したかで変わります。</p>
+<p>自治体で、データの加工や取込みを小さなスクリプトやマクロで行っている職員向けです。以下の例は架空の3件で、Python 3.13.15とSQLite 3.50.4で実行しました（2026年12月時点）。</p>
+<nav class="toc" aria-label="目次"><details open><summary>この記事の内容</summary><ol><li><a href="#s1">止まった直後に分ける3つの状態</a></li><li><a href="#s2">受け止める例外を絞り、後始末はfinallyに置く</a></li><li><a href="#s3">確定の単位を変えると、残る結果が変わる</a></li><li><a href="#s4">処理済みを覚える場所と、内容が変わった対象</a></li><li><a href="#s5">外部への送信とファイル出力は、別の対策を持つ</a></li><li><a href="#s6">再実行を決める前の判断の順番</a></li><li><a href="#s7">障害対応の経験を面接で話す形</a></li><li><a href="#s8">まとめ</a></li><li><a href="#s9">よくある質問</a></li></ol></details></nav>
+<h2 id="s1">止まった直後に分ける3つの状態</h2>
+<p>教材では、A、B、Cの順に数量の文字列を整数へ直して登録します。Bの文字列はbadで、ここで止まります。</p>
 <div class="tw"><table>
-<thead><tr><th>処理順</th><th>ID</th><th>最初の入力raw</th><th>期待する状態</th></tr></thead><tbody>
-<tr><td>1</td><td>A</td><td>文字列1</td><td>整数1として完了</td></tr>
-<tr><td>2</td><td>B</td><td>文字列bad</td><td>整数変換で失敗</td></tr>
-<tr><td>3</td><td>C</td><td>文字列3</td><td>Bで止めるので未着手</td></tr>
+<thead><tr><th>対象</th><th>状態</th><th>登録された値</th><th>再実行の前に確かめること</th></tr></thead><tbody>
+<tr><td>A（数量1）</td><td>完了</td><td>1</td><td>もう一度処理すると重複しないか</td></tr>
+<tr><td>B（数量bad）</td><td>失敗</td><td>なし</td><td>正しい値はいくつか、誰が直すか</td></tr>
+<tr><td>C（数量3）</td><td>未着手</td><td>なし</td><td>Bの訂正後に処理できるか</td></tr>
 </tbody></table></div>
-<p>この教材は入力がIDと数量文字列の二つで、IDはあらかじめ与えています。欠けたID、負数、上限、重複の仕様すべてを検証するものではありません。三件の小さな例で、途中状態の違いを追います。</p>
-<p>本人の担当範囲を整理し、<a href="../apply.html">処理記録の経験を相談する</a>ことができます。ご利用は無料です（紹介手数料は採用企業の負担）。</p>
-<h2 id="s2">処理済み表と現在の入力を対応させる</h2>
-<p>単にIDがあるかだけで飛ばすと、同じIDで内容が変わった場合も処理済みと扱ってしまいます。教材では、すでに記録した数量と今回の数量が一致する場合だけskipとします。異なる場合は確認が必要な失敗として止めます。</p>
+<p>エラーの画面に出るのはBのことだけです。Aが登録済みであることも、Cが手つかずであることも、画面は教えてくれません。対象の一覧に状態の列を足し、この3区分で埋めてから次に進みます。</p>
+<p>区分が付かない対象が出ることもあります。登録の命令を送った直後に接続が切れた場合などは、「結果不明」という4つ目の欄を作ります。不明のまま完了にも失敗にも入れないでください。</p>
+<h2 id="s2">受け止める例外を絞り、後始末はfinallyに置く</h2>
+<p>Pythonのチュートリアルは、`try` と `except` で例外の種類を指定して処理する方法を説明しています。`finally` の節は、例外が出ても出なくても実行される後始末の場所です。</p>
 <div class="tw"><table>
-<thead><tr><th>条件</th><th>関数の扱い</th><th>意味</th></tr></thead><tbody>
-<tr><td>rawを整数へ変換できない</td><td>failedを記録して停止</td><td>失敗したIDを残す</td></tr>
-<tr><td>IDがdoneにない</td><td>数量をdoneへ記録しdoneイベント</td><td>今回完了した対象</td></tr>
-<tr><td>IDがあり数量も同じ</td><td>skipイベント</td><td>同じ対象を重ねて記録しない</td></tr>
-<tr><td>IDがあり数量が異なる</td><td>ValueErrorとしてfailed、停止</td><td>内容変更を勝手に上書きしない</td></tr>
+<thead><tr><th>書き方</th><th>起きること</th><th>向く場面</th></tr></thead><tbody>
+<tr><td>`except ValueError:`</td><td>値の変換の失敗だけを受け止める</td><td>原因と対応が決まっている</td></tr>
+<tr><td>`except Exception:` で記録して `raise`</td><td>記録してから、止まる動きは変えない</td><td>予想外の原因を残したい</td></tr>
+<tr><td>種類を指定しない `except:` で続行</td><td>中断の操作まで握りつぶす</td><td>使わない</td></tr>
+<tr><td>`finally:`</td><td>成否に関係なく実行する</td><td>件数の出力や接続を閉じる処理</td></tr>
 </tbody></table></div>
-<p>この辞書は同じプロセスのメモリ内だけです。プログラムが終了すれば処理済み状態は残りません。実務の永続的な記録、同時実行の制御、外部サービスへの一度だけの送信を実現したものではありません。</p>
-<p>処理の本体は次の行構成です。コードを再現する場合は、先頭の空白数に合わせて並べます。記事の表は行と字下げを示すための表示で、行番号や空白数の列はコードへ含めません。</p>
+<p>失敗を受け止めて次の行へ進むか、そこで打ち切るかは、仕様として先に決めます。支払額の一覧のように、全件そろって初めて意味がある処理は打ち切ります。宛名の下書きのように1件ずつ独立していれば、失敗を控えて続ける選択もあります。</p>
+<p>避けたいのは、`except` の中身を空にすることです。止まらなくなるので直ったように見えますが、失敗した対象が完了の側に紛れます。</p>
+<p>例外を別の例外に言い換えて送り直すときは、`raise RuntimeError('取込みに失敗') from exc` の形で元の原因を残せます。`from None` を付けると、元の情報は表示されなくなります。引き継ぐ人が原因をたどれるように、対象の番号と段階を付け足し、元の例外は消さないでください。</p>
+<h2 id="s3">確定の単位を変えると、残る結果が変わる</h2>
+<p>データベースへ登録する処理では、どこで確定（コミット）するかが再実行の手順を決めます。Pythonのsqlite3では、接続を `with con:` で囲むと、中の処理が成功すれば確定し、例外が出れば取り消されます。</p>
+<p>同じ3件を、区切り方を変えて実行しました。表のidには主キー（同じ値を2回登録できない指定）を付けています。</p>
 <div class="tw"><table>
-<thead><tr><th>先頭空白</th><th>Pythonの行</th></tr></thead><tbody>
-<tr><td>0</td><td>`def run(rows,done):`</td></tr>
-<tr><td>4</td><td>`events=[]`</td></tr>
-<tr><td>4</td><td>`for item,raw in rows:`</td></tr>
-<tr><td>8</td><td>`try:`</td></tr>
-<tr><td>12</td><td>`qty=int(raw)`</td></tr>
-<tr><td>12</td><td>`if item in done:`</td></tr>
-<tr><td>16</td><td>`if done[item]!=qty: raise ValueError('conflict')`</td></tr>
-<tr><td>16</td><td>`events.append((item,'skip')); continue`</td></tr>
-<tr><td>12</td><td>`done[item]=qty`</td></tr>
-<tr><td>12</td><td>`events.append((item,'done'))`</td></tr>
-<tr><td>8</td><td>`except ValueError:`</td></tr>
-<tr><td>12</td><td>`events.append((item,'failed','ValueError')); break`</td></tr>
-<tr><td>4</td><td>`return events`</td></tr>
+<thead><tr><th>区切り方</th><th>1回目の後に残った行</th><th>Bを直して全件を再実行</th></tr></thead><tbody>
+<tr><td>1件ごとに `with con:`</td><td>Aだけ</td><td>Aの重複でIntegrityErrorになり停止</td></tr>
+<tr><td>3件をまとめて `with con:`</td><td>なし</td><td>3件すべて登録できた</td></tr>
 </tbody></table></div>
-<p>想定するValueErrorのときだけ失敗を記録して止めます。例外が出なかったことだけで全入力が正しいとはしません。また、この簡略版は処理の段階を示すもので、実際の詳細ログや通知の仕組みを備えた本番用のコードではありません。</p>
-<h2 id="s3">一回目の結果を三つの状態へ分ける</h2>
-<p>`done={}`から始め、`run([('A','1'),('B','bad'),('C','3')],done)`を実行しました。イベントはAがdone、Bがfailed・ValueErrorで、辞書はAが一だけです。Cのイベントはなく、未着手です。</p>
-<div class="tw"><table>
-<thead><tr><th>ID</th><th>一回目の状態</th><th>doneに残った値</th><th>次の確認</th></tr></thead><tbody>
-<tr><td>A</td><td>完了</td><td>1</td><td>再実行で同じ内容か確認</td></tr>
-<tr><td>B</td><td>整数変換で失敗</td><td>なし</td><td>入力を確認する</td></tr>
-<tr><td>C</td><td>未着手</td><td>なし</td><td>失敗後に処理したと扱わない</td></tr>
-</tbody></table></div>
-<p>完了一、失敗一、未着手一で計三件です。失敗だけを報告すると、Aがすでに処理された事実が見えません。逆に一部の結果があることを、全件完了へ広げないようにします。失敗したBを飛ばしてCまで終わったという記録も作りません。</p>
-<aside class="blk blk--insight"><p class="blk__lbl">エージェントベストの見解</p><p>途中失敗の判断点は、エラーの名前だけでなく、前後の処理状態を分ける点です。この教材はAが完了し、Bが失敗し、Cは未着手です。本人が対象ID、処理段階、残った結果を対応させたなら、その記録工程を具体的に示す方法を勧めます。一方、最初から繰り返せば安全と判断しません。完了済みの内容と再入力を照合し、同じ対象をどう扱うかを決めます。例外を隠して成功にせず、未着手を失敗や完了と混ぜないことが重要です。実務の外部処理では別の承認と確認が必要です。同じIDで内容が違う場合も、元の結果へ無条件に上書きせず確認対象へ残します。</p></aside>
-<div class="adata"><p class="adata__h">求人データ：公務員の経験が活きる求人（サイト全体）</p><dl><div><dt>掲載中の求人</dt><dd>280件</dd></div><div><dt>募集している企業</dt><dd>94社</dd></div><div><dt>年収の中央値（下限〜上限）</dt><dd>500〜900万円</dd></div><div><dt>リモート可と読み取れる求人</dt><dd>48件</dd></div></dl><p class="adata__n">当サイトに掲載中の求人を自動で集計しています。求人は毎週入れ替わります。</p></div><aside class="ajobs" aria-label="公務員の経験が活きる求人"><p class="ajobs__h">公務員の経験が活きる求人</p><p class="ajobs__lead">行政・公共の仕事に近い求人から選んでいます。</p><div class="ajobs__list"><a class="ajob" href="../job/recTUxR0WIORnhTFt/"><span class="ajob__co">株式会社バイウィル</span><span class="ajob__t">脱炭素プロフェッショナル | 全員が未経験スタート！環境努力を立証し、地方から日本脱炭素を推進させるプロフェッショナルチーム</span><span class="ajob__m">カスタマーサポート・ヘルプデスク（営業）<i aria-hidden="true">／</i>東京都<i aria-hidden="true">／</i>700〜1000万円</span><span class="ajob__go">求人を見る &rarr;</span></a><a class="ajob" href="../job/recx1pYxhBYm7HNFQ/"><span class="ajob__co">NECネッツエスアイ株式会社</span><span class="ajob__t">25028【名古屋/営業統括本部】中部エリア自治体向けITソリューション営業（中日本一営）　◆フレックスタイム／テレワーク勤務制度あり◎</span><span class="ajob__m">法人営業（営業）<i aria-hidden="true">／</i>愛知県<i aria-hidden="true">／</i>500〜800万円</span><span class="ajob__tags"><b>行政が相手</b></span><span class="ajob__go">求人を見る &rarr;</span></a><a class="ajob" href="../job/recjDYrvll9gIM4Au/"><span class="ajob__co">ReGACY Innovation Group株式会社</span><span class="ajob__t">【パブリック&amp;ガバメント】ディレクター 自治体部門責任者</span><span class="ajob__m">事業企画・事業統括（事業企画）<i aria-hidden="true">／</i>東京都<i aria-hidden="true">／</i>1600〜2060万円</span><span class="ajob__tags"><b>行政が相手</b></span><span class="ajob__go">求人を見る &rarr;</span></a><a class="ajob" href="../job/recrOHa4Q6qOTvKlh/"><span class="ajob__co">株式会社PoliPoli</span><span class="ajob__t">政策経営アカウントエグゼクティブ</span><span class="ajob__m">法人営業（営業）<i aria-hidden="true">／</i>東京都<i aria-hidden="true">／</i>590〜1370万円</span><span class="ajob__tags"><b>財政・会計が効く</b></span><span class="ajob__go">求人を見る &rarr;</span></a></div><p class="ajobs__more"><a href="../?gov=1">求人をもっと見る &rarr;</a></p></aside>
+<p>1件ごとの方式では、Aが確定しています。直した入力を最初から流すと、主キーが二重登録を止め、BとCには進みませんでした。まとめる方式は、Aの登録も取り消されたため、最初から流せます。</p>
+<p>どちらが正しいというものではありません。件数が多く、済んだ分を残したい処理は1件ごとにして、再実行で済んだ分を飛ばす仕組みを足します。途中の状態を他の人に見せたくない処理は、まとめて確定します。</p>
+<p>主キーがない表で同じ実験をすると、二重登録はエラーにならずに通ります。引き継いだスクリプトを再実行する前に、登録先の表に重複を防ぐ指定があるかを担当に確かめてください。</p>
+<aside class="blk blk--insight"><p class="blk__lbl">エージェントベストの見解</p><p>再実行の手順書は、エラーが起きる前に1枚作っておくことをおすすめします。書くのは、確定の単位、済んだ対象の調べ方、流し直してよい条件、判断する人の4つです。</p>
+<p>手順書がないまま止まったら、実行した本人の記憶で判断することになります。異動で担当が替わる職場では、後任が画面の表示だけを見て流し直すかもしれません。「この表に行があれば、先頭から流さない」のように、見る場所と行動を組にして書いてください。</p></aside>
 <figure class="article-visual article-visual--inline"><img src="images/photo-study-800.webp" srcset="images/photo-study-480.webp 480w, images/photo-study-800.webp 800w, images/photo-study-1200.webp 1200w" sizes="(max-width:760px) calc(100vw - 28px), 720px" width="1200" height="800" alt="開いた本とノートを並べた学習用の机" loading="lazy" decoding="async"><figcaption>写真：<a href="https://www.pexels.com/photo/notebook-and-books-on-wooden-desk-6550408/" target="_blank" rel="noopener noreferrer">Tima Miroshnichenko / Pexels</a>（<a href="https://www.pexels.com/license/" target="_blank" rel="noopener noreferrer">利用条件</a>）。記事で扱う自治体・企業・人物の実写ではありません。</figcaption></figure>
-<h2 id="s4">入力を直した再実行を確認する</h2>
-<p>教材ではBのrawを文字列2へ直した別入力を用意します。実際の元データを勝手に訂正した設定ではありません。同じdoneを使い、`run([('A','1'),('B','2'),('C','3')],done)`を実行しました。</p>
+<h2 id="s4">処理済みを覚える場所と、内容が変わった対象</h2>
+<p>済んだ対象を飛ばす方法として、番号と値を辞書に控えて照合する形を試しました。番号があり値も同じなら飛ばし、値が違えば失敗として止めます。</p>
 <div class="tw"><table>
-<thead><tr><th>実行</th><th>イベント</th><th>終了時のdone</th></tr></thead><tbody>
-<tr><td>二回目</td><td>A skip、B done、C done</td><td>A1、B2、C3</td></tr>
-<tr><td>同じ内容の三回目</td><td>A skip、B skip、C skip</td><td>A1、B2、C3のまま</td></tr>
-<tr><td>Aだけ数量4へ変えた別実行</td><td>A failed・ValueError</td><td>A1、B2、C3のまま</td></tr>
+<thead><tr><th>実行</th><th>入力</th><th>結果</th></tr></thead><tbody>
+<tr><td>1回目</td><td>A=1、B=bad、C=3</td><td>Aを登録、Bで失敗して停止</td></tr>
+<tr><td>2回目</td><td>A=1、B=2、C=3</td><td>Aは飛ばし、BとCを登録</td></tr>
+<tr><td>3回目</td><td>2回目と同じ</td><td>3件とも飛ばし、増えない</td></tr>
+<tr><td>4回目</td><td>A=4、B=2、C=3</td><td>Aで値の食い違いとして停止</td></tr>
 </tbody></table></div>
-<p>二回目の数量合計は六、教材の計算値は六十です。三回目も辞書の数量は増えませんでした。ただし、同じ辞書を保持した一連の実行に限る結果です。別プロセスから始めれば空の辞書となり、同じ処理済み情報を参照できません。</p>
-<p>Aを四へ変えた入力は、前に完了した一と一致しないため失敗としました。内容変更の正式な扱いは実務の仕様次第です。今回の停止という選択を、どの業務でも変更を拒否する規則として適用しません。</p>
-<p>本人の実装と確認の分担を分け、<a href="../apply.html">経験の説明を相談する</a>ことができます。</p>
-<h2 id="s5">再実行の保証範囲を限定する</h2>
-<p>この関数はメモリ内の辞書へ記録するだけなので、送信と記録の間で止まるケースを検証していません。実務で外部送信やファイル保存があるなら、処理は成功したが結果の記録に失敗した場合なども考える必要があります。辞書のID照合だけで二重送信を防げると保証しません。</p>
-<p>同時に二つの処理が動く場合、永続的な台帳、処理をまとめて確定する仕組み、再送先の受付条件なども別の確認事項です。本記事の学習を、それらの実装経験へ広げません。対象の仕様と権限を正式な担当へ確認します。</p>
-<p>ログへ何を残すかも確認します。今回のIDや例外名は架空ですが、実データの値、認証情報、秘密が例外メッセージへ含まれる場合もあります。必要な識別情報と状態を残し、内部の入力全文を私用のログや外部AIへ送らないようにします。</p>
-<h2 id="s6">実行結果を手で検算する</h2>
-<p>仕上げでは、一回目にdoneへあるのはA一件だけ、二回目に三件になることを確認します。三回目は処理済みの同じ内容なので追加はゼロです。変更入力で失敗してもAの値一を四へ上書きしていないことを確認します。</p>
-<p>この検算はIDごとの状態で行います。合計六十が出たことだけでは、同じIDを重ねた結果か、別の対象を抜かした結果か分からないためです。入力、イベント、辞書を一緒に残し、期待と実行結果が対応する範囲を示します。</p>
-<p>成果物は、三件の入力、run関数、途中状態、修正入力、再実行と変更時の結果、限界です。学習の説明なら「独立教材でValueError後の完了・失敗・未着手を分け、同じメモリ内の処理済み表で再実行と内容変更を確認した。実務の永続化や外部送信は扱っていない」と書けます。本人の経歴ではありません。作例は本人の事実へ置き換え、未実施の工程や成果を削除してください。内部データ、コード、秘密、個人情報や認証情報を持ち出したり私用AIへ入力したりしません。</p>
-<aside class="blk blk--insight"><p class="blk__lbl">エージェントベストの見解</p><p>説明の材料にするときは、再実行で重ならなかった条件と、その限界を並べるのが大切です。この教材は同じ辞書と同じ入力の範囲で確認し、別プロセスや外部送信の状態は扱っていません。本人が入力、処理済み表、イベントを照合したなら、その検証工程を示す方法を勧めます。現職で失敗時の連絡や状態管理を深める選択にも理があります。小さな関数を完全な二重処理防止や本番運用の実績へ広げず、仕様、実装、再実行の判断の本人分担を区別しましょう。資格や作例で採用は保証されず、技術要件は別に確かめます。処理状態を保持する期間と場所も確認事項です。</p></aside>
-<p>本人の事実と学習を分けて、<a href="../apply.html">転職準備の相談をする</a>ことができます。</p>
-<h2 id="s7">まとめとよくある質問</h2>
-<p>完了、失敗、未着手を分けます。再実行はIDと内容、処理済み状態を確認し、保証する環境と範囲を限定します。</p>
-<h3>エラーなら最初から実行し直しますか？</h3>
-<p>途中まで実施した対象と副作用を確認します。処理済みの扱いと正式な再実行条件を決めます。</p>
-<h3>IDが同じなら飛ばしてよいですか？</h3>
-<p>内容変更も確認します。この教材は数量が違えば止め、元の記録を上書きしません。</p>
-<h3>この関数で二重送信を防げますか？</h3>
-<p>外部送信や永続化、同時実行は対象外です。同じメモリ内の教材で確認した範囲だけを示します。</p>
-<section class="sources"><h2>出典</h2><ol><li><a href="https://docs.python.org/ja/3.13/tutorial/errors.html" target="_blank" rel="noopener noreferrer">Python 3.13 エラーと例外</a></li></ol></section>
+<p>4回目が大事な場面です。番号だけで飛ばす作りにすると、Aの数量が1から4へ訂正されても、古い値が残ったまま「正常終了」になります。上書きするのか、差分として追加するのか、担当に戻すのかを決めてください。</p>
+<p>この辞書はメモリの中にあります。プログラムを終了すれば消えるので、翌日の再実行では役に立ちません。続けて使うには、ファイルやデータベースに残し、登録の確定と控えの更新がずれないようにします。控えだけが先に更新されると、未登録の対象が飛ばされます。</p>
+<div class="adata"><p class="adata__h">求人データ：公務員の経験が活きる求人（サイト全体）</p><dl><div><dt>掲載中の求人</dt><dd>280件</dd></div><div><dt>募集している企業</dt><dd>94社</dd></div><div><dt>年収の中央値（下限〜上限）</dt><dd>500〜900万円</dd></div><div><dt>リモート可と読み取れる求人</dt><dd>48件</dd></div></dl><p class="adata__n">当サイトに掲載中の求人を自動で集計しています。求人は毎週入れ替わります。</p></div><aside class="ajobs" aria-label="公務員の経験が活きる求人"><p class="ajobs__h">公務員の経験が活きる求人</p><p class="ajobs__lead">行政・公共の仕事に近い求人から選んでいます。</p><div class="ajobs__list"><a class="ajob" href="../job/recTUxR0WIORnhTFt/"><span class="ajob__co">株式会社バイウィル</span><span class="ajob__t">脱炭素プロフェッショナル | 全員が未経験スタート！環境努力を立証し、地方から日本脱炭素を推進させるプロフェッショナルチーム</span><span class="ajob__m">カスタマーサポート・ヘルプデスク（営業）<i aria-hidden="true">／</i>東京都<i aria-hidden="true">／</i>700〜1000万円</span><span class="ajob__go">求人を見る &rarr;</span></a><a class="ajob" href="../job/recjDYrvll9gIM4Au/"><span class="ajob__co">ReGACY Innovation Group株式会社</span><span class="ajob__t">【パブリック&amp;ガバメント】ディレクター 自治体部門責任者</span><span class="ajob__m">事業企画・事業統括（事業企画）<i aria-hidden="true">／</i>東京都<i aria-hidden="true">／</i>1600〜2060万円</span><span class="ajob__tags"><b>行政が相手</b></span><span class="ajob__go">求人を見る &rarr;</span></a><a class="ajob" href="../job/recx1pYxhBYm7HNFQ/"><span class="ajob__co">NECネッツエスアイ株式会社</span><span class="ajob__t">25028【名古屋/営業統括本部】中部エリア自治体向けITソリューション営業（中日本一営）　◆フレックスタイム／テレワーク勤務制度あり◎</span><span class="ajob__m">法人営業（営業）<i aria-hidden="true">／</i>愛知県<i aria-hidden="true">／</i>500〜800万円</span><span class="ajob__tags"><b>行政が相手</b></span><span class="ajob__go">求人を見る &rarr;</span></a><a class="ajob" href="../job/recrOHa4Q6qOTvKlh/"><span class="ajob__co">株式会社PoliPoli</span><span class="ajob__t">政策経営アカウントエグゼクティブ</span><span class="ajob__m">法人営業（営業）<i aria-hidden="true">／</i>東京都<i aria-hidden="true">／</i>590〜1370万円</span><span class="ajob__tags"><b>財政・会計が効く</b></span><span class="ajob__go">求人を見る &rarr;</span></a></div><p class="ajobs__more"><a href="../?gov=1">求人をもっと見る &rarr;</a></p></aside>
+<h2 id="s5">外部への送信とファイル出力は、別の対策を持つ</h2>
+<p>メールの送信や他システムへの登録は、取り消しの命令では戻せません。送信した直後に控えの書込みで失敗すると、相手には届いているのに、手元では未送信に見えます。</p>
+<div class="tw"><table>
+<thead><tr><th>止まった位置</th><th>手元の記録</th><th>流し直すと起きること</th><th>対応</th></tr></thead><tbody>
+<tr><td>送信の前</td><td>未送信</td><td>1回送る</td><td>流し直せる</td></tr>
+<tr><td>送信中に応答がない</td><td>不明</td><td>二重になるおそれ</td><td>相手側の受付を照会</td></tr>
+<tr><td>送信後、記録の前</td><td>未送信</td><td>二重に送る</td><td>送信履歴と突き合わせる</td></tr>
+<tr><td>記録の後</td><td>送信済み</td><td>飛ばす</td><td>対応は不要</td></tr>
+</tbody></table></div>
+<p>この表から分かるのは、手元の記録だけでは二重送信を防ぎきれないことです。相手が受付番号を返すなら控え、同じ番号の依頼を受け付けない仕組みがあるかを確かめます。</p>
+<p>出力ファイルは、書いている途中で止まると、行が足りないファイルが残ります。別の名前の一時ファイルに書き終えてから、`os.replace` で本来の名前に置き換える方法があります。公式文書は、成功する場合の名前の変更は分割されない操作だとしています。ただし、置き換え先が別のファイルシステムにあると失敗することがあります。共有フォルダで使う前に、所属の環境で試してください。</p>
+<p>各対象の記録の仕方は<a href="skill3-automation-log.html">成功・失敗・対象外のログ</a>、直した後の確かめ方は<a href="skill3-function-tests.html">小さなテストの書き方</a>にまとめています。修正を他の人に見てもらう方法は<a href="skill3-git-review.html">差分とレビュー依頼</a>を参考にしてください。</p>
+<h2 id="s6">再実行を決める前の判断の順番</h2>
+<p>ここまでの区分を、止まった当日に使う順番に並べます。上から確かめ、答えが出ない項目があれば、そこで止めて相談します。</p>
+<ol>
+<li>入力の一覧を保存し、止まった後に書き換えられないようにする</li>
+<li>対象ごとに、登録先の表や出力ファイルを見て、完了かどうかを確かめる</li>
+<li>失敗した対象の値を、元の申請や台帳と照らす</li>
+<li>外へ送る処理があれば、相手側の受付の一覧を取り寄せる</li>
+<li>流し直す範囲を「全件」か「残りだけ」かで決め、理由を書く</li>
+<li>実行の前後で件数と合計を控え、二重がないかを確かめる</li>
+</ol>
+<p>1番目を飛ばすと、訂正した入力と、最初に流した入力の区別がつかなくなります。訂正版は別の名前で保存し、どの番号の何を直したかを書き添えます。</p>
+<p>5番目で「残りだけ」を選ぶなら、除く番号を手作業で消すより、状態の列で絞った一覧を作るほうが確認しやすくなります。教材では、BとCの2件が残りです。流した後は、登録が3件で、数量の合計が6（1と2と3）になれば、重複も漏れもないと説明できます。合計だけでなく、番号ごとの値も照らしてください。</p>
+<p>再実行を見送る判断もあります。締め切りが近く件数が少なければ手で入力する、次の定時の処理に回す、といった方法です。選んだ方法と、残った分をいつ誰が処理するかを記録します。</p>
+<h3>引き継いだスクリプトを流し直す前の点検</h3>
+<p>自分が書いていない処理が止まった場合は、直す前にコードと手順書で次の点を読みます。読み取れない項目は「不明」と書き、知っていそうな人に聞きます。</p>
+<div class="tw"><table>
+<thead><tr><th>点検する点</th><th>コードで探す手がかり</th><th>不明なときの聞き先</th></tr></thead><tbody>
+<tr><td>どこで確定しているか</td><td>`commit`、`with con:` の位置</td><td>情報システムの担当</td></tr>
+<tr><td>同じ番号の二重登録を防ぐか</td><td>表の主キーや一意の指定</td><td>データの管理者</td></tr>
+<tr><td>外へ送る処理があるか</td><td>メール送信や接続先の指定</td><td>相手側の窓口の担当</td></tr>
+<tr><td>出力を上書きするか追記するか</td><td>ファイルを開くときのモード</td><td>出力を使っている係</td></tr>
+<tr><td>エラーを握りつぶしていないか</td><td>中身が空の `except`</td><td>前任者、改修の委託先</td></tr>
+</tbody></table></div>
+<p>追記のモードで開いている出力は、再実行のたびに同じ行が増えます。上書きの場合は、1回目の途中までの結果が消えます。どちらの作りかで、流し直す前に退避するファイルが変わります。</p>
+<p>点検には、本番の接続を使いません。架空の3件を用意し、真ん中の行だけを壊して、写しの環境で同じように止めてみます。止まった後の表とファイルを開き、手順書の記述と合うかを比べます。合わなければ、手順書の側を直します。</p>
+<p>止まったことの連絡は、原因が分かる前でも早めに出します。書くのは、停止した時刻、完了した件数、失敗した対象の番号、未着手の件数、次に報告する時刻の5つです。「復旧しました」は、件数の照合が済んでから伝えます。</p>
+<h2 id="s7">障害対応の経験を面接で話す形</h2>
+<p>運用や情報システムの支援の求人では、止まったときの切り分けと報告を任される場合があります。公務の経験は、次のように分けて話せます。</p>
+<div class="tw"><table>
+<thead><tr><th>自分がしたこと</th><th>話し方の例</th></tr></thead><tbody>
+<tr><td>エラーを見つけて委託先に連絡</td><td>「取込みの停止に気づき、登録済みの件数を確かめてから委託先へ連絡しました」</td></tr>
+<tr><td>手作業で復旧した</td><td>「未登録の分を一覧にし、重複がないかを突き合わせて入力しました」</td></tr>
+<tr><td>スクリプトを自分で直した</td><td>「変換できない値を記録して止める形に直し、手順書に再実行の条件を足しました」</td></tr>
+<tr><td>学習で試しただけ</td><td>「架空の3件で、確定の単位による結果の違いを確かめました」</td></tr>
+</tbody></table></div>
+<p>やっていない復旧や改修は足さないでください。件数やシステム名は、公表されていない情報が含まれないかを確かめてから書きます。求人票に「障害対応」とあれば、『一次対応の範囲はどこまでですか。夜間や休日の当番はありますか』と聞くと、仕事の中身が分かります。<a href="../?gov=1">行政が相手の求人一覧</a>でも、この2点を読み比べてください。</p>
+<aside class="blk blk--insight"><p class="blk__lbl">エージェントベストの見解</p><p>面接の準備では、再実行しなかった場面を思い出すことをおすすめします。「すぐ流し直さず、先に何を確かめたか」は、手順を考えて動いた材料になります。</p>
+<p>思い当たる経験がなければ、月次や年次の取込み作業で、途中で止まったらどうなるかを今の職場で考えてみてください。確定の単位を情報システムの担当に聞くだけでも、次に説明できることが増えます。</p></aside>
+<h2 id="s8">まとめ</h2>
+<ul>
+<li>完了、失敗、未着手に分け、分からないものは結果不明にします</li>
+<li>受け止める例外を絞り、失敗を完了に混ぜません</li>
+<li>1件ごとの確定とまとめた確定では、再実行の手順が変わります</li>
+<li>番号が同じでも値が違う対象は、止めて担当に戻します</li>
+<li>外部送信は、相手側の受付と突き合わせます</li>
+</ul>
+<h2 id="s9">よくある質問</h2>
+<h3>とりあえず全部消して、最初から流し直せばよいですか</h3>
+<p>消す前に、登録された行がほかの処理で使われていないかを確かめます。帳票の出力や別の表への反映が済んでいると、消すことで食い違いが広がります。業務の表を消す操作は、担当者の判断と承認を取ってください。</p>
+<h3>表計算のマクロにはトランザクションがありません。どうしますか</h3>
+<p>元のシートを残し、結果は別のシートに書きます。行ごとに処理済みの印と日時を付ければ、止まった位置が分かります。やり直すときは、結果のシートを空にしてから全件を流す方法が単純です。</p>
+<h3>エラーの内容が分からないときは、何を控えますか</h3>
+<p>表示された例外の種類と最後の行、実行した日時、入力ファイルの名前、直前に完了した対象を控えます。画面を閉じる前に写し、値に個人情報が含まれる場合は、共有する相手を絞ってください。</p>
+<h3>自動で数回やり直す作りにしてもよいですか</h3>
+<p>接続の一時的な失敗のように、時間を置けば直る原因に限ります。値の誤りは何度流しても失敗します。送信の処理を自動でやり直すと二重送信につながるため、相手側の受付を確かめる手順を先に入れてください。</p>
+<section class="sources"><h2>出典</h2><ol><li><a href="https://docs.python.org/ja/3.13/tutorial/errors.html" target="_blank" rel="noopener noreferrer">エラーと例外｜Python 3.13 チュートリアル</a></li><li><a href="https://docs.python.org/ja/3.13/library/sqlite3.html" target="_blank" rel="noopener noreferrer">sqlite3 --- SQLite データベース用の DB-API 2.0 インターフェース｜Python 3.13 ドキュメント</a></li><li><a href="https://docs.python.org/ja/3.13/library/os.html" target="_blank" rel="noopener noreferrer">os --- 雑多なオペレーティングシステムインターフェース｜Python 3.13 ドキュメント</a></li></ol></section>
 </article>
 <div class="author"><p class="author__lbl">監修</p>
 <p class="author__name"><a href="https://www.agent-best.net/profile" target="_blank" rel="noopener">松岡 良次</a></p>
 <p class="author__bio">株式会社エージェントベスト代表。大手人材会社およびスタートアップ人材企業にて、IT・スタートアップ・メガベンチャー企業の採用支援に従事。独立後はIT・スタートアップ・コンサル領域に特化し、20〜30代のキャリア支援を行う。（厚生労働大臣許可 13-ユ-316964）</p></div>
-<section class="related"><h2>関連する記事</h2><div class="cards"><a class="card" href="skill3-automation-log.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-automation-log.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">自動化が何を処理したかを残す｜成功・失敗・対象外のログ</p></div></a><a class="card" href="skill3-config-code.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-config-code.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">設定値を処理から分ける｜年度・パス・条件を安全に変更する</p></div></a><a class="card" href="skill3-function-tests.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-function-tests.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">自分で作った計算を確かめる｜入力と期待値から小さなテストを書く</p></div></a><a class="card" href="skill3-repro-environment.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-repro-environment.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">同じ手順でも動かない理由を減らす｜実行環境と依存関係の記録</p></div></a><a class="card" href="skill3-html-structure.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-html-structure.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">見出しを太字で代用しない｜HTMLの構造を作って確かめる</p></div></a><a class="card" href="skill3-sql-null.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-sql-null.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">NULLを含む集計で結果が変わる｜件数・平均・条件式の確認</p></div></a></div><p class="related__more"><a href="./#cat-skill">資格・スキルの記事をもっと見る &rarr;</a></p></section>
+<section class="related"><h2>関連する記事</h2><div class="cards"><a class="card" href="skill3-automation-log.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-automation-log.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">自動化が何を処理したかを残す｜成功・失敗・対象外のログ</p></div></a><a class="card" href="skill3-config-code.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-config-code.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">設定値を処理から分ける｜年度・パス・条件を安全に変更する</p></div></a><a class="card" href="skill3-function-tests.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-function-tests.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">自分で作った計算を確かめる｜入力と期待値から小さなテストを書く</p></div></a><a class="card" href="skill3-repro-environment.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-repro-environment.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">同じ手順でも動かない理由を減らす｜実行環境と依存関係の記録</p></div></a><a class="card" href="skill3-html-structure.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-html-structure.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">見出しを太字で代用しない｜HTMLの構造を作って確かめる</p></div></a><a class="card" href="skill3-sql-null.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-sql-null.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">NULLを含む集計で結果が変わる｜件数・平均・条件式の確認</p></div></a></div><p class="related__more"><a href="./#cat-skill">資格・スキルの記事をもっと見る &rarr;</a></p></section>
 <section class="cta"><h2>「自分の経験に、どこで値段が付くのか」から相談できます</h2>
 <p>在職中でも、情報収集だけでも構いません。応募する求人が決まっていない段階のほうが、むしろ整理する意味があります。ご利用はすべて無料です。</p>
 <div class="cta__btns"><a class="cta__pri" href="../apply.html">無料で相談する</a>
@@ -306,7 +340,7 @@ blockquote p:last-child{margin-bottom:0}
 <a class="cta__sec" href="https://line.me/R/ti/p/@697nxhbt" target="_blank" rel="noopener noreferrer" data-line-cta="media-cta">LINEで相談する</a></div></section>
 </div>
 <aside class="side" aria-label="サイドバー">
-<section class="side__box"><h2 class="side__h">資格・スキルの記事</h2><div class="side__mini"><a class="mini" href="skill3-git-review.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-git-review.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">変更をまとめて説明する｜差分とレビュー依頼を作る練習</p></div></a><a class="mini" href="skill3-inspection-photo.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-inspection-photo.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">点検写真を後で探せるようにする｜場所・対象・撮影条件の記録</p></div></a><a class="mini" href="skill3-maintenance-priority.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-maintenance-priority.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">設備の修繕候補を並べる｜劣化・影響・緊急度の整理</p></div></a><a class="mini" href="skill3-spare-parts.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-spare-parts.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">予備品の欠品を防ぐ｜使用量・調達期間・保管条件の点検</p></div></a><a class="mini" href="skill3-location-accuracy.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-location-accuracy.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">地図上の位置をそのまま信じない｜住所照合と座標精度の確認</p></div></a></div><p class="related__more"><a href="./#cat-skill">もっと見る &rarr;</a></p></section>
+<section class="side__box"><h2 class="side__h">資格・スキルの記事</h2><div class="side__mini"><a class="mini" href="skill3-git-review.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-git-review.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">変更をまとめて説明する｜差分とレビュー依頼を作る練習</p></div></a><a class="mini" href="skill3-inspection-photo.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-inspection-photo.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">点検写真を後で探せるようにする｜場所・対象・撮影条件の記録</p></div></a><a class="mini" href="skill3-maintenance-priority.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-maintenance-priority.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">設備の修繕候補を並べる｜劣化・影響・緊急度の整理</p></div></a><a class="mini" href="skill3-spare-parts.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-spare-parts.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">予備品の欠品を防ぐ｜使用量・調達期間・保管条件の点検</p></div></a><a class="mini" href="skill3-location-accuracy.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-location-accuracy.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">地図上の位置をそのまま信じない｜住所照合と座標精度の確認</p></div></a></div><p class="related__more"><a href="./#cat-skill">もっと見る &rarr;</a></p></section>
 <section class="side__box"><h2 class="side__h">カテゴリ</h2><ul class="side__cats"><li><a href="./#cat-city">自治体別</a><span>350本</span></li><li><a href="./#cat-dept">部署別</a><span>351本</span></li><li><a href="./#cat-senkou">選考対策</a><span>496本</span></li><li><a href="./#cat-industry">業界研究</a><span>381本</span></li><li><a href="./#cat-seido">制度とお金</a><span>632本</span></li><li><a href="./#cat-skill">資格・スキル</a><span>300本</span></li></ul></section>
 <div class="side__sticky"><section class="side__box side__cta"><h2 class="side__h">転職の相談</h2><p>在職中でも、情報収集だけでも構いません。ご利用はすべて無料です。</p><a class="cta__pri" href="../apply.html">無料で相談する</a><a class="cta__sec" href="../">求人を見る</a><a class="cta__sec" href="https://line.me/R/ti/p/@697nxhbt" target="_blank" rel="noopener noreferrer" data-line-cta="media-side">LINEで相談する</a></section></div>
 </aside>

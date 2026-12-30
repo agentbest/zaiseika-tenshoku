@@ -9,11 +9,11 @@
 <link rel="icon" type="image/png" href="../assets/icon-192.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="canonical" href="https://zaiseikatenshoku.com/media/skill3-function-tests.html">
-<meta name="description" content="独立した架空料金関数と七つの入力条件をPythonで検証します。期待値、境界、型、例外を定義し、unittestの三メソッドで誤りのある版と修正版を比較します。実行件数と検証範囲も分けます。">
+<meta name="description" content="計算のテストは、仕様から手で出した期待値を先に置き、境界と受け付けない入力を加えます。料金関数と7つの入力を例に、unittestの書き方と結果の読み方を示します。">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="エージェントベストジョブ財政課転職">
 <meta property="og:title" content="自分で作った計算を確かめる｜入力と期待値から小さなテストを書く">
-<meta property="og:description" content="独立した架空料金関数と七つの入力条件をPythonで検証します。期待値、境界、型、例外を定義し、unittestの三メソッドで誤りのある版と修正版を比較します。実行件数と検証範囲も分けます。">
+<meta property="og:description" content="計算のテストは、仕様から手で出した期待値を先に置き、境界と受け付けない入力を加えます。料金関数と7つの入力を例に、unittestの書き方と結果の読み方を示します。">
 <meta property="og:url" content="https://zaiseikatenshoku.com/media/skill3-function-tests.html">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:image" content="https://zaiseikatenshoku.com/media/cover/skill3-function-tests.webp">
@@ -186,7 +186,7 @@ blockquote p:last-child{margin-bottom:0}
 .th.th--cover{padding:0;aspect-ratio:1200/630;background:var(--surface-2)}.th.th--cover::after{display:none}
 .post__cover{display:block;width:100%;height:auto;aspect-ratio:1200/630;border-radius:12px;margin:24px 0 30px;background:var(--surface-2)}
 @media(max-width:640px){.topbar__inner{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px}.brand{min-width:0}.brand__mark{flex-shrink:0}.brand__name,.brand__sub{white-space:nowrap}.btn-head{grid-column:2;grid-row:1;font-size:12px;padding:8px 12px}.gnav{grid-column:1/-1;grid-row:2;margin:0;gap:5px 14px}.gnav a{font-size:12px}}.adata{margin:36px 0 0;padding:16px 20px 12px;background:var(--surface);border:1px solid var(--line);border-radius:12px}.adata__h{margin:0 0 10px;font-size:15px;font-weight:700;line-height:1.5}.adata dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0}.adata dl>div{background:var(--surface-2);border-radius:8px;padding:8px 12px}.adata dt{font-size:11.5px;color:var(--ink-3);line-height:1.5}.adata dd{margin:2px 0 0;font-size:16px;font-weight:800}.adata__n{margin:8px 0 0;font-size:11.5px;color:var(--ink-3)}.adata+.ajobs{margin-top:14px}.ajobs{margin:36px 0;padding:20px 20px 14px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px}.ajobs__h{margin:0;font-size:17px;font-weight:700;color:var(--ink);line-height:1.5}.ajobs__lead{margin:4px 0 14px;font-size:13px;color:var(--ink-3);line-height:1.7}.ajobs__list{display:grid;gap:10px}.ajob{display:block;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);transition:border-color .15s}.ajob:hover,.ajob:focus-visible{border-color:var(--accent)}.ajob>span{display:block}.ajob__co{font-size:12px;color:var(--ink-3);line-height:1.5}.ajob__t{font-size:15px;font-weight:700;line-height:1.55;margin:2px 0 4px}.ajob__m{font-size:12.5px;color:var(--ink-2);line-height:1.6}.ajob__m i{font-style:normal;margin:0 4px;opacity:.5}.ajob__tags{margin-top:6px}.ajob__tags b{display:inline-block;font-weight:600;font-size:11px;padding:1px 8px;margin:0 6px 4px 0;border-radius:99px;background:var(--accent-soft);color:var(--accent-ink)}.ajob__go{margin-top:4px;font-size:12.5px;font-weight:700;color:var(--accent-ink)}.ajobs__more{margin:12px 0 0;text-align:right;font-size:13px}.ajobs__more a{font-weight:700}</style>
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"自分で作った計算を確かめる｜入力と期待値から小さなテストを書く","description":"独立した架空料金関数と七つの入力条件をPythonで検証します。期待値、境界、型、例外を定義し、unittestの三メソッドで誤りのある版と修正版を比較します。実行件数と検証範囲も分けます。","mainEntityOfPage":"https://zaiseikatenshoku.com/media/skill3-function-tests.html","image":["https://zaiseikatenshoku.com/media/cover/skill3-function-tests.webp"],"author":{"@type":"Organization","name":"株式会社エージェントベスト"},"publisher":{"@type":"Organization","name":"エージェントベストジョブ財政課転職"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"財政課の転職求人","item":"https://zaiseikatenshoku.com/"},{"@type":"ListItem","position":2,"name":"記事","item":"https://zaiseikatenshoku.com/media/"},{"@type":"ListItem","position":3,"name":"自分で作った計算を確かめる｜入力と期待値から小さなテストを書く","item":"https://zaiseikatenshoku.com/media/skill3-function-tests.html"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"例外が出たらすべて失敗ですか？","acceptedAnswer":{"@type":"Answer","text":"今回の範囲外や型違いは、指定した例外が出るのが期待です。正常な入力での予期しない例外と分けます。"}},{"@type":"Question","name":"七入力なら七メソッドですか？","acceptedAnswer":{"@type":"Answer","text":"この例は三メソッド内の七条件です。ランナーが数えるメソッドと入力条件の数を区別します。"}},{"@type":"Question","name":"テストが通れば本番でも正しいですか？","acceptedAnswer":{"@type":"Answer","text":"確認した関数、環境、条件の範囲です。他の入力や外部連携、実務の仕様は別に確認します。"}}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"自分で作った計算を確かめる｜入力と期待値から小さなテストを書く","description":"計算のテストは、仕様から手で出した期待値を先に置き、境界と受け付けない入力を加えます。料金関数と7つの入力を例に、unittestの書き方と結果の読み方を示します。","mainEntityOfPage":"https://zaiseikatenshoku.com/media/skill3-function-tests.html","image":["https://zaiseikatenshoku.com/media/cover/skill3-function-tests.webp"],"author":{"@type":"Organization","name":"株式会社エージェントベスト"},"publisher":{"@type":"Organization","name":"エージェントベストジョブ財政課転職"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"財政課の転職求人","item":"https://zaiseikatenshoku.com/"},{"@type":"ListItem","position":2,"name":"記事","item":"https://zaiseikatenshoku.com/media/"},{"@type":"ListItem","position":3,"name":"自分で作った計算を確かめる｜入力と期待値から小さなテストを書く","item":"https://zaiseikatenshoku.com/media/skill3-function-tests.html"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"例外が出たら、テストは失敗ですか","acceptedAnswer":{"@type":"Answer","text":"仕様で断ると決めた入力なら、指定の例外が出れば成功です。正常な入力で例外が出た場合はエラーになります。"}},{"@type":"Question","name":"7つの入力があれば、十分ですか","acceptedAnswer":{"@type":"Answer","text":"この教材の仕様に対する最小限の組です。文字列や空の値を受け取る可能性があるなら、仕様を決めて入力を足します。すべての入力を確かめたことにはなりません。"}},{"@type":"Question","name":"表計算の計算表にも、同じ方法は使えますか","acceptedAnswer":{"@type":"Answer","text":"使えます。入力の欄に境目の値を順に入れ、手計算の期待値と並べて記録します。式を直した後は、同じ値をもう一度入れてください。"}},{"@type":"Question","name":"テストが通れば、本番でも正しいといえますか","acceptedAnswer":{"@type":"Answer","text":"確かめた関数と条件の範囲だけです。仕様そのものの誤り、画面、保存、ほかの仕組みとの連携は、別に確認します。"}}]}]</script>
 </head>
 <body>
 <header class="topbar"><div class="topbar__inner">
@@ -207,105 +207,157 @@ blockquote p:last-child{margin-bottom:0}
 <article class="post">
 <div class="post__tags"><p class="post__eyebrow">資格・スキル / 自作と再現の技術</p><span class="post__date">2026年12月時点の情報</span></div>
 <h1>自分で作った計算を確かめる｜入力と期待値から小さなテストを書く</h1>
-<p class="post__meta">2026-12時点の公開情報にもとづきます。制度や募集要項は変わることがあるため、手続きの前に各機関の公式情報をご確認ください。</p>
+<p class="post__meta">2026年12月時点の公開情報にもとづきます。制度や募集要項は変わることがあるため、手続きの前に各機関の公式情報をご確認ください。</p>
 <img class="post__cover" src="cover/skill3-function-tests.webp" alt="" width="1200" height="630" decoding="async" fetchpriority="high">
-<p>自分で書いた計算は、数回動かして値が出たことだけで確認を終えません。入力と期待する結果、許さない値、境界を先に置き、小さなテストを実行します。実装の式をそのまま正解へ写すのではなく、仕様から独立に確かめられる値を使います。</p>
-<p>公務で計算条件や確認項目を整理した経験は、民間の業務改善支援やデータ確認へ接続できます。ただし、仕様の作成、関数実装、テスト実行、業務への採用は別です。委託先の成果を確認した経験を、自分でコードを書いた経験へ広げません。</p>
-<p>本記事は2026年12月時点の公開情報にもとづきます。確認日は2026年12月5日です。以下の料金、数量、関数、テストは独立した架空教材です。Python 3.13.15のメモリ内で、unittestによる誤りのある版と修正版の結果を確認しました。実際の料金制度や本番の計算は扱っていません。</p>
-<nav class="toc" aria-label="目次"><details open><summary>この記事の内容</summary><ol><li><a href="#s1">計算と例外の仕様を先に定める</a></li><li><a href="#s2">七つの入力条件を記入する</a></li><li><a href="#s3">値と例外を自動で確認する</a></li><li><a href="#s4">誤りのある版で上限を確認する</a></li><li><a href="#s5">通った範囲と対象外を記録する</a></li><li><a href="#s6">自分の実務経験と学習を分ける</a></li><li><a href="#s7">まとめとよくある質問</a></li></ol></details></nav>
-<h2 id="s1">計算と例外の仕様を先に定める</h2>
-<p>Python公式のunittest資料は、入力に対する結果を確認するテストケースや、値の一致、例外の発生を確認する方法を説明しています。ここでは小さな関数の確認に使います。テストが通れば、製品全体や実務の制度が正しいと保証する仕組みではありません。</p>
-<p>教材のfeeは、数量qを受け取り、基本額五百円に一個百二十円を足す関数です。税額、割引、端数処理は設定しません。数量ゼロでも基本額五百円となる仕様です。実際の商取引の料金ではありません。</p>
+<p>計算の確認は、プログラムを動かす前に、仕様から手で出した答えを書くことから始めます。普通の値だけでなく、範囲の両端、その1つ外側、受け付けない種類の値を並べてください。その表をそのままテストのコードにすると、直した後も同じ条件で確かめ直せます。</p>
+<p>使用料や手当の計算表を、条例や要綱と照らして検算してきた職員に向けた練習です。料金と関数は架空のものです。</p>
+<nav class="toc" aria-label="目次"><details open><summary>この記事の内容</summary><ol><li><a href="#s1">仕様を「入力・答え・断る条件」で書き出す</a></li><li><a href="#s2">期待値は、関数を動かす前に手で出す</a></li><li><a href="#s3">4行の関数と、3つのテスト</a></li><li><a href="#s4">わざと壊して、テストが気づくかを見る</a></li><li><a href="#s5">端数のある計算では、丸め方も期待値に入れる</a></li><li><a href="#s6">仕様があいまいなときは、テストの前に聞く</a></li><li><a href="#s7">経歴書には、何を何件で確かめたかを書く</a></li><li><a href="#s8">まとめ</a></li><li><a href="#s9">よくある質問</a></li></ol></details></nav>
+<h2 id="s1">仕様を「入力・答え・断る条件」で書き出す</h2>
+<p>教材の関数`fee`は、数量を受け取り、基本額500円に1個あたり120円を足した額を返します。</p>
 <div class="tw"><table>
-<thead><tr><th>項目</th><th>独立した教材仕様</th></tr></thead><tbody>
-<tr><td>入力の型</td><td>Pythonのintだけ。True、Falseは受け付けない</td></tr>
-<tr><td>入力の範囲</td><td>0以上5以下</td></tr>
-<tr><td>正常時の結果</td><td>500＋120×数量という整数</td></tr>
-<tr><td>型が違う場合</td><td>TypeError</td></tr>
-<tr><td>範囲外の場合</td><td>ValueError</td></tr>
-<tr><td>実行の副作用</td><td>保存、送信、外部への操作はしない</td></tr>
+<thead><tr><th>決めること</th><th>仕様</th></tr></thead><tbody>
+<tr><td>受け付ける型</td><td>整数だけ。小数と真偽値は断る</td></tr>
+<tr><td>受け付ける範囲</td><td>0以上5以下</td></tr>
+<tr><td>正常な答え</td><td>500＋120×数量</td></tr>
+<tr><td>型が違うとき</td><td>`TypeError`</td></tr>
+<tr><td>範囲の外</td><td>`ValueError`</td></tr>
+<tr><td>しないこと</td><td>保存、送信、税や割引の計算</td></tr>
 </tbody></table></div>
-<p>Pythonでは真偽値を数値として扱える場面がありますが、今回の仕様では除きます。型をどう許すかも関数の仕様です。実務で文字列や小数を変換する必要があるなら、別の仕様とテストを置きます。</p>
-<p>本人の担当範囲を整理して、<a href="../apply.html">計算確認の経験を相談する</a>ことができます。ご利用は無料です（紹介手数料は採用企業の負担）。</p>
-<h2 id="s2">七つの入力条件を記入する</h2>
-<p>正常な値と範囲外、型違いを分けます。期待値は、基本額と一個当たりの額を手で確認します。最大五個は、五百円に六百円を足して千百円です。関数の出力を見てから正解表へ写した値ではありません。</p>
+<p>数量0でも基本額がかかる、という点は仕様として明記します。「0個なら0円」と考える人がいても不思議ではないからです。条文で「以上」「超える」「未満」を読み分けるのと同じで、端を含むかどうかを言葉で決めます。</p>
+<p>仕様の表には、根拠の欄を足すと後で助かります。実際の仕事なら、要綱の条番号、担当の回答日、改定の適用日などです。期待値がどこから来たかを示せないテストは、仕様が変わったときに直してよいのか判断できません。この教材では、根拠は上の表そのものです。版を重ねる場合は、どの日の仕様で書いたテストかも欄に残します。</p>
+<p>「しないこと」の行も省かないでください。税や割引を扱わないと書いてあれば、税込の金額が出ないことを誤りと指摘されずに済みます。</p>
+<h2 id="s2">期待値は、関数を動かす前に手で出す</h2>
+<p>正常な値、両端、外側、型違いを選ぶと、次の7つになります。</p>
 <div class="tw"><table>
-<thead><tr><th>入力</th><th>期待結果</th><th>狙い</th></tr></thead><tbody>
-<tr><td>整数0</td><td>500</td><td>下限と基本額</td></tr>
-<tr><td>整数1</td><td>620</td><td>通常の計算</td></tr>
-<tr><td>整数5</td><td>1,100</td><td>上限を含む</td></tr>
-<tr><td>整数−1</td><td>ValueError</td><td>下限未満</td></tr>
-<tr><td>整数6</td><td>ValueError</td><td>上限超過</td></tr>
-<tr><td>小数1.5</td><td>TypeError</td><td>小数を受け付けない</td></tr>
-<tr><td>True</td><td>TypeError</td><td>真偽値を受け付けない</td></tr>
+<thead><tr><th>入力</th><th>期待する結果</th><th>選んだ理由</th></tr></thead><tbody>
+<tr><td>0</td><td>500</td><td>下の端。基本額だけ</td></tr>
+<tr><td>1</td><td>620</td><td>ふつうの値</td></tr>
+<tr><td>5</td><td>1100</td><td>上の端</td></tr>
+<tr><td>-1</td><td>`ValueError`</td><td>下の端の1つ外</td></tr>
+<tr><td>6</td><td>`ValueError`</td><td>上の端の1つ外</td></tr>
+<tr><td>1.5</td><td>`TypeError`</td><td>小数は受け付けない</td></tr>
+<tr><td>`True`</td><td>`TypeError`</td><td>真偽値は受け付けない</td></tr>
 </tbody></table></div>
-<p>これは七条件であり、全入力を網羅したという意味ではありません。大きな値、文字列、None、Falseなどは仕様上の確認対象を追加できても、今回の実行した七条件へ含めたとは書きません。対象外を残します。</p>
-<p>テスト対象の修正版feeは次の四行です。先頭空白の列を使って字下げを合わせます。行番号や空白数の表示はコードへ含めません。</p>
+<p>5の期待値1100は、500に120の5倍の600を足して出します。関数の出力を見てから表に写すと、誤りがそのまま正解になります。先に紙や表計算で出してください。</p>
+<p>`True`を入れているのには理由があります。Pythonの真偽値は整数の一種として扱われるため、`isinstance(q, int)`で型を調べると`True`が通り、620が返ります。実際にこの書き方に替えて試すと、型のテストが「例外が出なかった」と失敗しました。</p>
+<p>区分で単価が変わる料金なら、入力の選び方が増えます。たとえば「10個までは1個120円、10個を超える分は1個100円」という架空の決まりを足すとします。選ぶ値は9、10、11です。基本額500円を含めると、期待値は順に1580円、1700円、1800円になります。11個を全部100円で計算すると1600円になり、超える分だけでなく全体の単価を替えた誤りが見つかります。</p>
+<h2 id="s3">4行の関数と、3つのテスト</h2>
+<p>テスト対象は次の4行です。字下げの欄は、行の先頭に入れる空白の数です。</p>
 <div class="tw"><table>
-<thead><tr><th>先頭空白</th><th>Pythonの行</th></tr></thead><tbody>
+<thead><tr><th>字下げ</th><th>Pythonの行</th></tr></thead><tbody>
 <tr><td>0</td><td>`def fee(q):`</td></tr>
 <tr><td>4</td><td>`if type(q) is not int: raise TypeError('integer required')`</td></tr>
 <tr><td>4</td><td>`if not 0&lt;=q&lt;=5: raise ValueError('range')`</td></tr>
 <tr><td>4</td><td>`return 500+120*q`</td></tr>
 </tbody></table></div>
-<p>この実装は教材仕様に合わせたものです。型の扱いや例外の設計がどの業務でも同じとはしません。入力の検証と計算だけで、利用者画面や保存、権限の確認は行いません。</p>
-<h2 id="s3">値と例外を自動で確認する</h2>
-<p>unittestのTestCaseを使い、正常三条件、範囲外二条件、型違い二条件を三つのメソッドへ分けます。複数の入力をsubTestで区別し、どの入力が問題だったか分かるようにします。次のコードは掲載のfeeを呼び出す構成です。</p>
+<p>テストは、Pythonに付属する`unittest`で書きます。`TestCase`を継いだクラスを作り、名前が`test`で始まるメソッドに確認を入れます。</p>
+<p>正常な値の部分は、次のように書きます。</p>
 <div class="tw"><table>
-<thead><tr><th>先頭空白</th><th>Pythonの行</th></tr></thead><tbody>
+<thead><tr><th>字下げ</th><th>Pythonの行</th></tr></thead><tbody>
 <tr><td>0</td><td>`import unittest`</td></tr>
 <tr><td>0</td><td>`class TestFee(unittest.TestCase):`</td></tr>
 <tr><td>4</td><td>`def test_normal(self):`</td></tr>
-<tr><td>8</td><td>`for q,expected in [(0,500),(1,620),(5,1100)]:`</td></tr>
-<tr><td>12</td><td>`with self.subTest(q=q): self.assertEqual(fee(q),expected)`</td></tr>
-<tr><td>4</td><td>`def test_range(self):`</td></tr>
-<tr><td>8</td><td>`for q in [-1,6]:`</td></tr>
+<tr><td>8</td><td>`for q, expected in [(0,500),(1,620),(5,1100)]:`</td></tr>
 <tr><td>12</td><td>`with self.subTest(q=q):`</td></tr>
-<tr><td>16</td><td>`with self.assertRaises(ValueError): fee(q)`</td></tr>
-<tr><td>4</td><td>`def test_type(self):`</td></tr>
-<tr><td>8</td><td>`for q in [1.5,True]:`</td></tr>
-<tr><td>12</td><td>`with self.subTest(q=q):`</td></tr>
-<tr><td>16</td><td>`with self.assertRaises(TypeError): fee(q)`</td></tr>
+<tr><td>16</td><td>`self.assertEqual(fee(q), expected)`</td></tr>
 </tbody></table></div>
-<p>`self.assertEqual`は実際の値と期待値を比べます。`self.assertRaises`は、指定した例外が出ることを確認します。範囲外で例外が出るのは、今回の仕様どおりなら成功条件です。エラーが一切出ないことを一律の正解にしません。</p>
-<p>スイートは `unittest.defaultTestLoader.loadTestsFromTestCase(TestFee)` で用意し、`unittest.TextTestRunner().run(suite)`へ渡せます。今回の実行もこのローダーとランナーを使いました。ファイルを本番へ配置したり、外部の計算を呼んだりはしていません。</p>
-<aside class="blk blk--insight"><p class="blk__lbl">エージェントベストの見解</p><p>単体検証の判断点は、値が返ることより、仕様から置いた期待値と例外に合うかを確かめる点です。この教材は数量ゼロと最大五を含め、小数と真偽値を別に拒否します。本人が仕様、入力、期待結果、実行結果を対応させたなら、その検証工程を具体的に示す方法を勧めます。一方、実装の式をそのまま正解へ写して一致だけを確認しません。値と範囲、型の条件を分け、どの入力の何を見たかを残します。想定どおりの例外と、正常な入力で起きた例外も区別することが重要です。入力条件とテストメソッドの件数も別に数え、確認していない型を対象へ含めません。</p></aside>
-<div class="adata"><p class="adata__h">求人データ：公務員の経験が活きる求人（サイト全体）</p><dl><div><dt>掲載中の求人</dt><dd>280件</dd></div><div><dt>募集している企業</dt><dd>94社</dd></div><div><dt>年収の中央値（下限〜上限）</dt><dd>500〜900万円</dd></div><div><dt>リモート可と読み取れる求人</dt><dd>48件</dd></div></dl><p class="adata__n">当サイトに掲載中の求人を自動で集計しています。求人は毎週入れ替わります。</p></div><aside class="ajobs" aria-label="公務員の経験が活きる求人"><p class="ajobs__h">公務員の経験が活きる求人</p><p class="ajobs__lead">行政・公共の仕事に近い求人から選んでいます。</p><div class="ajobs__list"><a class="ajob" href="../job/recZL3Rw3S4D9X07R/"><span class="ajob__co">大日本ダイヤコンサルタント株式会社</span><span class="ajob__t">01_新規事業領域マネージャー｜GXの最前線を切り拓くリーダー募集</span><span class="ajob__m">新規事業企画・事業開発（事業企画）<i aria-hidden="true">／</i>埼玉県・東京都<i aria-hidden="true">／</i>810〜910万円</span><span class="ajob__go">求人を見る &rarr;</span></a><a class="ajob" href="../job/recGok4xK0fkycVem/"><span class="ajob__co">株式会社Brightech</span><span class="ajob__t">【バリューコンサルティング出向】PM（医療保険プロジェクト）</span><span class="ajob__m">プロジェクトマネージャー（Web・オープン系）（プロジェクト管理）<i aria-hidden="true">／</i>800〜1000万円</span><span class="ajob__go">求人を見る &rarr;</span></a><a class="ajob" href="../job/recMgcb0HTCl7XYpl/"><span class="ajob__co">株式会社PoliPoli</span><span class="ajob__t">政策経営マーケター</span><span class="ajob__m">デジタルマーケティング（マーケティング）<i aria-hidden="true">／</i>東京都<i aria-hidden="true">／</i>430〜990万円</span><span class="ajob__go">求人を見る &rarr;</span></a><a class="ajob" href="../job/recdHO5LqCWcxvpNl/"><span class="ajob__co">オリジナル設計株式会社</span><span class="ajob__t">【福岡】上下水道計画・設計職</span><span class="ajob__m">土木設計（建築・土木）<i aria-hidden="true">／</i>福岡県<i aria-hidden="true">／</i>450〜1000万円</span><span class="ajob__tags"><b>財政・会計が効く</b></span><span class="ajob__go">求人を見る &rarr;</span></a></div><p class="ajobs__more"><a href="../?gov=1">求人をもっと見る &rarr;</a></p></aside>
-<figure class="article-visual article-visual--inline"><img src="images/photo-study-800.webp" srcset="images/photo-study-480.webp 480w, images/photo-study-800.webp 800w, images/photo-study-1200.webp 1200w" sizes="(max-width:760px) calc(100vw - 28px), 720px" width="1200" height="800" alt="開いた本とノートを並べた学習用の机" loading="lazy" decoding="async"><figcaption>写真：<a href="https://www.pexels.com/photo/notebook-and-books-on-wooden-desk-6550408/" target="_blank" rel="noopener noreferrer">Tima Miroshnichenko / Pexels</a>（<a href="https://www.pexels.com/license/" target="_blank" rel="noopener noreferrer">利用条件</a>）。記事で扱う自治体・企業・人物の実写ではありません。</figcaption></figure>
-<h2 id="s4">誤りのある版で上限を確認する</h2>
-<p>比較のため、数量の上限を誤って四としてしまったbad_feeも独立して用意しました。他の行は同じで、範囲の行だけ `if not 0&lt;=q&lt;=4: raise ValueError('range')` とした版です。教材の仕様では五も正常なので、この実装は一致しません。</p>
-<p>同じ三メソッドのテストを、呼出先をbad_feeへ切り替えて実行しました。test_normalの数量五の条件でValueErrorが発生しました。正常値として千百円を期待しているため、テストでは予期しない例外のエラーとして記録されています。</p>
+<p>入力と期待値を1組にして並べているので、値を足すときは一覧に1組追加するだけです。仕様の表と見比べれば、抜けている入力にも気づけます。3つのメソッドが受け持つ入力と確認は、次のとおりです。</p>
 <div class="tw"><table>
-<thead><tr><th>実行した版</th><th>テストメソッド数</th><th>失敗の記録</th><th>エラーの記録</th><th>全体の成功判定</th></tr></thead><tbody>
-<tr><td>上限4のbad_fee</td><td>3</td><td>0</td><td>1</td><td>False</td></tr>
-<tr><td>上限5のfee</td><td>3</td><td>0</td><td>0</td><td>True</td></tr>
+<thead><tr><th>メソッド</th><th>入力</th><th>使う確認</th></tr></thead><tbody>
+<tr><td>`test_normal`</td><td>0、1、5</td><td>`assertEqual(fee(q), expected)`</td></tr>
+<tr><td>`test_range`</td><td>-1、6</td><td>`with self.assertRaises(ValueError):`</td></tr>
+<tr><td>`test_type`</td><td>1.5、True</td><td>`with self.assertRaises(TypeError):`</td></tr>
 </tbody></table></div>
-<p>これは三メソッドに七つの入力条件を置いた実行です。「七メソッドを実行」とは数えません。また、bad_feeで失敗欄がゼロでも成功ではなく、エラー欄が一であることを確認します。実際の結果を都合のよい指標だけで説明しないようにします。</p>
-<p>修正後は上限五を含む範囲へ戻し、同じ七条件を再実行しました。最大値だけを手で試して終えず、正常の他の値、範囲外、型の条件も同じスイートで再確認しています。テストの期待値を四へ合わせて誤りを隠したわけではありません。</p>
-<p>本人の作成と確認の分担を分け、<a href="../apply.html">経験の説明を相談する</a>ことができます。</p>
-<h2 id="s5">通った範囲と対象外を記録する</h2>
-<p>テストが通ったのは、今回の四行の関数に対する七条件です。全ての整数、すべてのPythonの型、他の版、画面やデータベース、外部システムを確認した結果ではありません。関数の単体確認を製品全体の正しさへ広げません。</p>
-<p>例外のテストも、TypeErrorが出たことだけで、利用者へ適切な案内ができたとは限りません。利用者向けのメッセージ、入力画面での扱い、ログ、再操作などは別の確認事項です。今回は例外の型だけを検証しています。</p>
-<p>確認表には、対象関数の版、仕様、七条件、実行環境、テストメソッド数、結果、未確認を残します。実行前の期待と実行後の観察を分け、再実行では何を直したかを対応させます。結果が通るまで期待値を動かす方法にはしません。</p>
-<h2 id="s6">自分の実務経験と学習を分ける</h2>
-<p>現職で計算表の検算や仕様照合を深める選択もあります。コードを書かない確認業務でも、何を正解とするか、境界でどう扱うかを整理する工程は説明できます。一方、独立教材で関数を書いたことを、民間の実際の料金処理や決算の経験へ広げません。</p>
-<p>成果物は、計算仕様、七条件、feeとbad_fee、三メソッドのテスト、修正前後の結果、対象外です。学習の説明なら「独立したPython関数に七条件を置き、unittestで上限の誤りを検出し、修正版を同じ条件で確認した。本番の計算や外部連携は扱っていない」と書けます。本人の経歴ではありません。作例は本人の事実へ置き換え、未実施の工程や成果を削除してください。内部の式、コード、実データ、秘密、個人情報や認証情報を持ち出したり私用AIへ入力したりしません。</p>
-<aside class="blk blk--insight"><p class="blk__lbl">エージェントベストの見解</p><p>説明の材料にするときは、テストが通ったという一語より、何の仕様を何条件で確認したかを示すのが大切です。この教材は上限の誤りを同じ七条件で見つけ、修正後も範囲と型を再確認しました。本人が期待値と結果、変更箇所を照合したなら、その工程を示す方法を勧めます。現職で計算条件の点検を深める選択にも理があります。単体の結果を全入力の網羅、本番の正確性、品質改善の成果へ広げず、仕様、実装、確認の本人分担を区別しましょう。資格や作例で採用は保証されず、求人の実務要件は別に確かめます。関数の版と実行環境の記録も残します。</p></aside>
-<p>本人の事実と学習を分けて、<a href="../apply.html">転職準備の相談をする</a>ことができます。</p>
-<h2 id="s7">まとめとよくある質問</h2>
-<p>仕様から入力と期待値を置き、値と例外を確認します。修正前後を同じ条件で比べ、実行数と検証範囲を残します。</p>
-<h3>例外が出たらすべて失敗ですか？</h3>
-<p>今回の範囲外や型違いは、指定した例外が出るのが期待です。正常な入力での予期しない例外と分けます。</p>
-<h3>七入力なら七メソッドですか？</h3>
-<p>この例は三メソッド内の七条件です。ランナーが数えるメソッドと入力条件の数を区別します。</p>
-<h3>テストが通れば本番でも正しいですか？</h3>
-<p>確認した関数、環境、条件の範囲です。他の入力や外部連携、実務の仕様は別に確認します。</p>
-<section class="sources"><h2>出典</h2><ol><li><a href="https://docs.python.org/ja/3.13/library/unittest.html" target="_blank" rel="noopener noreferrer">Python 3.13 unittest ユニットテストフレームワーク</a></li></ol></section>
+<p>1つのメソッドで複数の値を試すときは、`with self.subTest(q=q):`で包みます。失敗した値が表示され、残りの値の確認も続きます。同じファイルの末尾に`unittest.main()`を書けば、ファイルの実行でテストが走ります。</p>
+<p>範囲の外で例外が出るのは、ここでは「成功」です。エラーが1つも出ないことではなく、仕様どおりに断ることを確かめています。</p>
+<p>例外の確認では、種類まで指定します。「何かのエラーが出ればよい」という書き方にすると、変数名の打ち間違いで落ちた場合も合格になってしまいます。`ValueError`と`TypeError`を分けておけば、範囲で断ったのか、型で断ったのかが区別できます。</p>
+<figure class="article-visual article-visual--inline"><img src="images/photo-study-800.webp" srcset="images/photo-study-480.webp 480w, images/photo-study-800.webp 800w, images/photo-study-1200.webp 1200w" sizes="(max-width:760px) calc(100vw - 28px), 720px" width="1200" height="800" alt="開いた本とノートを並べた学習用の机" loading="lazy" decoding="async"><figcaption>写真：<a href="https://www.pexels.com/photo/notebook-and-books-on-wooden-desk-6550408/" target="_blank" rel="noopener noreferrer">Tima Miroshnichenko / Pexels</a>（<a href="https://www.pexels.com/license/" target="_blank" rel="noopener noreferrer">利用条件</a>）。記事で扱う自治体・企業・人物の実写ではありません。</figcaption></figure>
+<h2 id="s4">わざと壊して、テストが気づくかを見る</h2>
+<p>テストがすべて通っても、テストの側が甘ければ誤りを見逃します。関数の1か所を変えた版を作り、同じ3メソッドを実行しました。</p>
+<div class="tw"><table>
+<thead><tr><th>変えた内容</th><th>失敗（failures）</th><th>エラー（errors）</th><th>気づいた入力</th></tr></thead><tbody>
+<tr><td>変更なし</td><td>0</td><td>0</td><td>なし</td></tr>
+<tr><td>上限を4にした</td><td>0</td><td>1</td><td>5</td></tr>
+<tr><td>下限を1にした</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>上限を6にした</td><td>1</td><td>0</td><td>6</td></tr>
+<tr><td>型の確認を`isinstance`にした</td><td>1</td><td>0</td><td>True</td></tr>
+<tr><td>数量0のとき0円にした</td><td>1</td><td>0</td><td>0</td></tr>
+</tbody></table></div>
+<p>失敗は、期待した値や例外と違ったときに数えます。エラーは、想定していない例外が途中で起きたときです。上限を4にした版は「失敗0」ですが、成功ではありません。数量5で`ValueError`が起き、エラーになりました。出力の最後の行が`OK`かどうかを先に見てください。</p>
+<p>上限を4にした版の出力は、次の行を順に読みます。</p>
+<div class="tw"><table>
+<thead><tr><th>出力の行</th><th>読み取れること</th></tr></thead><tbody>
+<tr><td>`E..`</td><td>3メソッドのうち1つがエラー、2つは通った</td></tr>
+<tr><td>`ERROR: test_normal`と`(q=5)`</td><td>どのメソッドの、どの値で起きたか</td></tr>
+<tr><td>`ValueError: range`</td><td>関数の範囲の行が断った</td></tr>
+<tr><td>`Ran 3 tests`</td><td>実行したメソッドは3つ</td></tr>
+<tr><td>`FAILED (errors=1)`</td><td>全体としては不合格</td></tr>
+</tbody></table></div>
+<p>実行件数は3と表示されます。これはメソッドの数で、入力の数の7ではありません。報告には「3メソッド、7入力」と両方を書きます。</p>
+<p>上限を4にした誤りは、0と1だけを試していたら見つかりません。端の値を入れる意味はここにあります。普段の利用で多い数量だけを選ぶと、境目の誤りは表に出ないまま残ります。テストが落ちたときに、期待値のほうを書き換えて通すのは避けます。直すのが関数か仕様かを、根拠に戻って決めてください。期待値を直した場合は、直した理由と確認した相手を仕様の表に書き足します。</p>
+<aside class="blk blk--insight"><p class="blk__lbl">エージェントベストの見解</p><p>テストを書き終えたら、条件の不等号を1つ変えて実行してみることをおすすめします。落ちなければ、その端を確かめる入力が足りません。</p>
+<p>計算表の検算でも同じことができます。区分の境目の金額を、ちょうど、1円下、1円上の3つで入れてみる方法です。境目で式が切り替わる計算は、真ん中の値だけでは違いが出ません。在職中の点検でこの3つを使った経験があれば、テストの考え方として説明できます。</p></aside>
+<div class="adata"><p class="adata__h">求人データ：公務員の経験が活きる求人（サイト全体）</p><dl><div><dt>掲載中の求人</dt><dd>280件</dd></div><div><dt>募集している企業</dt><dd>94社</dd></div><div><dt>年収の中央値（下限〜上限）</dt><dd>500〜900万円</dd></div><div><dt>リモート可と読み取れる求人</dt><dd>48件</dd></div></dl><p class="adata__n">当サイトに掲載中の求人を自動で集計しています。求人は毎週入れ替わります。</p></div><aside class="ajobs" aria-label="公務員の経験が活きる求人"><p class="ajobs__h">公務員の経験が活きる求人</p><p class="ajobs__lead">行政・公共の仕事に近い求人から選んでいます。</p><div class="ajobs__list"><a class="ajob" href="../job/recZL3Rw3S4D9X07R/"><span class="ajob__co">大日本ダイヤコンサルタント株式会社</span><span class="ajob__t">01_新規事業領域マネージャー｜GXの最前線を切り拓くリーダー募集</span><span class="ajob__m">新規事業企画・事業開発（事業企画）<i aria-hidden="true">／</i>埼玉県・東京都<i aria-hidden="true">／</i>810〜910万円</span><span class="ajob__go">求人を見る &rarr;</span></a><a class="ajob" href="../job/recGok4xK0fkycVem/"><span class="ajob__co">株式会社Brightech</span><span class="ajob__t">【バリューコンサルティング出向】PM（医療保険プロジェクト）</span><span class="ajob__m">プロジェクトマネージャー（Web・オープン系）（プロジェクト管理）<i aria-hidden="true">／</i>800〜1000万円</span><span class="ajob__go">求人を見る &rarr;</span></a><a class="ajob" href="../job/recMgcb0HTCl7XYpl/"><span class="ajob__co">株式会社PoliPoli</span><span class="ajob__t">政策経営マーケター</span><span class="ajob__m">デジタルマーケティング（マーケティング）<i aria-hidden="true">／</i>東京都<i aria-hidden="true">／</i>430〜990万円</span><span class="ajob__go">求人を見る &rarr;</span></a><a class="ajob" href="../job/recdHO5LqCWcxvpNl/"><span class="ajob__co">オリジナル設計株式会社</span><span class="ajob__t">【福岡】上下水道計画・設計職</span><span class="ajob__m">土木設計（建築・土木）<i aria-hidden="true">／</i>福岡県<i aria-hidden="true">／</i>450〜1000万円</span><span class="ajob__tags"><b>財政・会計が効く</b></span><span class="ajob__go">求人を見る &rarr;</span></a></div><p class="ajobs__more"><a href="../?gov=1">求人をもっと見る &rarr;</a></p></aside>
+<h2 id="s5">端数のある計算では、丸め方も期待値に入れる</h2>
+<p>金額に率を掛ける計算では、端数の処理が仕様の一部です。Python 3.13.15で確かめると、思い込みと違う結果が出ます。</p>
+<div class="tw"><table>
+<thead><tr><th>式</th><th>結果</th><th>理由</th></tr></thead><tbody>
+<tr><td>`0.1 + 0.2`</td><td>0.30000000000000004</td><td>小数は2進数の近似で持つ</td></tr>
+<tr><td>`round(2.5)`</td><td>2</td><td>中間の値は偶数の側へ丸める</td></tr>
+<tr><td>`round(3.5)`</td><td>4</td><td>同上</td></tr>
+<tr><td>`Decimal('2.5')`を`ROUND_HALF_UP`で整数に</td><td>3</td><td>四捨五入の指定</td></tr>
+<tr><td>`Decimal('2.5')`を`ROUND_DOWN`で整数に</td><td>2</td><td>切り捨ての指定</td></tr>
+</tbody></table></div>
+<p>いつもの四捨五入のつもりで`round`を使うと、2.5が2になります。切り捨て、切り上げ、四捨五入のどれにするかを、根拠の規程で確かめてから指定してください。金額は`Decimal('1.20')`のように文字列から作ると、書いたとおりの値で扱えます。</p>
+<p>たとえば税抜105円の商品に10%をかけると10.5円です。切り捨てなら10円、四捨五入なら11円になります。`round`に任せると、偶数の側の10円です。同じ10.5でも、指定しだいで答えが変わることを、期待値の欄に理由つきで書きます。税率や端数の扱いは、実際の業務では適用される決まりを確かめてください。</p>
+<p>テストの入力には、端数がちょうど0.5になる値を1つ加えます。丸め方を取り違えた誤りは、その値でないと見えないことがあります。</p>
+<p>内訳ごとに丸めてから足すのか、合計してから丸めるのかも決めます。順番で1円の差が出るため、2件以上の内訳を持つ入力もテストに入れます。集計の差の追い方は<a href="skill3-reconcile-totals.html">明細と合計の差の調べ方</a>で扱っています。</p>
+<h2 id="s6">仕様があいまいなときは、テストの前に聞く</h2>
+<p>期待値が決められない入力は、仕様の穴です。勝手に決めず、次のように確かめます。</p>
+<ul>
+<li>『数量が空欄のときは、0として扱いますか。入力を差し戻しますか』</li>
+<li>『上限の5は、5を含みますか』</li>
+<li>『端数は、明細ごとに処理しますか。合計で処理しますか』</li>
+<li>『改定日をまたぐ利用は、どちらの単価ですか』</li>
+</ul>
+<p>回答は、確認した日と担当の所属を添えて仕様の表に足します。回答がない項目は「未定」のまま残し、テストの対象外であることを一覧に書きます。テストの値を足すのは、その後です。</p>
+<p>関数を直したときは、足した値だけでなく、全部の値を実行し直します。端数の指定を替えただけのつもりでも、別の端の結果が変わることがあるからです。直す前の結果、直した内容、直した後の結果を1行にまとめておくと、誰かに引き継ぐときの説明になります。テストに使う架空のデータの作り方は<a href="skill3-test-data.html">テストデータの作り方</a>、入力の範囲の点検は<a href="skill3-range-validation.html">範囲チェックの設計</a>が参考になります。</p>
+<h2 id="s7">経歴書には、何を何件で確かめたかを書く</h2>
+<p>次は書き方の例です。自分がした行だけを使ってください。</p>
+<p>検算の経験は、プログラムの経験とは別の行にします。両方を混ぜて「テストを担当」と書くと、コードを書いていたと受け取られる可能性があります。</p>
+<div class="tw"><table>
+<thead><tr><th>経験</th><th>文例</th></tr></thead><tbody>
+<tr><td>検算の実務</td><td>『料金表の改定で、区分の境目の金額を手計算し、システムの出力と照合した』</td></tr>
+<tr><td>学習</td><td>『架空の料金関数に7つの入力を用意し、unittestで上限の誤りを検出できることを確かめた』</td></tr>
+<tr><td>受入の確認</td><td>『改修後の確認項目を作り、端数と改定日の条件を事業者に指摘した』</td></tr>
+</tbody></table></div>
+<p>面接では、自分の動きを主語にします。『改定のたびに、区分の境目の値を選んで手計算し、出力と照合していました』の形です。求人票では、テストを設計する仕事か、手順どおりに実施する仕事か、コードで自動化する仕事かを読み分けます。<a href="../?gov=1">システムの確認に関わる行政向けの求人</a>で仕事内容を比べ、自分が受け持てる段階を確かめてください。処理の記録の残し方は<a href="skill3-automation-log.html">自動化の記録の残し方</a>でも触れています。</p>
+<p>庁内の計算式や実データは、練習に使わないでください。</p>
+<aside class="blk blk--insight"><p class="blk__lbl">エージェントベストの見解</p><p>テストの経験がない人でも、受入の確認で作った項目表があれば、選考の材料になります。大切なのは項目の数より、どの端とどの例外を選んだか、なぜ選んだかを言えることです。</p>
+<p>説明は1つの計算に絞り、仕様、期待値、見つかった食い違い、直った後の再確認の順に話すと、短くても流れが伝わります。見つからなかった場合は、何を確かめ、何を対象から外したかを述べてください。</p></aside>
+<h2 id="s8">まとめ</h2>
+<ul>
+<li>期待値は、関数を動かす前に仕様から出します</li>
+<li>両端、その外側、受け付けない型を入力に入れます</li>
+<li>失敗とエラーを分けて読み、`OK`かを確かめます</li>
+<li>端数の処理は、指定してからテストします</li>
+<li>決められない入力は、担当に聞いて仕様に足します</li>
+</ul>
+<h2 id="s9">よくある質問</h2>
+<h3>例外が出たら、テストは失敗ですか</h3>
+<p>仕様で断ると決めた入力なら、指定の例外が出れば成功です。正常な入力で例外が出た場合はエラーになります。</p>
+<h3>7つの入力があれば、十分ですか</h3>
+<p>この教材の仕様に対する最小限の組です。文字列や空の値を受け取る可能性があるなら、仕様を決めて入力を足します。すべての入力を確かめたことにはなりません。</p>
+<h3>表計算の計算表にも、同じ方法は使えますか</h3>
+<p>使えます。入力の欄に境目の値を順に入れ、手計算の期待値と並べて記録します。式を直した後は、同じ値をもう一度入れてください。</p>
+<h3>テストが通れば、本番でも正しいといえますか</h3>
+<p>確かめた関数と条件の範囲だけです。仕様そのものの誤り、画面、保存、ほかの仕組みとの連携は、別に確認します。</p>
+<section class="sources"><h2>出典</h2><ol><li><a href="https://docs.python.org/ja/3.13/library/unittest.html" target="_blank" rel="noopener noreferrer">unittest ユニットテストフレームワーク｜Python 3.13ドキュメント</a></li><li><a href="https://docs.python.org/ja/3.13/library/decimal.html" target="_blank" rel="noopener noreferrer">decimal 十進固定小数点および浮動小数点数の算術演算｜Python 3.13ドキュメント</a></li><li><a href="https://docs.python.org/ja/3.13/library/functions.html" target="_blank" rel="noopener noreferrer">組み込み関数 round｜Python 3.13ドキュメント</a></li></ol></section>
 </article>
 <div class="author"><p class="author__lbl">監修</p>
 <p class="author__name"><a href="https://www.agent-best.net/profile" target="_blank" rel="noopener">松岡 良次</a></p>
 <p class="author__bio">株式会社エージェントベスト代表。大手人材会社およびスタートアップ人材企業にて、IT・スタートアップ・メガベンチャー企業の採用支援に従事。独立後はIT・スタートアップ・コンサル領域に特化し、20〜30代のキャリア支援を行う。（厚生労働大臣許可 13-ユ-316964）</p></div>
-<section class="related"><h2>関連する記事</h2><div class="cards"><a class="card" href="skill3-html-structure.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-html-structure.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">見出しを太字で代用しない｜HTMLの構造を作って確かめる</p></div></a><a class="card" href="skill3-script-errors.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-script-errors.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">処理が途中で止まったときの記録｜例外・再実行・二重処理の対策</p></div></a><a class="card" href="skill3-automation-log.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-automation-log.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">自動化が何を処理したかを残す｜成功・失敗・対象外のログ</p></div></a><a class="card" href="skill3-read-only-query.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-read-only-query.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">元データを書き換えずに集計を試す｜読取専用環境の学習手順</p></div></a><a class="card" href="skill3-practice-rubric.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-practice-rubric.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">練習で作った資料を自分で採点する｜正確さ・再現性・説明の基準</p></div></a><a class="card" href="skill3-git-review.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-git-review.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">変更をまとめて説明する｜差分とレビュー依頼を作る練習</p></div></a></div><p class="related__more"><a href="./#cat-skill">資格・スキルの記事をもっと見る &rarr;</a></p></section>
+<section class="related"><h2>関連する記事</h2><div class="cards"><a class="card" href="skill3-html-structure.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-html-structure.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">見出しを太字で代用しない｜HTMLの構造を作って確かめる</p></div></a><a class="card" href="skill3-script-errors.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-script-errors.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">処理が途中で止まったときの記録｜例外・再実行・二重処理の対策</p></div></a><a class="card" href="skill3-automation-log.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-automation-log.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">自動化が何を処理したかを残す｜成功・失敗・対象外のログ</p></div></a><a class="card" href="skill3-read-only-query.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-read-only-query.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">元データを書き換えずに集計を試す｜読取専用環境の学習手順</p></div></a><a class="card" href="skill3-practice-rubric.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-practice-rubric.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">練習で作った資料を自分で採点する｜正確さ・再現性・説明の基準</p></div></a><a class="card" href="skill3-git-review.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-git-review.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">変更をまとめて説明する｜差分とレビュー依頼を作る練習</p></div></a></div><p class="related__more"><a href="./#cat-skill">資格・スキルの記事をもっと見る &rarr;</a></p></section>
 <section class="cta"><h2>「自分の経験に、どこで値段が付くのか」から相談できます</h2>
 <p>在職中でも、情報収集だけでも構いません。応募する求人が決まっていない段階のほうが、むしろ整理する意味があります。ご利用はすべて無料です。</p>
 <div class="cta__btns"><a class="cta__pri" href="../apply.html">無料で相談する</a>
@@ -313,7 +365,7 @@ blockquote p:last-child{margin-bottom:0}
 <a class="cta__sec" href="https://line.me/R/ti/p/@697nxhbt" target="_blank" rel="noopener noreferrer" data-line-cta="media-cta">LINEで相談する</a></div></section>
 </div>
 <aside class="side" aria-label="サイドバー">
-<section class="side__box"><h2 class="side__h">資格・スキルの記事</h2><div class="side__mini"><a class="mini" href="skill3-config-code.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-config-code.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">設定値を処理から分ける｜年度・パス・条件を安全に変更する</p></div></a><a class="mini" href="skill3-repro-environment.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-repro-environment.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">同じ手順でも動かない理由を減らす｜実行環境と依存関係の記録</p></div></a><a class="mini" href="skill3-inspection-photo.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-inspection-photo.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">点検写真を後で探せるようにする｜場所・対象・撮影条件の記録</p></div></a><a class="mini" href="skill3-maintenance-priority.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-maintenance-priority.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">設備の修繕候補を並べる｜劣化・影響・緊急度の整理</p></div></a><a class="mini" href="skill3-spare-parts.html"><div class="th th--cover" aria-hidden="true"><img src="cover/skill3-spare-parts.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">予備品の欠品を防ぐ｜使用量・調達期間・保管条件の点検</p></div></a></div><p class="related__more"><a href="./#cat-skill">もっと見る &rarr;</a></p></section>
+<section class="side__box"><h2 class="side__h">資格・スキルの記事</h2><div class="side__mini"><a class="mini" href="skill3-config-code.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-config-code.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">設定値を処理から分ける｜年度・パス・条件を安全に変更する</p></div></a><a class="mini" href="skill3-repro-environment.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-repro-environment.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">同じ手順でも動かない理由を減らす｜実行環境と依存関係の記録</p></div></a><a class="mini" href="skill3-inspection-photo.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-inspection-photo.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">点検写真を後で探せるようにする｜場所・対象・撮影条件の記録</p></div></a><a class="mini" href="skill3-maintenance-priority.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-maintenance-priority.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">設備の修繕候補を並べる｜劣化・影響・緊急度の整理</p></div></a><a class="mini" href="skill3-spare-parts.html"><div class="th th--cover" aria-hidden="true"><img src="eye/skill3-spare-parts.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div><p class="card__meta"><span class="lbl">資格・スキル</span><span>2026年12月時点</span></p><p class="card__t">予備品の欠品を防ぐ｜使用量・調達期間・保管条件の点検</p></div></a></div><p class="related__more"><a href="./#cat-skill">もっと見る &rarr;</a></p></section>
 <section class="side__box"><h2 class="side__h">カテゴリ</h2><ul class="side__cats"><li><a href="./#cat-city">自治体別</a><span>350本</span></li><li><a href="./#cat-dept">部署別</a><span>351本</span></li><li><a href="./#cat-senkou">選考対策</a><span>496本</span></li><li><a href="./#cat-industry">業界研究</a><span>381本</span></li><li><a href="./#cat-seido">制度とお金</a><span>632本</span></li><li><a href="./#cat-skill">資格・スキル</a><span>300本</span></li></ul></section>
 <div class="side__sticky"><section class="side__box side__cta"><h2 class="side__h">転職の相談</h2><p>在職中でも、情報収集だけでも構いません。ご利用はすべて無料です。</p><a class="cta__pri" href="../apply.html">無料で相談する</a><a class="cta__sec" href="../">求人を見る</a><a class="cta__sec" href="https://line.me/R/ti/p/@697nxhbt" target="_blank" rel="noopener noreferrer" data-line-cta="media-side">LINEで相談する</a></section></div>
 </aside>
