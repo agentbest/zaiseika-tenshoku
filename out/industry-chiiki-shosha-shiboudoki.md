@@ -15,8 +15,8 @@ sources:
     url: https://www.mlit.go.jp/kankocho/seisaku_seido/dmo/dmotoha.html
   - name: 観光地域づくり法人の登録制度に関するガイドライン（令和8年7月24日一部改正）｜観光庁
     url: https://www.mlit.go.jp/kankocho/content/002013217.pdf
-  - name: 令和6年度地域商社等ネットワーク強化・発展支援事業 結果報告書｜内閣府地方創生推進事務局のサイト
-    url: https://www.chisou.go.jp/sousei/about/chiikisyousya/pdf/r6_tiikinoninaite_houkokusyo.pdf
+  - name: 「地域商社」の活用等による各地商工会議所の販路開拓支援の取組みについて（2022年3月）｜日本商工会議所
+    url: https://archive.jcci.or.jp/chiiki/hanro/2021_chiikiryoku/0322_Regionaltradingcompany.pdf
   - name: 地方公務員法 第34条・第38条の2｜e-Gov法令検索
     url: https://laws.e-gov.go.jp/law/325AC0000000261
 ---
@@ -26,7 +26,7 @@ DMOへの志望動機は、「地域の課題」「その法人でなければ�
 
 ## DMOと地域商社の役割を並べて違いをつかむ
 
-観光庁はDMOを、地域の「稼ぐ力」を引き出し、地域への誇りと愛着を育てる観光地域づくりの司令塔と説明しています。一方、内閣府の地方創生の資料は、地域の農林水産品、伝統工芸品、観光資源などを発掘し、価値を高めて地域の内外に発信・提供する事業の例に、地域商社事業を挙げています。
+観光庁はDMOを、地域の「稼ぐ力」を引き出し、地域への誇りと愛着を育てる観光地域づくりの司令塔と説明しています。一方、日本商工会議所の資料（2022年3月）は、地域商社について2015年版中小企業白書の定義を引いています。地域資源の発掘から商品開発、販路開拓、販売までを通して生産者を支え、地域の商品を全国や海外へ売り込む取組や機能を持つ組織、という説明です。
 
 | 比べる点 | DMO（観光地域づくり法人） | 地域商社 |
 |---|---|---|

@@ -15,10 +15,10 @@ sources:
     url: https://laws.e-gov.go.jp/law/426AC0000000136
   - name: 地方自治法 第252条の2（連携協約）｜e-Gov法令検索
     url: https://laws.e-gov.go.jp/law/322AC0000000067
-  - name: 地域未来交付金 制度要綱｜内閣府
-    url: https://www.chisou.go.jp/sousei/about/chiikimiraikoufukin/pdf/chiikimiraikoufukin_seidoyoukou.pdf
-  - name: 地域未来交付金｜内閣府
-    url: https://www.chisou.go.jp/sousei/about/chiikimiraikoufukin/index.html
+  - name: 地域未来交付金制度要綱（令和8年2月4日）｜環境省のサイトに掲載
+    url: https://www.env.go.jp/content/000394110.pdf
+  - name: 地域未来交付金について（令和8年度行政事業レビュー・公開プロセス）｜内閣府
+    url: https://www.cao.go.jp/yosan/pdf/r8/020891_sankou.pdf
   - name: 定住自立圏構想｜総務省
     url: https://www.soumu.go.jp/main_sosiki/kenkyu/teizyu/index.html
   - name: 地方公務員法 第34条｜e-Gov法令検索
@@ -115,7 +115,7 @@ sources:
 | 指標の結果 | 同上 | 目標に届いた○件、届かない○件を理由付きで整理 |
 | 交付金 | 申請書、採択の公表 | ○年度の［交付金名］の申請書作成を担当 |
 
-国の交付金は名称や枠組みが変わります。内閣府の地域未来交付金のページには、参考として以前の名称の交付金も並んでいます。経歴書には、申請した年度と当時の名称をそのまま書きます。地域未来交付金の制度要綱は、一部の型を除き、重要業績評価指標（KPI）を設定して毎年度達成状況を検証することとしています。指標の置き方や検証の資料を作った人は、「KPIの設定と年次の検証」という言葉で説明できます。
+国の交付金は名称や枠組みが変わります。内閣府の資料（令和8年6月）の予算の推移には、地域未来交付金のほかに、デジタル田園都市国家構想交付金などの名称も並んでいます。経歴書には、申請した年度と当時の名称をそのまま書きます。地域未来交付金の制度要綱は、一部の型を除き、重要業績評価指標（KPI）を設定して毎年度達成状況を検証することとしています。指標の置き方や検証の資料を作った人は、「KPIの設定と年次の検証」という言葉で説明できます。
 
 指標が改善しても、自分の計画の効果とは言い切れません。「担当した期間に○から○へ推移」と事実を書き、要因は面接で分けて話せるようにしておきます。
 

@@ -13,8 +13,10 @@ related: []
 sources:
   - name: デジタル・ガバメント推進標準ガイドライン（DS-100）｜デジタル庁
     url: https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/54d8725e/20260715_resources_standard_guidelines_guideline_01.pdf
-  - name: 地方版総合戦略の策定・効果検証のための手引き（令和7年12月版）｜内閣官房
-    url: https://www.chisou.go.jp/sousei/about/chihouban/pdf/tebiki-20251223.pdf
+  - name: 地方版総合戦略策定のための手引き（平成27年1月・初版）｜内閣府地方創生推進室（宮城県のサイトに掲載）
+    url: https://www.pref.miyagi.jp/documents/22599/293311_1.pdf
+  - name: 地方創生に関する総合戦略（令和7年12月23日閣議決定）｜国土交通省のサイトに掲載
+    url: https://www.mlit.go.jp/sogoseisaku/environment/content/002025066.pdf
   - name: 地方自治法 第233条（決算）｜e-Gov法令検索
     url: https://laws.e-gov.go.jp/law/322AC0000000067
   - name: 情報処理技術者試験制度の見直し（2027年度以降）｜IPA
@@ -40,7 +42,7 @@ sources:
 
 ## PDCAは、指標と因果の組み立てまで話す
 
-「PDCAを回した」だけでは、何をしたかが分かりません。内閣官房の地方版総合戦略の手引きは、設定した指標を基に施策の効果を検証し、必要に応じて戦略を改訂する一連の流れを説明しています。国の総合戦略の例として、目標と施策の因果関係を整理する図（ロジックモデル）と、インパクト、アウトカム、アウトプットの区分も示しています。
+「PDCAを回した」だけでは、何をしたかが分かりません。国の地方版総合戦略の手引き（2015年1月の初版）は、設定した数値目標などを基に施策の効果を検証し、必要に応じて戦略を改訂する一連の流れを説明しています。国の総合戦略（2025年12月の閣議決定）は、目標と施策の因果関係（ロジックモデル）を、インパクト、アウトカム、アウトプットに分けて整理しています。
 
 | 区分 | 意味 | 子育て相談の架空の例 |
 |---|---|---|
